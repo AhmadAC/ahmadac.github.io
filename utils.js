@@ -128,6 +128,176 @@ export function cleanQuizTitle(title) {
     return clean;
 }
 
+// --- ATOMIC & CHEMICAL SVG GENERATORS ---
+
+export function createElementTileSVG(opts = {}) {
+    const symbol = String(opts.symbol || "X");
+    const number = opts.number !== undefined ? String(opts.number) : "";
+    const name = String(opts.name || "");
+    const mass = opts.mass !== undefined ? String(opts.mass) : "";
+    const width = opts.width || 120;
+    const height = opts.height || 140;
+
+    return `<svg class="element-tile-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="${width}" height="${height}">
+        <rect class="tile-bg" x="3" y="3" width="114" height="134" rx="10" ry="10"/>
+        <text class="tile-number" x="12" y="24" font-size="14" font-weight="700">${number}</text>
+        <text class="tile-symbol" x="60" y="76" font-size="38" font-weight="800" text-anchor="middle">${symbol}</text>
+        <text class="tile-name" x="60" y="102" font-size="12" font-weight="600" text-anchor="middle">${name}</text>
+        <text class="tile-mass" x="60" y="124" font-size="12" font-weight="500" text-anchor="middle">${mass}</text>
+    </svg>`;
+}
+
+export function createBohrModelSVG(opts = {}) {
+    const symbol = String(opts.symbol || "");
+    const protons = opts.protons !== undefined ? String(opts.protons) : "";
+    const rawShells = opts.shells || [2, 8, 5];
+    const shells = Array.isArray(rawShells) ? rawShells.map(Number) : String(rawShells).split(/[,\s]+/).map(Number);
+    const width = opts.width || 170;
+    const height = opts.height || 170;
+    const showConfig = opts.showConfig !== false;
+
+    const cx = 100;
+    const cy = 100;
+    const numShells = Math.max(1, shells.length);
+    const maxRadius = 78;
+    const baseRadius = 26;
+    const radiusStep = (maxRadius - baseRadius) / Math.max(1, numShells);
+
+    let ringsSvg = "";
+    let electronsSvg = "";
+
+    shells.forEach((electronCount, sIdx) => {
+        const r = baseRadius + (sIdx + 1) * radiusStep;
+        ringsSvg += `<circle class="bohr-shell-ring" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+
+        const count = Math.max(0, parseInt(electronCount, 10) || 0);
+        for (let eIdx = 0; eIdx < count; eIdx++) {
+            const angle = -Math.PI / 2 + (2 * Math.PI * eIdx / count);
+            const ex = cx + r * Math.cos(angle);
+            const ey = cy + r * Math.sin(angle);
+            electronsSvg += `<circle class="bohr-electron" cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="#008ee2" stroke="#ffffff" stroke-width="1.5"/>`;
+        }
+    });
+
+    const nucleusText = symbol || (protons ? `${protons}p` : "");
+    const configStr = shells.join(', ');
+
+    return `<svg class="bohr-model-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${width}" height="${height}">
+        ${ringsSvg}
+        <circle class="bohr-nucleus" cx="${cx}" cy="${cy}" r="19" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <text class="bohr-nucleus-text" x="${cx}" y="${cy + 5}" font-size="14" font-weight="bold" text-anchor="middle">${nucleusText}</text>
+        ${electronsSvg}
+        ${showConfig ? `<text class="bohr-config-lbl" x="${cx}" y="194" font-size="11" font-weight="700" text-anchor="middle">(${configStr})</text>` : ''}
+    </svg>`;
+}
+
+export function createLewisStructureSVG(opts = {}) {
+    const symbol = String(opts.symbol || "X");
+    const valence = Math.min(8, Math.max(0, parseInt(opts.valence !== undefined ? opts.valence : (opts.dots !== undefined ? opts.dots : 0), 10)));
+    const width = opts.width || 120;
+    const height = opts.height || 120;
+
+    let dotCoords = [];
+    if (valence === 1) dotCoords = [{ cx: 50, cy: 18 }];
+    else if (valence === 2) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }];
+    else if (valence === 3) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }];
+    else if (valence === 4) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 5) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 6) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 7) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 43, cy: 82 }, { cx: 57, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence >= 8) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 43, cy: 82 }, { cx: 57, cy: 82 }, { cx: 18, cy: 43 }, { cx: 18, cy: 57 }];
+
+    const dotsSvg = dotCoords.map(d => `<circle class="lewis-dot" cx="${d.cx}" cy="${d.cy}" r="4.2" fill="#008ee2"/>`).join("");
+
+    return `<svg class="lewis-structure-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${width}" height="${height}">
+        <text class="lewis-symbol" x="50" y="60" font-size="34" font-weight="bold" text-anchor="middle">${symbol}</text>
+        ${dotsSvg}
+    </svg>`;
+}
+
+export function expandDiagramShortcodesAndTags(text) {
+    if (!text || typeof text !== 'string') return text;
+
+    // 1. Expand custom tag <element-tile ...></element-tile> or <element-tile .../>
+    text = text.replace(/<element-tile\b([^>]*)(?:>(?:[\s\S]*?<\/element-tile>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createElementTileSVG({
+            symbol: getAttr('symbol'),
+            number: getAttr('number'),
+            name: getAttr('name'),
+            mass: getAttr('mass')
+        });
+    });
+
+    // 2. Expand custom tag <bohr-model ...></bohr-model> or <bohr-model .../>
+    text = text.replace(/<bohr-model\b([^>]*)(?:>(?:[\s\S]*?<\/bohr-model>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createBohrModelSVG({
+            symbol: getAttr('symbol'),
+            protons: getAttr('protons'),
+            shells: getAttr('shells') || [2, 8, 5]
+        });
+    });
+
+    // 3. Expand custom tag <lewis-structure ...></lewis-structure> or <lewis-structure .../>
+    text = text.replace(/<lewis-structure\b([^>]*)(?:>(?:[\s\S]*?<\/lewis-structure>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createLewisStructureSVG({
+            symbol: getAttr('symbol'),
+            valence: getAttr('valence') || getAttr('dots') || 0
+        });
+    });
+
+    // 4. Bracket Shortcodes: [ELEMENT:number:symbol:name:mass] or [ELEMENT:symbol:number:name:mass]
+    text = text.replace(/\[ELEMENT:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        let number = "", symbol = "", name = "", mass = "";
+        if (/^\d+$/.test(parts[0])) {
+            number = parts[0];
+            symbol = parts[1] || "";
+            name = parts[2] || "";
+            mass = parts[3] || "";
+        } else {
+            symbol = parts[0] || "";
+            number = parts[1] || "";
+            name = parts[2] || "";
+            mass = parts[3] || "";
+        }
+        return createElementTileSVG({ symbol, number, name, mass });
+    });
+
+    // 5. Bracket Shortcodes: [BOHR:symbol:shells] or [BOHR:symbol:protons:shells]
+    text = text.replace(/\[BOHR:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        let symbol = parts[0] || "";
+        let shellsStr = parts.length > 2 ? parts[2] : (parts[1] || "2,8,5");
+        let protons = parts.length > 2 ? parts[1] : "";
+        return createBohrModelSVG({ symbol, protons, shells: shellsStr });
+    });
+
+    // 6. Bracket Shortcodes: [LEWIS:symbol:valence]
+    text = text.replace(/\[LEWIS:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        const symbol = parts[0] || "X";
+        const valence = parts[1] || 0;
+        return createLewisStructureSVG({ symbol, valence });
+    });
+
+    return text;
+}
+
 export function renderMathToHtml(text) {
     if (!text || typeof text !== 'string') return "";
 
@@ -163,7 +333,7 @@ export function renderMathToHtml(text) {
             });
         }
 
-        // 2. Convert \text{...} or \mathrm{...} (Uses '@@' to avoid underscore stripping issues)
+        // 2. Convert \text{...} or \mathrm{...}
         s = s.replace(/\\(?:text|mathrm|mathbf|textbf)\{([^}]+)\}\^\{([^}]+)\}/g, (m, txt, exp) => {
             let idx = Object.keys(placeholders).length;
             let key = `@@MATHTXT${idx}@@`;
@@ -293,12 +463,29 @@ export function renderMathToHtml(text) {
     return text;
 }
 
-// Safely replaces underscores with spaces AND formats fractions with stacked HTML layouts, ignoring HTML tags
+// Safely replaces underscores with spaces AND formats fractions with stacked HTML layouts, protecting SVGs
 export function formatDisplayString(str) {
     if (typeof str !== 'string') return str;
     
     try {
-        let formatted = renderMathToHtml(str);
+        // Expand any custom diagram tags / shortcodes first
+        let expanded = expandDiagramShortcodesAndTags(str);
+
+        // If the entire string is just an SVG diagram, return it directly without string parsing
+        const trimmed = expanded.trim();
+        if (trimmed.startsWith('<svg') && trimmed.endsWith('</svg>')) {
+            return trimmed;
+        }
+
+        // Protect all <svg>...</svg> blocks using valid HTML tags with NO underscores
+        const svgTokens = [];
+        expanded = expanded.replace(/<svg[\s\S]*?<\/svg>/gi, (m) => {
+            const token = `<svg-token data-idx="${svgTokens.length}"></svg-token>`;
+            svgTokens.push(m);
+            return token;
+        });
+
+        let formatted = renderMathToHtml(expanded);
         
         formatted = formatted.replace(/(<[^>]+>)|_/g, (match, p1) => p1 ? p1 : ' ');
         
@@ -326,6 +513,11 @@ export function formatDisplayString(str) {
             return `<span class="fraction"><span class="numerator">${num}</span><span class="denominator">${den}</span></span>`;
         });
         
+        // Restore all protected SVG blocks using function replacement to prevent '$' mangling
+        svgTokens.forEach((svgMarkup, i) => {
+            formatted = formatted.replaceAll(`<svg-token data-idx="${i}"></svg-token>`, () => svgMarkup);
+        });
+
         return formatted;
     } catch (e) {
         console.error("formatDisplayString error:", e);

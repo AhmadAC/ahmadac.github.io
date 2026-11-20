@@ -1,7 +1,19 @@
 // quiz-renderer-mixin.js - Main Quiz Renderer Mixin Orchestrator
 
 import { normalizeQuizData, quizIndex } from './quiz-data.js?v=2.2';
-import { recursiveDecode, formatDisplayString, cleanQuizTitle, safeJsonParse, decodeUtf8B64, createSvgChart, renderMathToHtml } from './utils.js?v=2.2';
+import { 
+    recursiveDecode, 
+    formatDisplayString, 
+    cleanQuizTitle, 
+    safeJsonParse, 
+    decodeUtf8B64, 
+    createSvgChart, 
+    renderMathToHtml,
+    createElementTileSVG,
+    createBohrModelSVG,
+    createLewisStructureSVG,
+    expandDiagramShortcodesAndTags
+} from './utils.js?v=2.2';
 import { setupAtomBuilderUI } from './atom-builder-ui.js?v=2.2';
 import { setupMultipleChoiceUI, setupClassSelectionUI, setupComplexMatchingUI } from './question-renderers.js?v=2.2';
 import { handleScrollStickyBank, renderStickyBank, fillSlotWithWord, handleSlotClick } from './matching-bank-handler.js?v=2.2';
@@ -409,6 +421,9 @@ export const QuizRendererMixin = {
             let type = q.type || q.question_type;
             let qTextRaw = q['question text'] || q.question_text || q['Question Text'] || q['Question_Text'] || "";
             
+            // Expand custom diagram shortcodes and tags first so embedded SVGs are captured
+            qTextRaw = expandDiagramShortcodesAndTags(String(qTextRaw));
+
             let embeddedSvg = "";
             let qTextPost = "";
             let svgMatch = String(qTextRaw).match(/(<svg[\s\S]*?<\/svg>)/i);
@@ -449,12 +464,11 @@ export const QuizRendererMixin = {
                 hintLbl.style.fontStyle = "italic";
                 
                 let arrowBtn = document.createElement('button');
-                arrowBtn.innerText = "▼";
+                arrowBtn.innerHTML = `<svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>`;
                 arrowBtn.style.background = "transparent";
                 arrowBtn.style.color = "#111111";
-                arrowBtn.style.fontSize = "80px";
                 arrowBtn.style.border = "none";
-                arrowBtn.style.marginTop = "-10px";
+                arrowBtn.style.marginTop = "0px";
                 arrowBtn.style.cursor = "pointer";
                 arrowBtn.title = "Scroll down to finish the quiz";
                 
@@ -496,6 +510,12 @@ export const QuizRendererMixin = {
                     }
                 } else if (q.chart && typeof q.chart === 'object') {
                     svgMarkup = createSvgChart(q.chart);
+                } else if (q.element_tile || q.element || (q.type === 'element_tile')) {
+                    svgMarkup = createElementTileSVG(q.element_tile || q.element || q);
+                } else if (q.bohr_model || q.bohr || (q.type === 'bohr_model' && q.shells)) {
+                    svgMarkup = createBohrModelSVG(q.bohr_model || q.bohr || q);
+                } else if (q.lewis_structure || q.lewis || (q.type === 'lewis_structure' && q.valence !== undefined)) {
+                    svgMarkup = createLewisStructureSVG(q.lewis_structure || q.lewis || q);
                 }
             }
 

@@ -129,12 +129,26 @@ export function normalizeQuizData(raw) {
     items.forEach(item => {
         for (let key in item) {
             let val = item[key];
-            if (typeof val === 'string' && val.trim().startsWith('[') && val.trim().endsWith(']')) {
-                try {
-                    let jsonStr = val.replace(/'/g, '"');
-                    item[key] = safeJsonParse(jsonStr);
-                    item[key] = recursiveDecode(item[key]); 
-                } catch(e) { }
+            if (typeof val === 'string') {
+                const trimmed = val.trim();
+                // Avoid attempting JSON parse on bracket shortcodes and header tags
+                if (
+                    trimmed.startsWith('[') && 
+                    trimmed.endsWith(']') &&
+                    !trimmed.startsWith('[ELEMENT') &&
+                    !trimmed.startsWith('[BOHR') &&
+                    !trimmed.startsWith('[LEWIS') &&
+                    !trimmed.startsWith('[HEADER') &&
+                    !trimmed.startsWith('[NOTICE')
+                ) {
+                    try {
+                        let jsonStr = trimmed.replace(/'/g, '"');
+                        const parsed = safeJsonParse(jsonStr);
+                        if (parsed !== null) {
+                            item[key] = recursiveDecode(parsed);
+                        }
+                    } catch(e) { }
+                }
             }
         }
         

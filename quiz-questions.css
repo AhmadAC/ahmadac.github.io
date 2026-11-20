@@ -1,3 +1,4 @@
+
 /* quiz-questions.css - Question Frames, MCQ Options, Word Banks, Modals, Results, and Global UI */
 
 .quiz-info-section {
@@ -128,6 +129,129 @@ body.dark-theme .chart-grid {
     stroke: #475569;
 }
 
+/* --- ATOMIC & CHEMICAL SVG DIAGRAM STYLES --- */
+.element-tile-svg {
+    display: block;
+    margin: 4px auto;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));
+    transition: transform 0.15s ease-in-out;
+}
+.element-tile-svg .tile-bg {
+    fill: var(--card-bg, #ffffff);
+    stroke: var(--primary, #008ee2);
+    stroke-width: 2.5;
+    transition: fill 0.2s, stroke 0.2s;
+}
+.element-tile-svg .tile-number,
+.element-tile-svg .tile-symbol,
+.element-tile-svg .tile-name,
+.element-tile-svg .tile-mass {
+    fill: var(--text-dark);
+    font-family: inherit;
+}
+body.dark-theme .element-tile-svg .tile-bg {
+    fill: var(--card-even-bg, #344450);
+    stroke: var(--primary, #008ee2);
+}
+body.dark-theme .element-tile-svg .tile-number,
+body.dark-theme .element-tile-svg .tile-symbol,
+body.dark-theme .element-tile-svg .tile-name,
+body.dark-theme .element-tile-svg .tile-mass {
+    fill: var(--text-dark, #f8fafc);
+}
+
+.bohr-model-svg {
+    display: block;
+    margin: 4px auto;
+    max-width: 100%;
+    height: auto;
+}
+.bohr-model-svg .bohr-shell-ring {
+    stroke: #94a3b8;
+}
+body.dark-theme .bohr-model-svg .bohr-shell-ring {
+    stroke: #64748b;
+}
+.bohr-model-svg .bohr-nucleus {
+    fill: var(--header-bg, #f5f5f5);
+    stroke: var(--border-color, #c7cdd1);
+}
+body.dark-theme .bohr-model-svg .bohr-nucleus {
+    fill: var(--header-bg, #303e4b);
+    stroke: var(--border-color, #4a5b6a);
+}
+.bohr-model-svg .bohr-nucleus-text {
+    fill: var(--text-dark);
+    font-family: inherit;
+}
+body.dark-theme .bohr-model-svg .bohr-nucleus-text {
+    fill: var(--text-dark, #f8fafc);
+}
+.bohr-model-svg .bohr-electron {
+    fill: var(--primary, #008ee2);
+    stroke: #ffffff;
+}
+.bohr-model-svg .bohr-config-lbl {
+    fill: var(--text-dark);
+    font-family: inherit;
+}
+body.dark-theme .bohr-model-svg .bohr-config-lbl {
+    fill: var(--text-dark, #f8fafc);
+}
+
+.lewis-structure-svg {
+    display: block;
+    margin: 4px auto;
+    max-width: 100%;
+    height: auto;
+}
+.lewis-structure-svg .lewis-symbol {
+    fill: var(--text-dark);
+    font-family: inherit;
+}
+body.dark-theme .lewis-structure-svg .lewis-symbol {
+    fill: var(--text-dark, #f8fafc);
+}
+.lewis-structure-svg .lewis-dot {
+    fill: var(--primary, #008ee2);
+}
+body.dark-theme .lewis-structure-svg .lewis-dot {
+    fill: #38bdf8;
+}
+
+/* Responsive Grid for MCQ Cards with SVGs */
+.mcq-diagram-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+    align-items: stretch;
+}
+
+.mcq-card.mcq-card-has-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 8px;
+    min-height: 140px;
+    gap: 8px;
+}
+.mcq-card.mcq-card-has-diagram:hover .element-tile-svg {
+    transform: scale(1.04);
+}
+
+.mcq-badge-text {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--success-border, #008a00);
+    margin-top: 4px;
+}
+
 /* MCQ Cards */
 .mcq-card {
     font-size: 13px;
@@ -138,7 +262,7 @@ body.dark-theme .chart-grid {
     border-radius: 6px;
     margin-bottom: 6px;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
     white-space: pre-wrap;
 }
 
@@ -191,6 +315,10 @@ body.dark-theme .chart-grid {
     top: 0;
     z-index: 100;
 }
+body.dark-theme .sticky-word-bank {
+    background-color: var(--card-bg, #2d3b46);
+}
+
 .word-bank-btn {
     background-color: var(--card-bg);
     border: 1px solid var(--primary);
@@ -201,6 +329,9 @@ body.dark-theme .chart-grid {
     font-size: 12px;
     cursor: pointer;
     white-space: pre-wrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 .word-bank-btn:hover { background-color: var(--card-hover-bg); }
 .word-bank-btn.selected { background-color: var(--selected-bg); color: var(--text-dark); border: 2px solid var(--primary); }
@@ -228,7 +359,8 @@ body.dark-theme .chart-grid {
     color: var(--text-dark);
     font-weight: bold;
     min-width: 120px;
-    height: 30px;
+    height: auto;
+    min-height: 32px;
     text-align: center;
     font-size: 11px;
     cursor: pointer;
@@ -941,4 +1073,9 @@ body.rearrange-active .assignment-status-lbl { display: none; }
         width: 32px !important;
         height: 32px !important;
     }
+    .mcq-diagram-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
 }
+

@@ -1,7 +1,37 @@
-// question-renderers.js - Renderers for MCQ, Class Select, and Complex Matching
+// question-renderers.js - Renderers for MCQ, Class Select, Complex Matching, and Graphical SVG Options
 
 import { CLASSES } from './config.js?v=2.2';
-import { formatDisplayString, decodeUtf8B64 } from './utils.js?v=2.2';
+import { 
+    formatDisplayString, 
+    decodeUtf8B64, 
+    createElementTileSVG, 
+    createBohrModelSVG, 
+    createLewisStructureSVG 
+} from './utils.js?v=2.2';
+
+function parseDiagramObjectToSVG(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+
+    if (typeof obj.svg === 'string' && obj.svg.trim()) {
+        return obj.svg.trim();
+    }
+
+    const t = String(obj.type || obj.diagram || "").toLowerCase();
+
+    if (t === 'element_tile' || t === 'element' || t === 'tile' || obj.symbol !== undefined && (obj.mass !== undefined || obj.number !== undefined)) {
+        return createElementTileSVG(obj);
+    }
+
+    if (t === 'bohr_model' || t === 'bohr' || obj.shells !== undefined) {
+        return createBohrModelSVG(obj);
+    }
+
+    if (t === 'lewis_structure' || t === 'lewis' || (obj.symbol !== undefined && (obj.valence !== undefined || obj.dots !== undefined))) {
+        return createLewisStructureSVG(obj);
+    }
+
+    return null;
+}
 
 export function extractOptionVariations(val, key, qObj) {
     let rawList = [];
@@ -9,10 +39,14 @@ export function extractOptionVariations(val, key, qObj) {
     if (Array.isArray(val)) {
         rawList.push(...val);
     } else if (val && typeof val === 'object') {
-        if (Array.isArray(val.variations)) {
+        const directSvg = parseDiagramObjectToSVG(val);
+        if (directSvg) {
+            rawList.push(directSvg);
+        } else if (Array.isArray(val.variations)) {
             rawList.push(...val.variations);
-        } else if (val.text) {
-            rawList.push(val.text);
+        } else if (val.text || val.answer_text) {
+            const txt = val.text || val.answer_text;
+            rawList.push(txt);
             if (Array.isArray(val.synonyms)) rawList.push(...val.synonyms);
         } else {
             rawList.push(...Object.values(val));
@@ -47,6 +81,15 @@ export function extractOptionVariations(val, key, qObj) {
     let cleaned = [];
     rawList.forEach(item => {
         if (item === undefined || item === null) return;
+
+        if (typeof item === 'object') {
+            const svgItem = parseDiagramObjectToSVG(item);
+            if (svgItem && !cleaned.includes(svgItem)) {
+                cleaned.push(svgItem);
+            }
+            return;
+        }
+
         let s = String(item).trim();
         if (!s) return;
         if (s.startsWith("b64:")) {
@@ -108,7 +151,7 @@ export function setupMultipleChoiceUI(container, q, idx) {
                 if (ans.variations) {
                     variations = extractOptionVariations(ans.variations, null, null);
                 } else {
-                    variations = extractOptionVariations(ans.text || ans.answer_text || "", null, null);
+                    variations = extractOptionVariations(ans.text || ans.answer_text || ans, null, null);
                 }
             }
 
@@ -134,9 +177,22 @@ export function setupMultipleChoiceUI(container, q, idx) {
     q._mcqElements = [];
     q._selectedMcqIndex = -1;
 
+    // Detect if options contain graphical diagrams (element tiles, Bohr models, Lewis structures, or general SVGs)
+    const hasDiagram = options.some(opt => /<svg\b/i.test(opt.text));
+
+    let optionsWrapper = container;
+    if (hasDiagram) {
+        optionsWrapper = document.createElement('div');
+        optionsWrapper.className = 'mcq-diagram-grid';
+        container.appendChild(optionsWrapper);
+    }
+
     options.forEach((opt, i) => {
         let card = document.createElement('div');
         card.className = 'mcq-card';
+        if (hasDiagram || /<svg\b/i.test(opt.text)) {
+            card.classList.add('mcq-card-has-diagram');
+        }
         card.innerHTML = opt.text;
         
         card.onclick = () => {
@@ -152,7 +208,7 @@ export function setupMultipleChoiceUI(container, q, idx) {
         };
 
         q._mcqElements.push(card);
-        container.appendChild(card);
+        optionsWrapper.appendChild(card);
     });
 }
 
@@ -248,4 +304,3 @@ export function setupComplexMatchingUI(container, q, idx) {
         container.appendChild(row);
     });
 }
-

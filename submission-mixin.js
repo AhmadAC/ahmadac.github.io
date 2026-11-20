@@ -1,3 +1,5 @@
+
+
 // submission-mixin.js
 
 import { triggerConfetti, formatDisplayString, cleanQuizTitle, hideFloatingTextPopup } from './utils.js?v=2.2';
@@ -176,7 +178,8 @@ export const SubmissionMixin = {
                             let actualCorrect = fromB64(s._c);
                             slotEl.style.pointerEvents = 'none';
                             if (s.current === actualCorrect) {
-                                correctCount++; slotEl.className = "answer-slot correct";
+                                correctCount++; 
+                                slotEl.className = "answer-slot correct";
                             } else {
                                 slotEl.className = "answer-slot incorrect";
                                 slotEl.innerHTML = `${s.current || 'Empty'} (Req: ${actualCorrect})`;
@@ -215,7 +218,10 @@ export const SubmissionMixin = {
                         
                         if (i === actualCorrectIdx && i !== userIdx) {
                             card.classList.add('correct');
-                            card.innerHTML += " (Correct Answer)";
+                            const correctBadge = document.createElement('div');
+                            correctBadge.className = 'mcq-badge-text';
+                            correctBadge.innerText = '(Correct Answer)';
+                            card.appendChild(correctBadge);
                         }
                     }
                 });
@@ -497,3 +503,4 @@ export const SubmissionMixin = {
         };
     }
 };
+
