@@ -4,6 +4,8 @@
     width: 100%;
     margin-top: 10px;
     touch-action: pan-x pan-y pinch-zoom;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 body.offline-mode .atom-builder-widget-wrapper {
@@ -12,14 +14,17 @@ body.offline-mode .atom-builder-widget-wrapper {
 
 .atom-builder-container {
     display: flex;
-    flex-wrap: wrap; /* Allows stacking on smaller screens to prevent container squishing */
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 20px;
+    padding: 16px;
     color: var(--text-dark);
     touch-action: pan-x pan-y pinch-zoom;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 body.offline-mode .atom-builder-container {
@@ -27,32 +32,35 @@ body.offline-mode .atom-builder-container {
 }
 
 .atom-builder-left {
-    width: 280px;
-    flex-shrink: 0; /* Keeps banks at designated width without shrinking */
+    flex: 1 1 260px;
+    max-width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
+    box-sizing: border-box;
 }
 
 .atom-builder-left h3 {
     margin: 0 0 8px 0;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-dark);
 }
 
 .ab-bank-zone {
-    min-height: 70px;
+    min-height: 65px;
     border: 2px dashed var(--border-color);
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px;
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    gap: 8px;
+    gap: 6px;
     background: var(--card-even-bg);
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
     touch-action: manipulation;
+    box-sizing: border-box;
 }
 
 .ab-particle {
@@ -79,8 +87,8 @@ body.offline-mode .atom-builder-container {
     border-radius: 5px;
     font-weight: bold;
     font-size: 12px;
-    width: 80px;
-    height: 30px;
+    width: 78px;
+    height: 28px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -92,7 +100,6 @@ body.offline-mode .atom-builder-container {
 .ab-label-item:hover { transform: scale(1.05); }
 .ab-label-item:active { transform: scale(1.1); cursor: grabbing; }
 
-/* Click-to-Move Selection States */
 .ab-particle.selected, .ab-label-item.selected {
     box-shadow: 0 0 0 3px #F39C12, 0 0 15px rgba(243, 156, 18, 0.6);
     transform: scale(1.15) !important;
@@ -112,28 +119,32 @@ body.offline-mode .atom-builder-container {
 }
 
 .atom-builder-right {
-    flex: 1;
+    flex: 1 1 300px;
     display: flex;
     flex-direction: column;
     min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .ab-live-tracker {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     background: var(--header-bg);
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
     margin-bottom: 12px;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .ab-tracker-item {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
 }
 
@@ -149,7 +160,7 @@ body.offline-mode .atom-builder-container {
 .ab-badge.correct { background: #D5F5E3; color: #1E8449; border: 1px solid #2ECC71; }
 .ab-badge.incorrect { background: #FADBD8; color: #C0392B; border: 1px solid #E74C3C; }
 
-/* Responsive Scaling Wrapper for Mobile Viewports */
+/* Responsive Scaling Wrapper for Atom Visual */
 .ab-visual-wrapper {
     width: 100%;
     max-width: 550px;
@@ -157,25 +168,28 @@ body.offline-mode .atom-builder-container {
     overflow: hidden;
     position: relative;
     touch-action: pan-x pan-y pinch-zoom;
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
 }
 
 body.offline-mode .ab-visual-wrapper {
     touch-action: pan-y;
 }
 
-/* Fixed coordinate visualizer grid */
 .ab-atom-visual {
     position: relative;
     width: 550px;
-    min-width: 550px;
     height: 380px;
-    min-height: 380px;
     border-radius: 12px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     box-sizing: border-box;
     transition: box-shadow 0.3s;
     touch-action: pan-x pan-y pinch-zoom;
+    flex-shrink: 0;
+    transform-origin: top left;
 }
 
 body.offline-mode .ab-atom-visual {
@@ -184,11 +198,13 @@ body.offline-mode .ab-atom-visual {
 
 .ab-svg-bg {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
     pointer-events: none;
 }
 
-/* Repositioned Standalone Interactive Key (In Left Panel) */
 .ab-static-key {
     position: relative;
     background: var(--card-even-bg);
@@ -223,8 +239,10 @@ body.offline-mode .ab-atom-visual {
 .ab-key-row .ab-drop-zone { position: relative; }
 
 .ab-nucleus {
-    top: 140px; left: 210px;
-    width: 100px; height: 100px;
+    top: 140px; 
+    left: 210px;
+    width: 100px; 
+    height: 100px;
     border-radius: 50%;
     border: 2px dashed var(--border-color);
     background: rgba(0,0,0,0.02);
@@ -232,65 +250,109 @@ body.offline-mode .ab-atom-visual {
 
 .ab-nucleus-slot {
     position: absolute;
-    width: 22px; height: 22px;
+    width: 22px; 
+    height: 22px;
     border-radius: 50%;
-    pointer-events: none; /* Let parent nucleus catch clicks/drops */
+    pointer-events: none;
 }
 
 .ab-shell-slot {
-    width: 26px; height: 26px;
+    width: 26px; 
+    height: 26px;
     border-radius: 50%;
     border: 2px dashed var(--border-color);
-    display: flex; align-items: center; justify-content: center;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
     background: rgba(255,255,255,0.7);
 }
 
 .ab-label-zone {
-    width: 80px; height: 30px;
+    width: 80px; 
+    height: 30px;
     border: 2px dashed var(--border-color);
     border-radius: 5px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
     background: var(--card-bg);
 }
 
 .ab-label-zone.correct-drop { border-color: #2ECC71 !important; background: #EAFAF1 !important; color: #1E8449 !important; }
 .ab-label-zone.incorrect-drop { border-color: #E74C3C !important; background: #FDEDEC !important; color: #C0392B !important; }
 
+/* Responsive Extra Tasks (Symbol Choice & Config Input) */
 .ab-extra-tasks {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
     background: var(--header-bg);
-    padding: 12px 15px;
+    padding: 12px 14px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
+    box-sizing: border-box;
+    width: 100%;
 }
 
-.ab-task-box { flex: 1; display: flex; flex-direction: column; }
-.ab-task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.ab-task-header h4 { margin: 0; font-size: 13px; }
+.ab-task-box { 
+    flex: 1 1 200px; 
+    min-width: 0;
+    display: flex; 
+    flex-direction: column; 
+}
 
-.ab-symbol-options { display: flex; gap: 8px; }
+.ab-task-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 6px; 
+    gap: 6px;
+}
+
+.ab-task-header h4 { 
+    margin: 0; 
+    font-size: 12px; 
+    white-space: nowrap;
+}
+
+.ab-symbol-options { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap;
+}
+
 .ab-symbol-card {
     position: relative;
-    width: 45px; height: 55px;
+    width: 44px; 
+    height: 54px;
     border: 2px solid var(--border-color);
     border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: bold;
-    background: var(--card-bg); cursor: pointer;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 17px; 
+    font-weight: bold;
+    background: var(--card-bg); 
+    cursor: pointer;
     user-select: none;
     transition: all 0.2s;
     color: var(--text-dark);
     touch-action: manipulation;
+    box-sizing: border-box;
 }
-.ab-symbol-card.selected-symbol { border-color: var(--primary); background: var(--selected-bg); transform: scale(1.05); }
 
-/* Force dark text color on light green/red feedback backgrounds for high contrast in dark mode */
+.ab-symbol-card.selected-symbol { 
+    border-color: var(--primary); 
+    background: var(--selected-bg); 
+    transform: scale(1.04); 
+}
+
 .ab-symbol-card.correct-card { 
     border-color: #2ECC71 !important; 
     background-color: #EAFAF1 !important; 
     color: #1E8449 !important; 
 }
+
 .ab-symbol-card.incorrect-card { 
     border-color: #E74C3C !important; 
     background-color: #FDEDEC !important; 
@@ -301,13 +363,18 @@ body.offline-mode .ab-atom-visual {
 .ab-symbol-card .ab-num { position: absolute; bottom: 2px; left: 4px; font-size: 9px; font-weight: normal; }
 
 .ab-config-input {
-    padding: 8px;
+    padding: 7px 10px;
     border: 2px solid var(--border-color);
     border-radius: 6px;
-    font-size: 14px; width: 100px;
-    text-align: center; font-weight: bold;
-    background: var(--card-bg); color: var(--text-dark);
+    font-size: 13px; 
+    width: 100%;
+    max-width: 130px;
+    text-align: center; 
+    font-weight: bold;
+    background: var(--card-bg); 
+    color: var(--text-dark);
     transition: border-color 0.2s, background-color 0.2s;
+    box-sizing: border-box;
 }
 .ab-config-input:focus { border-color: var(--primary); outline: none; }
 .ab-config-input.correct-input { border-color: #2ECC71 !important; background: #EAFAF1 !important; color: #1E8449 !important;}
@@ -319,52 +386,23 @@ body.offline-mode .ab-atom-visual {
 }
 .flashing-red { animation: flashError 0.3s infinite; z-index: 50; }
 
-/* --- Mobile Responsive Overrides --- */
-@media (max-width: 600px) {
-    .atom-builder-container {
-        padding: 10px;
-        gap: 12px;
-    }
+/* Responsive adjustments for narrow viewport screens & multi-instance splits */
+.app-instance-container:not(:only-child) .atom-builder-container {
+    padding: 10px;
+    gap: 10px;
+}
 
-    .atom-builder-left {
-        width: 100%;
-        gap: 10px;
-    }
+.app-instance-container:not(:only-child) .ab-extra-tasks {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
 
-    .atom-builder-right {
-        width: 100%;
-    }
+.app-instance-container:not(:only-child) .ab-live-tracker {
+    padding: 6px 8px;
+    gap: 4px;
+}
 
-    .ab-live-tracker {
-        gap: 6px;
-        padding: 6px 8px;
-        justify-content: space-between;
-    }
-
-    .ab-tracker-item {
-        font-size: 11px;
-        gap: 3px;
-    }
-
-    .ab-extra-tasks {
-        flex-direction: column;
-        gap: 12px;
-        padding: 10px;
-    }
-
-    .ab-symbol-options {
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .ab-symbol-card {
-        width: 48px;
-        height: 56px;
-        font-size: 16px;
-    }
-
-    .ab-config-input {
-        width: 100%;
-        max-width: 140px;
-    }
+.app-instance-container:not(:only-child) .ab-tracker-item {
+    font-size: 10px;
 }

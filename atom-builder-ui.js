@@ -1,8 +1,7 @@
-
-// atom-builder-ui.js - Handles rendering, Multi-Select Bulk Move, Mobile Scaling, and Auto-Checking for Atom Builder questions
+// atom-builder-ui.js - Handles rendering, Multi-Select Bulk Move, Responsive Scaling, and Auto-Checking for Atom Builder questions
 
 export function setupAtomBuilderUI(container, q, idx) {
-    const quizInstance = this; // Capture parent class instance for updateProgress()
+    const quizInstance = this;
 
     q._isCorrect = false;
     q._userAnswer = null;
@@ -14,7 +13,6 @@ export function setupAtomBuilderUI(container, q, idx) {
     const widgetWrapper = document.createElement('div');
     widgetWrapper.className = 'atom-builder-widget-wrapper';
 
-    // Build the structural HTML layout with Interactive Key in left panel
     widgetWrapper.innerHTML = `
         <div class="atom-builder-container">
             <div class="atom-builder-left">
@@ -118,33 +116,52 @@ export function setupAtomBuilderUI(container, q, idx) {
 
     container.appendChild(widgetWrapper);
 
-    // Dynamic Mobile Viewport Scaling Logic
     const visualWrapper = widgetWrapper.querySelector('.ab-visual-wrapper');
     const visual = widgetWrapper.querySelector('.ab-atom-visual');
 
-    const fitVisual = () => {
+    const fitVisual = (providedWidth) => {
         if (!visualWrapper || !visual) return;
-        const containerWidth = visualWrapper.clientWidth;
-        if (containerWidth > 0 && containerWidth < 550) {
-            const scale = containerWidth / 550;
+
+        let availableWidth = providedWidth;
+        if (!availableWidth || availableWidth <= 0) {
+            const rightCol = visualWrapper.closest('.atom-builder-right');
+            if (rightCol && rightCol.clientWidth > 0) {
+                availableWidth = rightCol.clientWidth;
+            } else {
+                availableWidth = visualWrapper.clientWidth;
+            }
+        }
+
+        if (availableWidth > 0 && availableWidth < 550) {
+            const scale = availableWidth / 550;
             visual.style.transform = `scale(${scale})`;
             visual.style.transformOrigin = 'top left';
-            visualWrapper.style.height = `${380 * scale}px`;
+            visualWrapper.style.width = '100%';
+            visualWrapper.style.height = `${Math.ceil(380 * scale)}px`;
         } else {
             visual.style.transform = 'none';
+            visualWrapper.style.width = '100%';
             visualWrapper.style.height = '380px';
         }
     };
 
     if (window.ResizeObserver && visualWrapper) {
-        const ro = new ResizeObserver(() => fitVisual());
+        const ro = new ResizeObserver((entries) => {
+            for (let entry of entries) {
+                const crWidth = entry.contentRect ? entry.contentRect.width : 0;
+                fitVisual(crWidth);
+            }
+        });
         ro.observe(visualWrapper);
+        const rightCol = visualWrapper.closest('.atom-builder-right');
+        if (rightCol) ro.observe(rightCol);
     } else {
-        window.addEventListener('resize', fitVisual);
+        window.addEventListener('resize', () => fitVisual());
     }
-    setTimeout(fitVisual, 50);
 
-    // Initializer Data
+    setTimeout(() => fitVisual(), 50);
+    setTimeout(() => fitVisual(), 250);
+
     const pBank = widgetWrapper.querySelector('.p-bank');
     const lBank = widgetWrapper.querySelector('.l-bank');
 
@@ -171,7 +188,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         "Md","No","Lr","Rf","Db","Sg","Bh","Hs","Mt","Ds","Rg","Cn","Nh","Fl","Mc","Lv","Ts","Og"
     ];
 
-    // Deselect All Helper
     const deselectAll = () => {
         selectedItems.forEach(item => item.classList.remove('selected'));
         selectedItems = [];
@@ -181,7 +197,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         }
     };
 
-    widgetWrapper.addEventListener('click', deselectAll); // Global widget deselect listener
+    widgetWrapper.addEventListener('click', deselectAll);
 
     const createParticleEl = (type) => {
         const el = document.createElement('div');
@@ -193,7 +209,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         return el;
     };
 
-    // Populate Banks
     for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('proton'));
     for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('neutron'));
     for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('electron'));
@@ -207,7 +222,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         lBank.appendChild(el);
     });
 
-    // Setup Randomized Symbol Cards
     const symContainer = widgetWrapper.querySelector('.ab-symbol-options');
     let symOpts = [{ z: 3, a: 7, sym: 'Li' }];
     
@@ -233,7 +247,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         symContainer.appendChild(card);
     });
 
-    // Setup Config Input Formatting
     const cfgInput = widgetWrapper.querySelector('.ab-config-input');
     let prevVal = "";
     cfgInput.addEventListener('keydown', (e) => {
@@ -248,17 +261,16 @@ export function setupAtomBuilderUI(container, q, idx) {
         autoCheck();
     });
 
-    // Helper that preserves existing badge class names while switching state
     const updateBadgeEl = (badge, curr, target, textPending, textSuccess) => {
         if (!badge) return;
         if (curr === target) {
             badge.classList.remove('pending', 'incorrect');
             badge.classList.add('correct');
-            badge.innerText = textSuccess || `${textPending} ✓`;
+            badge.innerText = textSuccess || `${textPending} OK`;
         } else if (curr > target) {
             badge.classList.remove('pending', 'correct');
             badge.classList.add('incorrect');
-            badge.innerText = `${curr}/${target} ✗`;
+            badge.innerText = `${curr}/${target}`;
         } else {
             badge.classList.remove('correct', 'incorrect');
             badge.classList.add('pending');
@@ -266,7 +278,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         }
     };
 
-    // Main Auto Checker Engine
     const autoCheck = () => {
         const protons = widgetWrapper.querySelectorAll('.ab-nucleus .ab-particle[data-type="proton"]').length;
         const neutrons = widgetWrapper.querySelectorAll('.ab-nucleus .ab-particle[data-type="neutron"]').length;
@@ -288,7 +299,7 @@ export function setupAtomBuilderUI(container, q, idx) {
                 z.classList.add('incorrect-drop'); z.classList.remove('correct-drop');
             } else z.classList.remove('correct-drop', 'incorrect-drop');
         });
-        updateBadgeEl(widgetWrapper.querySelector('.ab-key-badge'), keyCorrect, 3, `${keyCorrect}/3`, "✓ Complete");
+        updateBadgeEl(widgetWrapper.querySelector('.ab-key-badge'), keyCorrect, 3, `${keyCorrect}/3`, "Complete");
 
         let diagramLabels = 0;
         widgetWrapper.querySelectorAll('.ab-atom-visual > .ab-label-zone').forEach(z => {
@@ -310,12 +321,12 @@ export function setupAtomBuilderUI(container, q, idx) {
                 isSymCorrect = true; selSym.classList.add('correct-card');
                 symBadge.classList.remove('pending', 'incorrect');
                 symBadge.classList.add('correct');
-                symBadge.innerText = '✓ Correct';
+                symBadge.innerText = 'Correct';
             } else {
                 selSym.classList.add('incorrect-card');
                 symBadge.classList.remove('pending', 'correct');
                 symBadge.classList.add('incorrect');
-                symBadge.innerText = '✗ Incorrect';
+                symBadge.innerText = 'Incorrect';
             }
         } else {
             symBadge.classList.remove('correct', 'incorrect');
@@ -331,12 +342,12 @@ export function setupAtomBuilderUI(container, q, idx) {
             isCfgCorrect = true; cfgInput.classList.add('correct-input');
             cfgBadge.classList.remove('pending', 'incorrect');
             cfgBadge.classList.add('correct');
-            cfgBadge.innerText = '✓ Correct';
+            cfgBadge.innerText = 'Correct';
         } else if (cfgVal.length > 0) {
             cfgInput.classList.add('incorrect-input');
             cfgBadge.classList.remove('pending', 'correct');
             cfgBadge.classList.add('incorrect');
-            cfgBadge.innerText = '✗ Incorrect';
+            cfgBadge.innerText = 'Incorrect';
         } else {
             cfgBadge.classList.remove('correct', 'incorrect');
             cfgBadge.classList.add('pending');
@@ -353,7 +364,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         }
     };
 
-    // Return to Bank Helper
     const returnToBank = (item) => {
         if (item.dataset.type.startsWith('label')) widgetWrapper.querySelector('.l-bank').appendChild(item);
         else widgetWrapper.querySelector('.p-bank').appendChild(item);
@@ -361,7 +371,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         autoCheck();
     };
 
-    // Placement Engine
     const tryPlace = (item, type, zone) => {
         if (item.parentElement === zone) {
             item.classList.remove('selected');
@@ -399,9 +408,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         }
     };
 
-    // --- Interactive Mouse Binding (Multi-Select + Drag-and-Drop) ---
     widgetWrapper.querySelectorAll('.ab-particle, .ab-label-item').forEach(item => {
-        // Drag Setup
         item.addEventListener('dragstart', (e) => {
             if (!selectedItems.includes(item)) {
                 deselectAll();
@@ -415,24 +422,21 @@ export function setupAtomBuilderUI(container, q, idx) {
             draggedItems.forEach(i => i.style.opacity = '0.4');
         });
         
-        item.addEventListener('dragend', (e) => {
+        item.addEventListener('dragend', () => {
             draggedItems.forEach(i => i.style.opacity = '1');
             draggedItems = [];
             deselectAll();
         });
 
-        // Multi-Select & Click Setup
         item.addEventListener('click', function(e) {
             e.stopPropagation();
             const isInBank = this.parentElement.classList.contains('ab-bank-zone');
 
-            // Scenario 1: Target Zone is already selected -> place this item into that zone immediately
             if (selectedZone) {
                 tryPlace(this, this.dataset.type, selectedZone);
                 return;
             }
 
-            // Scenario 2: Item is placed on atom diagram (not in bank)
             if (!isInBank) {
                 if (selectedItems.length === 0) {
                     returnToBank(this);
@@ -441,11 +445,10 @@ export function setupAtomBuilderUI(container, q, idx) {
                 }
             }
 
-            // Scenario 3: Toggle Multi-Selection
-            const idx = selectedItems.indexOf(this);
-            if (idx > -1) {
+            const itemIdx = selectedItems.indexOf(this);
+            if (itemIdx > -1) {
                 this.classList.remove('selected');
-                selectedItems.splice(idx, 1);
+                selectedItems.splice(itemIdx, 1);
             } else {
                 this.classList.add('selected');
                 selectedItems.push(this);
@@ -454,14 +457,13 @@ export function setupAtomBuilderUI(container, q, idx) {
     });
 
     widgetWrapper.querySelectorAll('.ab-drop-zone, .ab-bank-zone').forEach(zone => {
-        // Drag Receiver
         zone.addEventListener('dragover', (e) => {
             e.preventDefault();
             e.dataTransfer.dropEffect = 'move';
             zone.classList.add('drag-over');
         });
 
-        zone.addEventListener('dragleave', (e) => {
+        zone.addEventListener('dragleave', () => {
             zone.classList.remove('drag-over');
         });
 
@@ -475,18 +477,13 @@ export function setupAtomBuilderUI(container, q, idx) {
                     tryPlace(item, item.dataset.type, zone);
                 });
                 draggedItems = [];
-            } else if (draggedItem) {
-                tryPlace(draggedItem, draggedItem.dataset.type, zone);
-                draggedItem = null;
             }
             deselectAll();
         });
 
-        // Click Receiver (Zone)
         zone.addEventListener('click', function(e) {
             e.stopPropagation();
 
-            // Bulk Move: If items are multi-selected, place ALL of them into this zone
             if (selectedItems.length > 0) {
                 const itemsToPlace = [...selectedItems];
                 itemsToPlace.forEach(item => {
@@ -496,7 +493,6 @@ export function setupAtomBuilderUI(container, q, idx) {
                 return;
             }
 
-            // Toggle Target Zone Selection
             if (selectedZone === this) {
                 deselectAll();
             } else {
@@ -507,5 +503,5 @@ export function setupAtomBuilderUI(container, q, idx) {
         });
     });
 
-    autoCheck(); // Trigger initial state check safely
+    autoCheck();
 }

@@ -1,0 +1,202 @@
+// chemistry-svg.js - Pure SVG generators for Periodic Table tiles, Bohr models, and Lewis structures
+
+export function createElementTileSVG(opts = {}) {
+    const symbol = String(opts.symbol || "X");
+    const number = opts.number !== undefined ? String(opts.number) : "";
+    const name = String(opts.name || "");
+    const mass = opts.mass !== undefined ? String(opts.mass) : "";
+    const width = opts.width || 120;
+    const height = opts.height || 140;
+
+    return `<svg class="element-tile-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="${width}" height="${height}">
+        <rect class="tile-bg" x="3" y="3" width="114" height="134" rx="10" ry="10"/>
+        <text class="tile-number" x="12" y="24" font-size="14" font-weight="700">${number}</text>
+        <text class="tile-symbol" x="60" y="76" font-size="38" font-weight="800" text-anchor="middle">${symbol}</text>
+        <text class="tile-name" x="60" y="102" font-size="12" font-weight="600" text-anchor="middle">${name}</text>
+        <text class="tile-mass" x="60" y="124" font-size="12" font-weight="500" text-anchor="middle">${mass}</text>
+    </svg>`;
+}
+
+export function createBohrModelSVG(opts = {}) {
+    const rawShells = opts.shells || [2, 8, 5];
+    const shells = Array.isArray(rawShells) ? rawShells.map(Number) : String(rawShells).split(/[,\s]+/).map(Number);
+    const width = opts.width || 170;
+    const height = opts.height || 170;
+    const showConfig = opts.showConfig === true;
+
+    const cx = 100;
+    const cy = 100;
+    const numShells = Math.max(1, shells.length);
+    const maxRadius = 78;
+    const baseRadius = 26;
+    const radiusStep = (maxRadius - baseRadius) / Math.max(1, numShells);
+
+    let ringsSvg = "";
+    let electronsSvg = "";
+
+    // 4 Cardinal Compass Angles: N: -PI/2, E: 0, S: PI/2, W: PI
+    const compassBaseAngles = [
+        -Math.PI / 2, // North (0)
+        0,            // East  (1)
+        Math.PI / 2,  // South (2)
+        Math.PI       // West  (3)
+    ];
+
+    shells.forEach((electronCount, sIdx) => {
+        const r = baseRadius + (sIdx + 1) * radiusStep;
+        ringsSvg += `<circle class="bohr-shell-ring" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+
+        const count = Math.max(0, parseInt(electronCount, 10) || 0);
+        if (count === 0) return;
+
+        let compassCounts = [0, 0, 0, 0]; // [N, E, S, W]
+
+        if (sIdx === 0 && numShells > 1) {
+            // Innermost shell 1: 1 electron at North, 1 at South
+            if (count === 1) {
+                compassCounts = [1, 0, 0, 0];
+            } else {
+                compassCounts = [1, 0, 1, 0];
+            }
+        } else {
+            // Standard orbital shells: single occupancy first (N, E, S, W), then pair up (max 2 at each)
+            const singles = Math.min(count, 4);
+            for (let i = 0; i < singles; i++) {
+                compassCounts[i] = 1;
+            }
+            const pairs = Math.min(Math.max(0, count - 4), 4);
+            for (let i = 0; i < pairs; i++) {
+                compassCounts[i] = 2;
+            }
+        }
+
+        // Angular offset delta between twin electrons in a pair
+        const delta = Math.max(0.12, Math.min(0.24, 7.5 / r));
+
+        compassCounts.forEach((cNum, cIdx) => {
+            const baseAngle = compassBaseAngles[cIdx];
+            if (cNum === 1) {
+                const ex = cx + r * Math.cos(baseAngle);
+                const ey = cy + r * Math.sin(baseAngle);
+                electronsSvg += `<circle class="bohr-electron" cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.2" fill="#008ee2" stroke="#ffffff" stroke-width="1.5"/>`;
+            } else if (cNum >= 2) {
+                const ex1 = cx + r * Math.cos(baseAngle - delta);
+                const ey1 = cy + r * Math.sin(baseAngle - delta);
+                const ex2 = cx + r * Math.cos(baseAngle + delta);
+                const ey2 = cy + r * Math.sin(baseAngle + delta);
+                electronsSvg += `<circle class="bohr-electron" cx="${ex1.toFixed(1)}" cy="${ey1.toFixed(1)}" r="4.2" fill="#008ee2" stroke="#ffffff" stroke-width="1.5"/>`;
+                electronsSvg += `<circle class="bohr-electron" cx="${ex2.toFixed(1)}" cy="${ey2.toFixed(1)}" r="4.2" fill="#008ee2" stroke="#ffffff" stroke-width="1.5"/>`;
+            }
+        });
+    });
+
+    const configStr = shells.join(', ');
+
+    return `<svg class="bohr-model-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${width}" height="${height}">
+        ${ringsSvg}
+        <circle class="bohr-nucleus" cx="${cx}" cy="${cy}" r="11" fill="#94a3b8" stroke="#64748b" stroke-width="1.5"/>
+        ${electronsSvg}
+        ${showConfig ? `<text class="bohr-config-lbl" x="${cx}" y="194" font-size="11" font-weight="700" text-anchor="middle">(${configStr})</text>` : ''}
+    </svg>`;
+}
+
+export function createLewisStructureSVG(opts = {}) {
+    const symbol = String(opts.symbol || "X");
+    const valence = Math.min(8, Math.max(0, parseInt(opts.valence !== undefined ? opts.valence : (opts.dots !== undefined ? opts.dots : 0), 10)));
+    const width = opts.width || 120;
+    const height = opts.height || 120;
+
+    let dotCoords = [];
+    if (valence === 1) dotCoords = [{ cx: 50, cy: 18 }];
+    else if (valence === 2) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }];
+    else if (valence === 3) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }];
+    else if (valence === 4) dotCoords = [{ cx: 50, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 5) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 50 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 6) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 50, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence === 7) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 43, cy: 82 }, { cx: 57, cy: 82 }, { cx: 18, cy: 50 }];
+    else if (valence >= 8) dotCoords = [{ cx: 43, cy: 18 }, { cx: 57, cy: 18 }, { cx: 82, cy: 43 }, { cx: 82, cy: 57 }, { cx: 43, cy: 82 }, { cx: 57, cy: 82 }, { cx: 18, cy: 43 }, { cx: 18, cy: 57 }];
+
+    const dotsSvg = dotCoords.map(d => `<circle class="lewis-dot" cx="${d.cx}" cy="${d.cy}" r="4.2" fill="#008ee2"/>`).join("");
+
+    return `<svg class="lewis-structure-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${width}" height="${height}">
+        <text class="lewis-symbol" x="50" y="60" font-size="34" font-weight="bold" text-anchor="middle">${symbol}</text>
+        ${dotsSvg}
+    </svg>`;
+}
+
+export function expandDiagramShortcodesAndTags(text) {
+    if (!text || typeof text !== 'string') return text;
+
+    text = text.replace(/<element-tile\b([^>]*)(?:>(?:[\s\S]*?<\/element-tile>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createElementTileSVG({
+            symbol: getAttr('symbol'),
+            number: getAttr('number'),
+            name: getAttr('name'),
+            mass: getAttr('mass')
+        });
+    });
+
+    text = text.replace(/<bohr-model\b([^>]*)(?:>(?:[\s\S]*?<\/bohr-model>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createBohrModelSVG({
+            symbol: getAttr('symbol'),
+            protons: getAttr('protons'),
+            shells: getAttr('shells') || [2, 8, 5]
+        });
+    });
+
+    text = text.replace(/<lewis-structure\b([^>]*)(?:>(?:[\s\S]*?<\/lewis-structure>)?|\/>)/gi, (match, attrs) => {
+        const cleanAttrs = attrs.replace(/&quot;/g, '"');
+        const getAttr = (name) => {
+            const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
+            return m ? m[1] : '';
+        };
+        return createLewisStructureSVG({
+            symbol: getAttr('symbol'),
+            valence: getAttr('valence') || getAttr('dots') || 0
+        });
+    });
+
+    text = text.replace(/\[ELEMENT:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        let number = "", symbol = "", name = "", mass = "";
+        if (/^\d+$/.test(parts[0])) {
+            number = parts[0];
+            symbol = parts[1] || "";
+            name = parts[2] || "";
+            mass = parts[3] || "";
+        } else {
+            symbol = parts[0] || "";
+            number = parts[1] || "";
+            name = parts[2] || "";
+            mass = parts[3] || "";
+        }
+        return createElementTileSVG({ symbol, number, name, mass });
+    });
+
+    text = text.replace(/\[BOHR:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        let symbol = parts[0] || "";
+        let shellsStr = parts.length > 2 ? parts[2] : (parts[1] || "2,8,5");
+        let protons = parts.length > 2 ? parts[1] : "";
+        return createBohrModelSVG({ symbol, protons, shells: shellsStr });
+    });
+
+    text = text.replace(/\[LEWIS:([^\]]+)\]/gi, (match, body) => {
+        const parts = body.split(':').map(s => s.trim());
+        const symbol = parts[0] || "X";
+        const valence = parts[1] || 0;
+        return createLewisStructureSVG({ symbol, valence });
+    });
+
+    return text;
+}

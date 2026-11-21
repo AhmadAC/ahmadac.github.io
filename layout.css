@@ -7,17 +7,16 @@
 }
 
 .app-instance-container {
-    flex: 1; /* Each instance grows to fill space */
-    min-width: 0; /* Prevent flex overflow */
-    min-height: 0; /* Prevent flex overflow */
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
     background-color: var(--bg-quiz);
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden; /* Prevent content from spilling */
+    overflow: hidden;
 }
 
-/* Add a separator between instances */
 .app-instance-container:not(:first-child) {
     border-left: 2px solid #999;
 }
@@ -28,12 +27,21 @@
     display: none !important;
 }
 
+/* Reclaim space in multi-instance split view to prevent widget clipping */
+.app-instance-container:not(:only-child) .quiz-content {
+    padding: 12px 10px;
+}
+
+.app-instance-container:not(:only-child) .question-content {
+    padding: 10px 8px;
+}
+
 .view {
     display: none;
     flex-direction: column;
-    flex: 1; /* Grow to fill container */
+    flex: 1;
     height: 100%;
-    min-height: 0; /* Prevent flex overflow */
+    min-height: 0;
 }
 .view.active {
     display: flex;
@@ -42,9 +50,9 @@
 .scroll-area {
     flex: 1;
     overflow-y: auto;
-    overflow-x: hidden; /* Prevent horizontal scrollbars completely */
+    overflow-x: hidden;
     padding: 20px;
-    min-height: 0; /* Allow scrolling without pushing container */
+    min-height: 0;
     position: relative;
 }
 
@@ -53,7 +61,7 @@
     align-items: center;
     padding: 15px 20px;
     background-color: var(--bg-quiz);
-    flex-shrink: 0; /* Prevent shrinking */
+    flex-shrink: 0;
 }
 .header-row h2 {
     font-size: 18px;
@@ -75,7 +83,7 @@
     font-weight: bold;
 }
 
-/* Redesigned Single-Row Quiz Footer Layout */
+/* Single-Row Quiz Footer Layout */
 .footer-row {
     display: flex;
     align-items: center;
@@ -84,7 +92,7 @@
     padding: 8px 14px;
     background-color: var(--footer-bg);
     border-top: 1px solid var(--border-color);
-    flex-shrink: 0; /* Prevent shrinking out of view */
+    flex-shrink: 0;
     position: relative;
     box-sizing: border-box;
 }
@@ -99,7 +107,7 @@
 
 .flex-spacer { flex: 1; }
 
-/* --- TWO-ROW QUIZ/DOC HEADER STYLES --- */
+/* Two-Row Quiz/Doc Header Styles */
 .quiz-header {
     display: flex;
     flex-direction: column;
@@ -111,7 +119,6 @@
     min-width: 0;
 }
 
-/* Reserve space on the right for fixed theme button in single-screen view */
 .app-instance-container:only-child .quiz-header {
     padding-right: 70px;
 }
@@ -161,6 +168,7 @@
     display: flex;
     flex: 1;
     min-height: 0;
+    min-width: 0;
 }
 
 .quiz-main-content {
@@ -176,6 +184,7 @@
 
 .quiz-content {
     padding: 25px;
+    min-width: 0;
 }
 
 .quiz-sidebar {
@@ -187,7 +196,6 @@
     padding: 20px 0;
 }
 
-/* Custom scrollbar for the sidebar */
 .quiz-sidebar::-webkit-scrollbar {
     width: 4px;
 }
@@ -203,7 +211,7 @@
     align-items: center;
 }
 
-/* --- DOCUMENT / HOMEWORK PAGE STYLES --- */
+/* Document / Homework Page Styles */
 .document-scroll-area {
     padding: 0;
     background-color: var(--border-color);
@@ -222,7 +230,7 @@
     height: 100%;
 }
 
-/* --- MOBILE SPECIFIC LAYOUT ADJUSTMENTS --- */
+/* Mobile Specific Layout Adjustments */
 @media (max-width: 600px) {
     .view-class-select {
         padding-top: 55px !important;

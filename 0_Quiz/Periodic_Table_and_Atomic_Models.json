@@ -1,4 +1,3 @@
-
 [
     {
         "question_name": "Question 1",
@@ -164,7 +163,9 @@
         "a": "<element-tile symbol=\"P\" number=\"15\" name=\"Phosphorus\" mass=\"30.974\"></element-tile>",
         "b": "<element-tile symbol=\"Si\" number=\"14\" name=\"Silicon\" mass=\"28.085\"></element-tile>",
         "c": "<element-tile symbol=\"S\" number=\"16\" name=\"Sulfur\" mass=\"32.06\"></element-tile>",
-        "d": "<element-tile symbol=\"N\" number=\"7\" name=\"Nitrogen\" mass=\"14.007\"></element-tile>"
+        "d": "<element-tile symbol=\"N\" number=\"7\" name=\"Nitrogen\" mass=\"14.007\"></element-tile>",
+        "e": "<element-tile symbol=\"Al\" number=\"13\" name=\"Aluminum\" mass=\"26.982\"></element-tile>",
+        "f": "<element-tile symbol=\"Cl\" number=\"17\" name=\"Chlorine\" mass=\"35.45\"></element-tile>"
     },
     {
         "url": "",
@@ -173,22 +174,26 @@
         "points": 1.0,
         "correct ans index": "2.0",
         "question text": "Which Bohr model correctly represents neutral element X (Phosphorus) with electron configuration (2, 8, 5)?",
-        "a": "<bohr-model symbol=\"N\" shells=\"2, 5\"></bohr-model>",
-        "b": "<bohr-model symbol=\"P\" shells=\"2, 8, 5\"></bohr-model>",
-        "c": "<bohr-model symbol=\"Si\" shells=\"2, 8, 4\"></bohr-model>",
-        "d": "<bohr-model symbol=\"S\" shells=\"2, 8, 6\"></bohr-model>"
+        "a": "<bohr-model shells=\"2, 5\"></bohr-model>",
+        "b": "<bohr-model shells=\"2, 8, 5\"></bohr-model>",
+        "c": "<bohr-model shells=\"2, 8, 4\"></bohr-model>",
+        "d": "<bohr-model shells=\"2, 8, 6\"></bohr-model>",
+        "e": "<bohr-model shells=\"2, 8, 3\"></bohr-model>",
+        "f": "<bohr-model shells=\"2, 8, 8\"></bohr-model>"
     },
     {
         "url": "",
         "question number": "Q13",
         "type": "multiple_choice_question",
         "points": 1.0,
-        "correct ans index": "3.0",
+        "correct ans index": "4.0",
         "question text": "Which Lewis dot diagram correctly represents neutral element X (Phosphorus) with 5 valence electrons?",
-        "a": "<lewis-structure symbol=\"P\" valence=\"3\"></lewis-structure>",
-        "b": "<lewis-structure symbol=\"P\" valence=\"4\"></lewis-structure>",
-        "c": "<lewis-structure symbol=\"P\" valence=\"5\"></lewis-structure>",
-        "d": "<lewis-structure symbol=\"P\" valence=\"6\"></lewis-structure>"
+        "a": "<lewis-structure symbol=\"P\" valence=\"1\"></lewis-structure>",
+        "b": "<lewis-structure symbol=\"P\" valence=\"3\"></lewis-structure>",
+        "c": "<lewis-structure symbol=\"P\" valence=\"4\"></lewis-structure>",
+        "d": "<lewis-structure symbol=\"P\" valence=\"5\"></lewis-structure>",
+        "e": "<lewis-structure symbol=\"P\" valence=\"6\"></lewis-structure>",
+        "f": "<lewis-structure symbol=\"P\" valence=\"7\"></lewis-structure>"
     },
     {
         "url": "",
