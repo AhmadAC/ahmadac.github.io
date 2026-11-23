@@ -168,6 +168,26 @@ export function setupMultipleChoiceUI(container, q, idx) {
         });
     }
 
+    // Dynamic Option Sampling: Limit to max_options (e.g. 6) while guaranteeing correct option inclusion
+    const maxOptionsRaw = q.max_options ?? q.options_limit ?? q['max options'] ?? q._maxOptions ?? (this && this.maxOptionsPerQuiz);
+    const maxLimit = (maxOptionsRaw !== undefined && maxOptionsRaw !== null) ? parseInt(maxOptionsRaw, 10) : null;
+
+    if (maxLimit && maxLimit > 1 && options.length > maxLimit) {
+        const correctOpt = options.find(o => o.is_correct);
+        const incorrectOpts = options.filter(o => !o.is_correct);
+
+        // Randomly shuffle incorrect choices so hidden options rotate in on every quiz run
+        incorrectOpts.sort(() => Math.random() - 0.5);
+
+        const sampled = incorrectOpts.slice(0, maxLimit - 1);
+        if (correctOpt) {
+            sampled.push(correctOpt);
+        } else if (incorrectOpts[maxLimit - 1]) {
+            sampled.push(incorrectOpts[maxLimit - 1]);
+        }
+        options = sampled;
+    }
+
     options.sort(() => Math.random() - 0.5);
 
     let newCorrectIdx = options.findIndex(o => o.is_correct);

@@ -1,4 +1,3 @@
-
 /* quiz-questions.css - Question Frames, MCQ Options, Word Banks, Modals, Results, and Global UI */
 
 .quiz-info-section {
@@ -175,19 +174,12 @@ body.dark-theme .bohr-model-svg .bohr-shell-ring {
     stroke: #64748b;
 }
 .bohr-model-svg .bohr-nucleus {
-    fill: var(--header-bg, #f5f5f5);
-    stroke: var(--border-color, #c7cdd1);
+    fill: #94a3b8;
+    stroke: #64748b;
 }
 body.dark-theme .bohr-model-svg .bohr-nucleus {
-    fill: var(--header-bg, #303e4b);
-    stroke: var(--border-color, #4a5b6a);
-}
-.bohr-model-svg .bohr-nucleus-text {
-    fill: var(--text-dark);
-    font-family: inherit;
-}
-body.dark-theme .bohr-model-svg .bohr-nucleus-text {
-    fill: var(--text-dark, #f8fafc);
+    fill: #64748b;
+    stroke: #94a3b8;
 }
 .bohr-model-svg .bohr-electron {
     fill: var(--primary, #008ee2);
@@ -221,10 +213,61 @@ body.dark-theme .lewis-structure-svg .lewis-dot {
     fill: #38bdf8;
 }
 
+/* --- MOLECULAR LEWIS STRUCTURE SVG STYLES --- */
+.molecular-lewis-svg {
+    display: block;
+    margin: 4px auto;
+    max-width: 100%;
+    height: auto;
+}
+.molecular-lewis-svg .mol-atom {
+    fill: var(--text-dark, #2d3b45);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 26px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+body.dark-theme .molecular-lewis-svg .mol-atom {
+    fill: var(--text-dark, #f8fafc);
+}
+.molecular-lewis-svg .mol-bond {
+    stroke: var(--text-dark, #2d3b45);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+body.dark-theme .molecular-lewis-svg .mol-bond {
+    stroke: var(--text-dark, #f8fafc);
+}
+.molecular-lewis-svg .mol-dot {
+    fill: var(--primary, #008ee2);
+}
+body.dark-theme .molecular-lewis-svg .mol-dot {
+    fill: #38bdf8;
+}
+.molecular-lewis-svg .mol-bracket {
+    stroke: var(--text-dark, #2d3b45);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: square;
+}
+body.dark-theme .molecular-lewis-svg .mol-bracket {
+    stroke: var(--text-dark, #f8fafc);
+}
+.molecular-lewis-svg .mol-charge {
+    fill: var(--text-dark, #2d3b45);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 14px;
+}
+body.dark-theme .molecular-lewis-svg .mol-charge {
+    fill: var(--text-dark, #f8fafc);
+}
+
 /* Responsive Grid for MCQ Cards with SVGs */
 .mcq-diagram-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
     margin-bottom: 8px;
     align-items: stretch;
@@ -314,9 +357,23 @@ body.dark-theme .lewis-structure-svg .lewis-dot {
     position: sticky;
     top: 0;
     z-index: 100;
+    max-height: 190px;
+    overflow-y: auto;
 }
 body.dark-theme .sticky-word-bank {
     background-color: var(--card-bg, #2d3b46);
+}
+
+.sticky-word-bank .element-tile-svg,
+.sticky-word-bank .bohr-model-svg,
+.sticky-word-bank .lewis-structure-svg,
+.sticky-word-bank .molecular-lewis-svg,
+.answer-slot .element-tile-svg,
+.answer-slot .bohr-model-svg,
+.answer-slot .lewis-structure-svg,
+.answer-slot .molecular-lewis-svg {
+    max-height: 65px;
+    width: auto;
 }
 
 .word-bank-btn {
@@ -396,7 +453,7 @@ body.dark-theme .sticky-word-bank {
     font-weight: bold;
 }
 
-/* --- RESULTS AND FEEDBACK STYLES --- */
+/* Results and Feedback Styles */
 .quiz-result-box {
     margin: 10px 20px;
     border-radius: 5px;
@@ -446,7 +503,6 @@ body.dark-theme .sticky-word-bank {
     text-decoration: underline dotted #e74c3c;
 }
 
-/* Floating Tooltip Bubble for Ellipsized Text (Hover + Touch Tap) */
 .text-popup-bubble {
     position: fixed;
     z-index: 2000000;
@@ -495,7 +551,6 @@ body.dark-theme .text-popup-bubble {
 .res-detail { font-size: 12px; color: var(--text-dark); margin: 0; }
 .res-score { font-size: 16px; font-weight: bold; color: var(--text-dark); }
 
-/* --- SIDEBAR NAVIGATION BUTTONS --- */
 .btn-sidebar-q {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -549,31 +604,6 @@ body.dark-theme .text-popup-bubble {
     background-color: transparent;
 }
 
-/* --- QR CODE BUTTON ON MAIN SCREEN --- */
-.view-class-select {
-    position: relative;
-}
-
-.btn-qr-trigger {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background-color: var(--card-bg);
-    color: var(--text-dark);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    width: 38px;
-    height: 38px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    z-index: 100;
-    transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
-}
-
-/* Show the QR button only in offline desktop server mode */
 body.offline-mode .btn-qr-trigger {
     display: flex;
 }
@@ -585,7 +615,6 @@ body.offline-mode .btn-qr-trigger {
     transform: scale(1.06);
 }
 
-/* Position adjustment for the right-most container to leave room for fixed top buttons */
 .app-instance-container:last-child .btn-qr-trigger {
     right: 220px;
 }
@@ -594,7 +623,6 @@ body.offline-mode .btn-qr-trigger {
     right: 15px;
 }
 
-/* --- MAIN PAGE VERSION BADGE --- */
 .app-version-lbl {
     position: absolute;
     bottom: 15px;
@@ -608,7 +636,6 @@ body.offline-mode .btn-qr-trigger {
     letter-spacing: 0.5px;
 }
 
-/* --- EXPANDED QR CODE MODAL OVERLAY --- */
 .qr-modal-overlay {
     position: fixed;
     top: 0;
@@ -663,7 +690,6 @@ body.offline-mode .btn-qr-trigger {
     padding-top: 12px;
 }
 
-/* --- TOP FIXED CONTROLS --- */
 #theme-toggle-btn {
     position: fixed;
     top: 10px;
@@ -712,7 +738,6 @@ body:not(.dark-theme) .moon-icon { display: block; }
     background-color: #3f5161;
 }
 
-/* --- FRACTIONS --- */
 .fraction {
     display: inline-flex;
     flex-direction: column;
@@ -733,7 +758,6 @@ body:not(.dark-theme) .moon-icon { display: block; }
     text-align: center;
 }
 
-/* --- CONFIGURATION MODALS (CTRL+0 / CTRL+9) --- */
 .modal-overlay {
     position: fixed; 
     top: 0; 
@@ -858,200 +882,7 @@ body.dark-theme .feature-toggle-group label {
     color: white;
 }
 
-/* --- SUBJECT MANAGER GUI STYLES --- */
-.subject-manager-box {
-    background: #25333f;
-    border: 1px solid #3e5060;
-    border-radius: 6px;
-    padding: 12px 15px;
-    margin-bottom: 15px;
-}
-.subject-manager-title {
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-.subject-manager-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.subject-grade-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    background: #1c2730;
-    padding: 8px 12px;
-    border-radius: 4px;
-}
-.subject-grade-header {
-    font-size: 12px;
-    color: #b0bec5;
-    min-width: 120px;
-}
-.subject-pills-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    flex: 1;
-}
-.no-subjects-label {
-    font-size: 11px;
-    color: #78909c;
-    font-style: italic;
-}
-.subject-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--primary);
-    color: #ffffff;
-    padding: 3px 8px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: bold;
-}
-.btn-pill-action {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 12px;
-    padding: 0 2px;
-    line-height: 1;
-}
-.btn-pill-action:hover {
-    color: #ffcdd2;
-}
-.subject-add-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-.subject-add-input {
-    padding: 4px 8px;
-    font-size: 11px;
-    border-radius: 3px;
-    border: 1px solid #546e7a;
-    background: var(--card-bg);
-    color: var(--text-dark);
-    width: 150px;
-}
-.btn-add-subject {
-    background: #2e7d32;
-    color: white;
-    border: none;
-    padding: 4px 8px;
-    border-radius: 3px;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-}
-.btn-add-subject:hover { background: #388e3c; }
-
-/* Mapping Table Layout */
-.mapping-grid-header, .mapping-row {
-    display: grid; 
-    grid-template-columns: 2.0fr 0.6fr 3.8fr 0.8fr 0.5fr; 
-    gap: 10px; 
-    align-items: center;
-    padding: 10px 0; 
-    border-bottom: 1px solid var(--border-color);
-}
-.mapping-grid-header { font-weight: bold; color: var(--primary); }
-.hide-col-header { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--primary); }
-.mapping-row { font-size: 14px; color: #ffffff; }
-.mapping-quiz-name { color: #ffffff !important; font-weight: bold; word-break: break-word; }
-.mapping-quiz-pts { color: #cfd8dc !important; }
-
-.class-assignment-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.grade-subject-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border-left: 2px solid #37474f;
-    padding-left: 6px;
-}
-
-.subject-toggle-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
-}
-
-.subject-tag-label {
-    font-size: 10px;
-    font-weight: bold;
-    color: #90caf9;
-    margin-right: 2px;
-}
-
-.quick-toggle {
-    background: #25333f;
-    color: #90a4ae;
-    border: 1px dashed #546e7a;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.15s;
-}
-.quick-toggle:hover {
-    background: #37474f;
-    color: #ffffff;
-    border-color: #78909c;
-}
-.quick-toggle.active {
-    background: #0288d1 !important;
-    color: #ffffff !important;
-    border-style: solid !important;
-    border-color: #0288d1 !important;
-}
-
-.class-toggle { 
-    background: #394b59; 
-    color: #e0e6ed; 
-    border: 1px solid #5c7080;
-    padding: 2px 5px; 
-    border-radius: 3px; 
-    font-size: 10px; 
-    font-weight: 600;
-    cursor: pointer; 
-    user-select: none;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.class-toggle:hover {
-    background: #486074;
-    color: #ffffff;
-}
-.class-toggle.active { 
-    background: var(--primary) !important; 
-    color: #ffffff !important; 
-    border-color: var(--primary) !important; 
-}
-.btn-delete { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-.btn-delete:hover { background: #c0392b; }
-
-.rearrange-controls { display: none; flex-direction: column; gap: 4px; margin-right: 15px;}
-body.rearrange-active .rearrange-controls { display: flex; flex-direction: row; align-items: center;}
-body.rearrange-active .btn-week-action, 
-body.rearrange-active .assignment-status-lbl { display: none; }
-.btn-up, .btn-down { background: var(--bg-main); color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 10px; padding: 4px 6px; }
-.btn-up:hover, .btn-down:hover { background: #4e6477; }
-
-/* --- RESPONSIVE ADJUSTMENTS --- */
+/* Responsive adjustments */
 @media (max-width: 600px) {
     #theme-toggle-btn {
         top: 12px !important;
@@ -1078,4 +909,3 @@ body.rearrange-active .assignment-status-lbl { display: none; }
         gap: 8px !important;
     }
 }
-

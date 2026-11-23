@@ -1,5 +1,9 @@
 // chemistry-svg.js - Pure SVG generators for Periodic Table tiles, Bohr models, and Lewis structures
 
+import { createMolecularLewisSVG } from './molecular-lewis-svg.js?v=2.2';
+
+export { createMolecularLewisSVG };
+
 export function createElementTileSVG(opts = {}) {
     const symbol = String(opts.symbol || "X");
     const number = opts.number !== undefined ? String(opts.number) : "";
@@ -34,7 +38,6 @@ export function createBohrModelSVG(opts = {}) {
     let ringsSvg = "";
     let electronsSvg = "";
 
-    // 4 Cardinal Compass Angles: N: -PI/2, E: 0, S: PI/2, W: PI
     const compassBaseAngles = [
         -Math.PI / 2, // North (0)
         0,            // East  (1)
@@ -49,17 +52,25 @@ export function createBohrModelSVG(opts = {}) {
         const count = Math.max(0, parseInt(electronCount, 10) || 0);
         if (count === 0) return;
 
-        let compassCounts = [0, 0, 0, 0]; // [N, E, S, W]
+        let compassCounts = [0, 0, 0, 0];
 
-        if (sIdx === 0 && numShells > 1) {
-            // Innermost shell 1: 1 electron at North, 1 at South
+        // First shell always places electrons at North and South (never North and East)
+        if (sIdx === 0) {
             if (count === 1) {
                 compassCounts = [1, 0, 0, 0];
-            } else {
+            } else if (count === 2) {
                 compassCounts = [1, 0, 1, 0];
+            } else {
+                const singles = Math.min(count, 4);
+                for (let i = 0; i < singles; i++) {
+                    compassCounts[i] = 1;
+                }
+                const pairs = Math.min(Math.max(0, count - 4), 4);
+                for (let i = 0; i < pairs; i++) {
+                    compassCounts[i] = 2;
+                }
             }
         } else {
-            // Standard orbital shells: single occupancy first (N, E, S, W), then pair up (max 2 at each)
             const singles = Math.min(count, 4);
             for (let i = 0; i < singles; i++) {
                 compassCounts[i] = 1;
@@ -70,7 +81,6 @@ export function createBohrModelSVG(opts = {}) {
             }
         }
 
-        // Angular offset delta between twin electrons in a pair
         const delta = Math.max(0.12, Math.min(0.24, 7.5 / r));
 
         compassCounts.forEach((cNum, cIdx) => {
@@ -101,6 +111,10 @@ export function createBohrModelSVG(opts = {}) {
 }
 
 export function createLewisStructureSVG(opts = {}) {
+    if (opts.molecule || opts.mol) {
+        return createMolecularLewisSVG(opts);
+    }
+
     const symbol = String(opts.symbol || "X");
     const valence = Math.min(8, Math.max(0, parseInt(opts.valence !== undefined ? opts.valence : (opts.dots !== undefined ? opts.dots : 0), 10)));
     const width = opts.width || 120;
@@ -160,10 +174,18 @@ export function expandDiagramShortcodesAndTags(text) {
             const m = cleanAttrs.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
             return m ? m[1] : '';
         };
+        const mol = getAttr('molecule') || getAttr('mol');
+        if (mol) {
+            return createMolecularLewisSVG({ molecule: mol });
+        }
         return createLewisStructureSVG({
             symbol: getAttr('symbol'),
             valence: getAttr('valence') || getAttr('dots') || 0
         });
+    });
+
+    text = text.replace(/\[LEWIS_MOL:([^\]]+)\]/gi, (match, body) => {
+        return createMolecularLewisSVG({ molecule: body.trim() });
     });
 
     text = text.replace(/\[ELEMENT:([^\]]+)\]/gi, (match, body) => {

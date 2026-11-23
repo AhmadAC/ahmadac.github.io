@@ -155,6 +155,7 @@ export const QuizRendererMixin = {
 
             let infoContent = "";
             let isVariationOn = false;
+            let maxOptionsPerQuiz = null;
 
             const checkVariationFlag = (obj) => {
                 if (!obj || typeof obj !== 'object') return false;
@@ -176,6 +177,9 @@ export const QuizRendererMixin = {
                     if (checkVariationFlag(metaItem.quiz_metadata)) {
                         isVariationOn = true;
                     }
+                    if (metaItem.quiz_metadata.max_options !== undefined) {
+                        maxOptionsPerQuiz = parseInt(metaItem.quiz_metadata.max_options, 10);
+                    }
                 }
                 if (!isVariationOn) {
                     for (const item of rawData) {
@@ -192,6 +196,9 @@ export const QuizRendererMixin = {
                 if (checkVariationFlag(rawData.quiz_metadata) || checkVariationFlag(rawData)) {
                     isVariationOn = true;
                 }
+                if (rawData.quiz_metadata.max_options !== undefined) {
+                    maxOptionsPerQuiz = parseInt(rawData.quiz_metadata.max_options, 10);
+                }
             } else if (rawData && typeof rawData === 'object') {
                 if (checkVariationFlag(rawData)) {
                     isVariationOn = true;
@@ -199,6 +206,7 @@ export const QuizRendererMixin = {
             }
 
             this.isVariationOn = isVariationOn;
+            this.maxOptionsPerQuiz = maxOptionsPerQuiz;
 
             const infoSection = this.root.querySelector('.quiz-info-section');
             const infoContentDiv = this.root.querySelector('.info-content');
@@ -265,6 +273,10 @@ export const QuizRendererMixin = {
                     q._variationOn = (s === true || s === 1 || s === 'true' || s === '1' || s === 'on' || s === 'yes' || s === 'enabled');
                 } else {
                     q._variationOn = isVariationOn;
+                }
+
+                if (maxOptionsPerQuiz && q.max_options === undefined) {
+                    q.max_options = maxOptionsPerQuiz;
                 }
 
                 const type = q.type || q.question_type;

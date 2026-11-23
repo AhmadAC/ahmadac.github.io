@@ -1,5 +1,8 @@
 {
+    "Bohr_Models_Quiz": "Bohr_Models_Quiz.json",
+    "Molecular_Lewis_Structures_Quiz": "Molecular_Lewis_Structures_Quiz.json",
     "Periodic_Table_and_Atomic_Models": "Periodic_Table_and_Atomic_Models.json",
+    "Periodic_Table_Tiles_1_to_20": "Periodic_Table_Tiles_1_to_20.json",
     "bonus_list": "bonus/bonus_list.json",
     "Review_1": "bonus/Review_1.json",
     "Review_2": "bonus/Review_2.json",
