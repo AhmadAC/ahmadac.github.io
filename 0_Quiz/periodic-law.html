@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodic Law: Shells, Groups & Overlapping Dot-and-Cross Models</title>
+    <style>
+        :root[data-theme="light"] {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --card-subtle: #f1f5f9;
+            --border: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --primary-subtle: #e0f2fe;
+            --nucleus-fill: #334155;
+            --nucleus-text: #ffffff;
+            --electron-dot: #0284c7;
+            --electron-cross: #ef4444;
+            --shell-stroke: #94a3b8;
+            --shell-overlap: rgba(2, 132, 199, 0.08);
+            --bond-color: #1e293b;
+            --bracket-color: #334155;
+            --toggle-bg: #e2e8f0;
+            --highlight-bg: #fef3c7;
+            --highlight-border: #f59e0b;
+            --highlight-text: #854d0e;
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0b1120;
+            --card-bg: #1e293b;
+            --card-subtle: #0f172a;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --primary: #38bdf8;
+            --primary-hover: #7dd3fc;
+            --primary-subtle: #082f49;
+            --nucleus-fill: #475569;
+            --nucleus-text: #ffffff;
+            --electron-dot: #38bdf8;
+            --electron-cross: #f87171;
+            --shell-stroke: #64748b;
+            --shell-overlap: rgba(56, 189, 248, 0.12);
+            --bond-color: #cbd5e1;
+            --bracket-color: #94a3b8;
+            --toggle-bg: #334155;
+            --highlight-bg: #451a03;
+            --highlight-border: #d97706;
+            --highlight-text: #fde68a;
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: clamp(10px, 2vw, 24px);
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(16px, 2.5vw, 28px);
+            width: 100%;
+        }
+
+        /* Top Header */
+        header {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: clamp(16px, 2.5vw, 24px);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .header-text h1 {
+            font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .header-text p {
+            font-size: clamp(0.85rem, 1.2vw, 0.98rem);
+            opacity: 0.95;
+            max-width: 780px;
+        }
+
+        .theme-toggle-btn {
+            background: var(--toggle-bg);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: clamp(14px, 2vw, 24px);
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-subtle);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        /* Rules Cards */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .rule-card {
+            background: var(--card-subtle);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .rule-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .rule-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .callout-pill {
+            display: inline-block;
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            border: 1px solid var(--highlight-border);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            margin-top: 6px;
+            font-size: 0.82rem;
+        }
+
+        /* Stacked Explorer: Periodic Table ON TOP, Card BELOW (No scrollbars on desktop) */
+        .explorer-stacked-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            width: 100%;
+        }
+
+        /* Mobile Element Quick Picker */
+        .mobile-quick-select {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-subtle);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .mobile-quick-select select {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        /* Full-Width Periodic Table Container */
+        .ptable-outer-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card-subtle);
+            padding: 12px 10px;
+        }
+
+        .ptable-grid {
+            display: grid;
+            grid-template-columns: 78px repeat(18, minmax(0, 1fr));
+            gap: 4px;
+            width: 100%;
+            min-width: 760px; /* Fits easily without scroll on 1024px+ */
+            user-select: none;
+        }
+
+        .ptable-header-cell {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding: 4px 1px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .ptable-header-cell .val-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .period-header-cell {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding-left: 4px;
+        }
+
+        .period-header-cell span {
+            font-size: 0.63rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .ptable-elem-cell {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            padding: 4px 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 54px;
+            cursor: pointer;
+        }
+
+        .ptable-elem-cell:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+        }
+
+        .ptable-elem-cell.selected {
+            background: var(--primary);
+            color: #ffffff !important;
+            border-color: var(--primary-hover);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35);
+        }
+
+        .ptable-elem-cell.selected .elem-num,
+        .ptable-elem-cell.selected .elem-name {
+            color: #e0f2fe !important;
+        }
+
+        .ptable-elem-cell .elem-num {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .ptable-elem-cell .elem-sym {
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .ptable-elem-cell .elem-name {
+            font-size: 0.58rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .span-bridge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+            border-radius: 7px;
+            background: var(--card-bg);
+            margin: 1px 0;
+            padding: 0 8px;
+            text-align: center;
+        }
+
+        .legend-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .legend-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color-box {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Full-Width Wide Inspector Panel Below Periodic Table */
+        .inspector-panel-wide {
+            background: var(--card-subtle);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            width: 100%;
+        }
+
+        .inspector-top-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .inspector-top-banner h3 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .inspector-content-row {
+            display: grid;
+            grid-template-columns: auto auto auto 1fr;
+            gap: 20px;
+            align-items: center;
+            width: 100%;
+        }
+
+        @media (max-width: 960px) {
+            .inspector-content-row {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                justify-items: center;
+            }
+        }
+
+        .inspector-diagram-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .diagram-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .inspector-stat-table {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            text-align: left;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .stat-line:last-child {
+            border-bottom: none;
+        }
+
+        .stat-line .label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-line .val {
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        /* Compass Visualizer */
+        .compass-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            align-items: center;
+            background: var(--card-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 820px) {
+            .compass-layout {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+        }
+
+        .compass-step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .compass-step-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Molecule Showcase */
+        .mol-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .mol-btn-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mol-choice-btn {
+            background: var(--card-subtle);
+            border: 1.5px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mol-choice-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .mol-choice-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-hover);
+        }
+
+        /* View Mode Toggle: Lewis vs Overlapping Shells */
+        .view-mode-toggle {
+            display: inline-flex;
+            background: var(--card-subtle);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .view-mode-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-mode-btn.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .mol-stage-display {
+            background: var(--card-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            min-height: 220px;
+        }
+
+        .mol-svg-pane {
+            max-width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mol-info-pane {
+            max-width: 480px;
+            flex: 1 1 280px;
+        }
+
+        .mol-info-pane h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .mol-info-pane p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* SVG Class Stems */
+        .tile-bg { fill: var(--card-bg); stroke: var(--border); stroke-width: 2; }
+        .tile-number { fill: var(--text-muted); }
+        .tile-symbol { fill: var(--text-main); }
+        .tile-name { fill: var(--text-muted); }
+        .tile-mass { fill: var(--text-muted); }
+
+        .mol-atom { font-size: 30px; font-weight: 800; fill: var(--text-main); dominant-baseline: central; text-anchor: middle; font-family: system-ui, sans-serif; }
+        .mol-bond { stroke: var(--bond-color); stroke-width: 3.4; stroke-linecap: round; }
+        .mol-bracket { stroke: var(--bracket-color); stroke-width: 2.2; fill: none; }
+        .mol-charge { font-size: 16px; font-weight: 800; fill: #d97706; font-family: system-ui, sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-text">
+                <h1>Periodic Law: Atomic Models &amp; Molecular Sharing</h1>
+                <p>Master how elements are structured into <strong>Periods (Shells)</strong> and <strong>Groups (Valence Electrons via the Ones Digit)</strong> with compass-aligned Bohr models, Lewis formulas, and overlapping dot-and-cross shells.</p>
+            </div>
+            <button class="theme-toggle-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Night/Day Mode">
+                <svg id="theme-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                <span id="theme-btn-text">Night Mode</span>
+            </button>
+        </header>
+
+        <!-- 1. Fundamental Rules -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    1. The Foundational Laws: Shells, Digits &amp; Stability
+                </div>
+                <span class="pill-badge">Essential Rules</span>
+            </div>
+
+            <div class="rules-grid">
+                <!-- Ones Digit Rule -->
+                <div class="rule-card">
+                    <h3>The "Ones Digit" Rule (Valence Electrons)</h3>
+                    <p>For main group elements (Groups 1–2 &amp; 13–18), the number of valence electrons is dictated by the <strong>ONES DIGIT</strong> of the group number, <strong>NEVER the tens digit</strong>!</p>
+                    <div class="callout-pill">Group 1<strong>3</strong> = <strong>3</strong>e⁻ | Group 1<strong>7</strong> = <strong>7</strong>e⁻ | Group 1<strong>8</strong> = <strong>8</strong>e⁻</div>
+                </div>
+
+                <!-- Consecutive Shell Filling -->
+                <div class="rule-card" style="border-left-color: #10b981;">
+                    <h3>Smaller Shells Fill First (Consecutively)</h3>
+                    <p>Electrons are added to the <strong>smallest, innermost shell first</strong> (Shell 1, closest to the nucleus). Only when Shell 1 is full (2 electrons) do electrons begin filling Shell 2 (holds 8), then Shell 3 (holds 8), and Shell 4.</p>
+                    <div class="callout-pill" style="background:rgba(16, 185, 129, 0.15); color:#047857; border-color:#10b981;">Order: Shell 1 (2 max) &rarr; Shell 2 (8 max) &rarr; Shell 3 (8 max)</div>
+                </div>
+
+                <!-- Duplet vs Octet Rule -->
+                <div class="rule-card" style="border-left-color: #f59e0b;">
+                    <h3>The Duplet &amp; Octet Stability Rules</h3>
+                    <p><strong>Duplet Rule:</strong> Period 1 atoms (H &amp; He) are fully stable with just <strong>2 valence electrons</strong> in their single shell.</p>
+                    <p style="margin-top:4px;"><strong>Octet Rule:</strong> Period 2 and higher atoms require <strong>8 valence electrons</strong> in their outer shell to achieve noble gas stability.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. STACKED Periodic Table (TOP) & Element Card (BELOW) -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    2. Element Explorer (Full-Width Table &amp; Inspector Below)
+                </div>
+                <span class="pill-badge">Interactive Table</span>
+            </div>
+
+            <!-- Mobile Quick Selector for small screens -->
+            <div class="mobile-quick-select">
+                <span style="font-size:0.85rem; font-weight:800; color:var(--text-muted); white-space:nowrap;">Jump to Element:</span>
+                <select id="elem-dropdown" onchange="selectElement(parseInt(this.value, 10))"></select>
+            </div>
+
+            <div class="explorer-stacked-layout">
+                <!-- 1. FULL WIDTH PERIODIC TABLE -->
+                <div>
+                    <div class="ptable-outer-wrapper">
+                        <div class="ptable-grid" id="ptable-container"></div>
+                    </div>
+
+                    <div class="legend-bar">
+                        <div class="legend-chip"><div class="legend-color-box" style="background:#ef4444;"></div><span>Alkali Metals (Grp 1)</span></div>
+                        <div class="legend-chip"><div class="legend-color-box" style="background:#f97316;"></div><span>Alkaline Earth (Grp 2)</span></div>
+                        <div class="legend-chip"><div class="legend-color-box" style="background:#10b981;"></div><span>Nonmetals (Grps 14-16)</span></div>
+                        <div class="legend-chip"><div class="legend-color-box" style="background:#8b5cf6;"></div><span>Halogens (Grp 17)</span></div>
+                        <div class="legend-chip"><div class="legend-color-box" style="background:#06b6d4;"></div><span>Noble Gases (Grp 18)</span></div>
+                    </div>
+                </div>
+
+                <!-- 2. FULL WIDTH INSPECTOR CARD DIRECTLY BELOW THE TABLE -->
+                <div class="inspector-panel-wide">
+                    <div class="inspector-top-banner">
+                        <h3 id="ins-elem-name">Sodium (Na)</h3>
+                        <span class="pill-badge" id="ins-category-badge">Alkali Metal</span>
+                    </div>
+                    
+                    <div class="inspector-content-row">
+                        <!-- Tile -->
+                        <div class="inspector-diagram-item">
+                            <span class="diagram-tag">Element Tile</span>
+                            <div id="ins-tile-slot"></div>
+                        </div>
+
+                        <!-- Lewis Symbol -->
+                        <div class="inspector-diagram-item">
+                            <span class="diagram-tag">Lewis Dot Symbol</span>
+                            <div id="ins-lewis-slot"></div>
+                        </div>
+
+                        <!-- Bohr Model -->
+                        <div class="inspector-diagram-item">
+                            <span class="diagram-tag">Compass Bohr Model</span>
+                            <div id="ins-bohr-slot"></div>
+                        </div>
+
+                        <!-- Full Stats Table -->
+                        <div class="inspector-stat-table" id="ins-stats"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Compass Point Electron Arrangement -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="12 2 15 11 12 14 9 11 12 2"/></svg>
+                    3. Compass Direction Rules (Bohr &amp; Lewis Dots)
+                </div>
+                <span class="pill-badge">Spatial Rules</span>
+            </div>
+
+            <div class="compass-layout">
+                <svg viewBox="0 0 280 260" width="280" height="260" style="overflow: visible; max-width: 100%;">
+                    <circle cx="140" cy="130" r="76" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,5"/>
+                    <circle cx="140" cy="130" r="26" fill="var(--nucleus-fill)" stroke="var(--border)" stroke-width="2"/>
+                    <text x="140" y="134" font-size="11" font-weight="800" fill="var(--nucleus-text)" text-anchor="middle">Nucleus</text>
+
+                    <!-- North -->
+                    <circle cx="140" cy="54" r="6.5" fill="var(--electron-dot)"/>
+                    <text x="140" y="30" font-size="13" font-weight="800" fill="var(--primary)" text-anchor="middle">1. NORTH (N)</text>
+
+                    <!-- East -->
+                    <circle cx="216" cy="130" r="6.5" fill="var(--electron-dot)"/>
+                    <text x="228" y="135" font-size="13" font-weight="800" fill="var(--primary)" text-anchor="start">2. EAST (E)</text>
+
+                    <!-- South -->
+                    <circle cx="140" cy="206" r="6.5" fill="var(--electron-dot)"/>
+                    <text x="140" y="234" font-size="13" font-weight="800" fill="var(--primary)" text-anchor="middle">3. SOUTH (S)</text>
+
+                    <!-- West -->
+                    <circle cx="64" cy="130" r="6.5" fill="var(--electron-dot)"/>
+                    <text x="52" y="135" font-size="13" font-weight="800" fill="var(--primary)" text-anchor="end">4. WEST (W)</text>
+                </svg>
+
+                <div>
+                    <div class="compass-step-card">
+                        <div class="compass-step-badge">1</div>
+                        <div>
+                            <strong style="font-size:0.92rem; color:var(--text-main);">Shell 1 Duplet (Opposite Poles)</strong>
+                            <p style="font-size:0.86rem; color:var(--text-muted);">The first 2 electrons maximize distance by settling at <strong>North</strong> and <strong>South</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="compass-step-card">
+                        <div class="compass-step-badge">2</div>
+                        <div>
+                            <strong style="font-size:0.92rem; color:var(--text-main);">Outer Shells 2 &amp; 3 (Hund's Compass Rule)</strong>
+                            <p style="font-size:0.86rem; color:var(--text-muted);">Place 1 electron singly at each compass point: <strong>North &rarr; East &rarr; South &rarr; West</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="compass-step-card">
+                        <div class="compass-step-badge">3</div>
+                        <div>
+                            <strong style="font-size:0.92rem; color:var(--text-main);">Pairing Up (Electrons 5 to 8)</strong>
+                            <p style="font-size:0.86rem; color:var(--text-muted);">Only after all 4 points have 1 electron do pairs form: North pair &rarr; East pair &rarr; South pair &rarr; West pair.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Molecules: Lewis vs Overlapping Shells (Dot-and-Cross) -->
+        <section class="section-card">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                    4. Chemical Bonding: Overlapping Valence Shells &amp; Dot-and-Cross
+                </div>
+                <span class="pill-badge">Bonding Models</span>
+            </div>
+
+            <!-- Toolbar: Molecule Buttons + View Mode Switch -->
+            <div class="mol-toolbar">
+                <div class="mol-btn-group" id="mol-buttons">
+                    <button class="mol-choice-btn active" data-mol="O2">Oxygen (O₂)</button>
+                    <button class="mol-choice-btn" data-mol="CO2">Carbon Dioxide (CO₂)</button>
+                    <button class="mol-choice-btn" data-mol="H2O">Water (H₂O)</button>
+                    <button class="mol-choice-btn" data-mol="N2">Nitrogen (N₂)</button>
+                    <button class="mol-choice-btn" data-mol="CH4">Methane (CH₄)</button>
+                    <button class="mol-choice-btn" data-mol="NH3">Ammonia (NH₃)</button>
+                    <button class="mol-choice-btn" data-mol="NaCl">NaCl (Ionic)</button>
+                    <button class="mol-choice-btn" data-mol="MgCl2">MgCl₂ (Ionic)</button>
+                </div>
+
+                <div class="view-mode-toggle">
+                    <button class="view-mode-btn active" id="btn-mode-overlap" onclick="setViewMode('overlap')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+                        Overlapping Shells (Dot &amp; Cross)
+                    </button>
+                    <button class="view-mode-btn" id="btn-mode-lewis" onclick="setViewMode('lewis')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="6" y1="12" x2="18" y2="12"/><circle cx="6" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/></svg>
+                        Lewis Formula
+                    </button>
+                </div>
+            </div>
+
+            <div class="mol-stage-display">
+                <div class="mol-svg-pane" id="mol-svg-host"></div>
+                <div class="mol-info-pane" id="mol-info-host"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------
+           SVG GENERATION ENGINE: PURE VECTOR MATH (NO EMOJIS / ICONS)
+           ------------------------------------------------------------- */
+
+        let currentMol = "O2";
+        let currentViewMode = "overlap"; // 'overlap' or 'lewis'
+
+        const dot = (cx, cy, r = 3.5) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--electron-dot)"/>`;
+        const cross = (cx, cy, s = 3.6) => `
+            <line x1="${cx - s}" y1="${cy - s}" x2="${cx + s}" y2="${cy + s}" stroke="var(--electron-cross)" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="${cx - s}" y1="${cy + s}" x2="${cx + s}" y2="${cy - s}" stroke="var(--electron-cross)" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+        const pairH = (cx, cy, gap = 9) => `${dot(cx - gap / 2, cy)}${dot(cx + gap / 2, cy)}`;
+        const bondH = (x1, x2, y) => `<line class="mol-bond" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+        const bondLine = (x1, y1, x2, y2) => `<line class="mol-bond" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        const atomText = (sym, x, y) => `<text class="mol-atom" x="${x}" y="${y}">${sym}</text>`;
+        const bracket = (x, y, w, h) => `<path class="mol-bracket" d="M ${x + 8} ${y} H ${x} V ${y + h} H ${x + 8} M ${x + w - 8} ${y} H ${x + w} V ${y + h} H ${x + w - 8}"/>`;
+        const chargeText = (txt, x, y) => `<text class="mol-charge" x="${x}" y="${y}">${txt}</text>`;
+
+        /* 1. STRUCTURAL LEWIS GENERATOR */
+        function createMolecularLewisSVG(molKey) {
+            let svgContent = "";
+            let width = 280;
+            let height = 140;
+
+            switch (molKey) {
+                // O2: Two electrons up top and two at the bottom on both Oxygens
+                case "O2":
+                    svgContent = `
+                        ${atomText("O", 75, 65)}
+                        ${bondH(92, 138, 61)}
+                        ${bondH(92, 138, 69)}
+                        ${atomText("O", 155, 65)}
+                        ${pairH(75, 36)}
+                        ${pairH(75, 94)}
+                        ${pairH(155, 36)}
+                        ${pairH(155, 94)}
+                    `;
+                    break;
+
+                // CO2: Double bonds with top and bottom lone pairs on both Oxygens
+                case "CO2":
+                    svgContent = `
+                        ${atomText("O", 50, 65)}
+                        ${bondH(68, 102, 61)}
+                        ${bondH(68, 102, 69)}
+                        ${atomText("C", 120, 65)}
+                        ${bondH(138, 172, 61)}
+                        ${bondH(138, 172, 69)}
+                        ${atomText("O", 190, 65)}
+                        ${pairH(50, 36)}
+                        ${pairH(50, 94)}
+                        ${pairH(190, 36)}
+                        ${pairH(190, 94)}
+                    `;
+                    width = 250;
+                    break;
+
+                // H2O: Bent geometry with electrons angled at top-left and top-right!
+                case "H2O":
+                    svgContent = `
+                        ${atomText("O", 110, 52)}
+                        ${bondLine(95, 62, 65, 88)}
+                        ${atomText("H", 52, 98)}
+                        ${bondLine(125, 62, 155, 88)}
+                        ${atomText("H", 168, 98)}
+                        <!-- Angled Lone Pairs (Top-Left & Top-Right) -->
+                        ${dot(92, 28)} ${dot(84, 36)}
+                        ${dot(128, 28)} ${dot(136, 36)}
+                    `;
+                    width = 220;
+                    break;
+
+                case "N2":
+                    svgContent = `
+                        ${atomText("N", 75, 65)}
+                        ${bondH(92, 138, 58)}
+                        ${bondH(92, 138, 65)}
+                        ${bondH(92, 138, 72)}
+                        ${atomText("N", 155, 65)}
+                        ${dot(48, 60)} ${dot(48, 70)}
+                        ${dot(182, 60)} ${dot(182, 70)}
+                    `;
+                    break;
+
+                case "CH4":
+                    svgContent = `
+                        ${atomText("H", 110, 22)}
+                        ${bondLine(110, 32, 110, 50)}
+                        ${atomText("H", 58, 65)}
+                        ${bondH(70, 96, 65)}
+                        ${atomText("C", 110, 65)}
+                        ${bondH(124, 150, 65)}
+                        ${atomText("H", 162, 65)}
+                        ${bondLine(110, 78, 110, 96)}
+                        ${atomText("H", 110, 108)}
+                    `;
+                    width = 220;
+                    break;
+
+                case "NH3":
+                    svgContent = `
+                        ${pairH(110, 26)}
+                        ${atomText("N", 110, 52)}
+                        ${bondLine(96, 62, 68, 88)}
+                        ${atomText("H", 55, 96)}
+                        ${bondLine(110, 66, 110, 90)}
+                        ${atomText("H", 110, 102)}
+                        ${bondLine(124, 62, 152, 88)}
+                        ${atomText("H", 165, 96)}
+                    `;
+                    width = 220;
+                    break;
+
+                case "NaCl":
+                    svgContent = `
+                        ${bracket(25, 28, 56, 68)}
+                        ${atomText("Na", 53, 62)}
+                        ${chargeText("+", 88, 38)}
+
+                        ${bracket(120, 28, 66, 68)}
+                        ${pairH(153, 38)}
+                        ${pairH(153, 86)}
+                        ${dot(132, 62)} ${dot(132, 52)}
+                        ${dot(174, 62)} ${dot(174, 52)}
+                        ${atomText("Cl", 153, 62)}
+                        ${chargeText("-", 192, 38)}
+                    `;
+                    width = 240;
+                    break;
+
+                // MgCl2: SPACED OUT TO PREVENT ANY OVERLAP
+                case "MgCl2":
+                    svgContent = `
+                        <!-- Left Cl- -->
+                        ${bracket(15, 30, 58, 68)}
+                        ${pairH(44, 40)} ${pairH(44, 88)}
+                        ${dot(24, 64)} ${dot(24, 54)}
+                        ${dot(64, 64)} ${dot(64, 54)}
+                        ${atomText("Cl", 44, 64)}
+                        ${chargeText("-", 78, 38)}
+
+                        <!-- Center Mg2+ -->
+                        ${bracket(118, 30, 62, 68)}
+                        ${atomText("Mg", 149, 64)}
+                        ${chargeText("2+", 186, 38)}
+
+                        <!-- Right Cl- -->
+                        ${bracket(228, 30, 58, 68)}
+                        ${pairH(257, 40)} ${pairH(257, 88)}
+                        ${dot(237, 64)} ${dot(237, 54)}
+                        ${dot(277, 64)} ${dot(277, 54)}
+                        ${atomText("Cl", 257, 64)}
+                        ${chargeText("-", 292, 38)}
+                    `;
+                    width = 330;
+                    break;
+            }
+
+            return `<svg class="mol-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${svgContent}</svg>`;
+        }
+
+        /* 2. OVERLAPPING SHELLS (DOT-AND-CROSS) GENERATOR */
+        function createOverlappingShellsSVG(molKey) {
+            let svgContent = "";
+            let width = 300;
+            let height = 150;
+
+            const shellCircle = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--shell-overlap)" stroke="var(--shell-stroke)" stroke-width="2"/>`;
+
+            switch (molKey) {
+                // Oxygen: 2 overlapping shells, 4 shared electrons in intersection (2 dots + 2 crosses)
+                case "O2":
+                    svgContent = `
+                        ${shellCircle(85, 75, 46)}
+                        ${shellCircle(145, 75, 46)}
+                        ${atomText("O", 70, 75)}
+                        ${atomText("O", 160, 75)}
+                        <!-- Shared in Intersection: 2 dots & 2 crosses = 4 shared electrons -->
+                        ${dot(111, 62)} ${cross(119, 62)}
+                        ${dot(111, 88)} ${cross(119, 88)}
+                        <!-- Left O Non-bonding Dots (2 top, 2 bottom) -->
+                        ${dot(70, 36)} ${dot(80, 36)}
+                        ${dot(70, 114)} ${dot(80, 114)}
+                        <!-- Right O Non-bonding Crosses (2 top, 2 bottom) -->
+                        ${cross(150, 36)} ${cross(160, 36)}
+                        ${cross(150, 114)} ${cross(160, 114)}
+                    `;
+                    width = 240;
+                    break;
+
+                // CO2: Carbon shell overlaps both Oxygen shells
+                case "CO2":
+                    svgContent = `
+                        ${shellCircle(55, 75, 42)}
+                        ${shellCircle(125, 75, 42)}
+                        ${shellCircle(195, 75, 42)}
+                        ${atomText("O", 42, 75)}
+                        ${atomText("C", 125, 75)}
+                        ${atomText("O", 208, 75)}
+                        <!-- Left Intersection: 2 crosses from O, 2 dots from C -->
+                        ${cross(85, 65)} ${dot(94, 65)}
+                        ${cross(85, 85)} ${dot(94, 85)}
+                        <!-- Right Intersection: 2 dots from C, 2 crosses from O -->
+                        ${dot(156, 65)} ${cross(165, 65)}
+                        ${dot(156, 85)} ${cross(165, 85)}
+                        <!-- Outer Non-bonding crosses on Oxygens -->
+                        ${cross(40, 40)} ${cross(50, 40)}
+                        ${cross(40, 110)} ${cross(50, 110)}
+                        ${cross(200, 40)} ${cross(210, 40)}
+                        ${cross(200, 110)} ${cross(210, 110)}
+                    `;
+                    width = 260;
+                    break;
+
+                // H2O: Central Oxygen overlaps 2 smaller Hydrogen duplet shells
+                case "H2O":
+                    svgContent = `
+                        ${shellCircle(120, 60, 44)}
+                        ${shellCircle(68, 98, 25)}
+                        ${shellCircle(172, 98, 25)}
+                        ${atomText("O", 120, 60)}
+                        ${atomText("H", 60, 102)}
+                        ${atomText("H", 180, 102)}
+                        <!-- Left Overlap: 1 dot from O, 1 cross from H = Duplet for H! -->
+                        ${dot(87, 85)} ${cross(93, 89)}
+                        <!-- Right Overlap: 1 dot from O, 1 cross from H = Duplet for H! -->
+                        ${dot(153, 85)} ${cross(147, 89)}
+                        <!-- Oxygen Lone Pairs Angled Top-Left & Top-Right -->
+                        ${dot(102, 25)} ${dot(94, 33)}
+                        ${dot(138, 25)} ${dot(146, 33)}
+                    `;
+                    width = 240;
+                    break;
+
+                // N2: Triple bond = 3 dots and 3 crosses in the overlap (6 shared electrons)
+                case "N2":
+                    svgContent = `
+                        ${shellCircle(85, 75, 46)}
+                        ${shellCircle(145, 75, 46)}
+                        ${atomText("N", 70, 75)}
+                        ${atomText("N", 160, 75)}
+                        <!-- Overlap: 3 dots and 3 crosses = 6 shared! -->
+                        ${dot(110, 58)} ${cross(120, 58)}
+                        ${dot(110, 75)} ${cross(120, 75)}
+                        ${dot(110, 92)} ${cross(120, 92)}
+                        <!-- Outer non-bonding pairs -->
+                        ${dot(46, 70)} ${dot(46, 80)}
+                        ${cross(184, 70)} ${cross(184, 80)}
+                    `;
+                    width = 240;
+                    break;
+
+                // CH4: Central Carbon shell overlaps 4 Hydrogen shells
+                case "CH4":
+                    svgContent = `
+                        ${shellCircle(120, 75, 42)}
+                        ${shellCircle(120, 24, 22)}
+                        ${shellCircle(120, 126, 22)}
+                        ${shellCircle(69, 75, 22)}
+                        ${shellCircle(171, 75, 22)}
+                        ${atomText("C", 120, 75)}
+                        ${atomText("H", 120, 18)}
+                        ${atomText("H", 120, 134)}
+                        ${atomText("H", 61, 76)}
+                        ${atomText("H", 179, 76)}
+                        <!-- 4 Overlaps: each has 1 dot from C & 1 cross from H -->
+                        ${dot(120, 42)} ${cross(120, 35)}
+                        ${dot(120, 108)} ${cross(120, 115)}
+                        ${dot(87, 75)} ${cross(80, 75)}
+                        ${dot(153, 75)} ${cross(160, 75)}
+                    `;
+                    width = 240;
+                    height = 150;
+                    break;
+
+                case "NH3":
+                    svgContent = `
+                        ${shellCircle(120, 60, 44)}
+                        ${shellCircle(68, 98, 25)}
+                        ${shellCircle(120, 118, 25)}
+                        ${shellCircle(172, 98, 25)}
+                        ${atomText("N", 120, 58)}
+                        ${atomText("H", 58, 104)}
+                        ${atomText("H", 120, 126)}
+                        ${atomText("H", 182, 104)}
+                        <!-- Overlaps -->
+                        ${dot(86, 85)} ${cross(92, 89)}
+                        ${dot(120, 98)} ${cross(120, 105)}
+                        ${dot(154, 85)} ${cross(148, 89)}
+                        <!-- Top Lone Pair -->
+                        ${dot(115, 24)} ${dot(125, 24)}
+                    `;
+                    width = 240;
+                    height = 150;
+                    break;
+
+                // Ionic NaCl: Electron transfer (no shared overlap, brackets with dot & cross)
+                case "NaCl":
+                    svgContent = `
+                        ${bracket(25, 28, 56, 68)}
+                        ${atomText("Na", 53, 62)}
+                        ${chargeText("+", 88, 38)}
+
+                        ${bracket(120, 28, 66, 68)}
+                        <!-- 7 dots (from Cl) + 1 red cross (transferred from Na) -->
+                        ${dot(148, 38)} ${dot(158, 38)}
+                        ${dot(148, 86)} ${dot(158, 86)}
+                        ${dot(132, 58)} ${dot(132, 68)}
+                        ${cross(174, 58)} ${dot(174, 68)}
+                        ${atomText("Cl", 153, 62)}
+                        ${chargeText("-", 192, 38)}
+                    `;
+                    width = 240;
+                    break;
+
+                // Ionic MgCl2: Spacious layout, 1 transferred cross in each Cl shell
+                case "MgCl2":
+                    svgContent = `
+                        <!-- Left Cl- (7 dots + 1 cross) -->
+                        ${bracket(15, 30, 58, 68)}
+                        ${dot(39, 40)} ${dot(49, 40)}
+                        ${dot(39, 88)} ${dot(49, 88)}
+                        ${dot(24, 60)} ${dot(24, 70)}
+                        ${cross(64, 60)} ${dot(64, 70)}
+                        ${atomText("Cl", 44, 64)}
+                        ${chargeText("-", 78, 38)}
+
+                        <!-- Center Mg2+ -->
+                        ${bracket(118, 30, 62, 68)}
+                        ${atomText("Mg", 149, 64)}
+                        ${chargeText("2+", 186, 38)}
+
+                        <!-- Right Cl- (7 dots + 1 cross) -->
+                        ${bracket(228, 30, 58, 68)}
+                        ${dot(252, 40)} ${dot(262, 40)}
+                        ${dot(252, 88)} ${dot(262, 88)}
+                        ${cross(237, 60)} ${dot(237, 70)}
+                        ${dot(277, 60)} ${dot(277, 70)}
+                        ${atomText("Cl", 257, 64)}
+                        ${chargeText("-", 292, 38)}
+                    `;
+                    width = 330;
+                    break;
+            }
+
+            return `<svg class="mol-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${svgContent}</svg>`;
+        }
+
+        /* 3. ELEMENT TILE SVG */
+        function createElementTileSVG(opts = {}) {
+            const sym = opts.symbol || "X";
+            const num = opts.number || "";
+            const name = opts.name || "";
+            const mass = opts.mass || "";
+            return `<svg class="element-tile-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="105" height="125">
+                <rect class="tile-bg" x="3" y="3" width="114" height="134" rx="10"/>
+                <text class="tile-number" x="12" y="24" font-size="14" font-weight="800">${num}</text>
+                <text class="tile-symbol" x="60" y="78" font-size="36" font-weight="900" text-anchor="middle">${sym}</text>
+                <text class="tile-name" x="60" y="104" font-size="12" font-weight="700" text-anchor="middle">${name}</text>
+                <text class="tile-mass" x="60" y="124" font-size="11" font-weight="600" text-anchor="middle">${mass}</text>
+            </svg>`;
+        }
+
+        /* 4. COMPASS BOHR MODEL SVG */
+        function createBohrModelSVG(opts = {}) {
+            const shells = (opts.shells || [2, 8, 5]).map(Number);
+            const cx = 100, cy = 100;
+            const numShells = Math.max(1, shells.length);
+            const maxRadius = 78, baseRadius = 26;
+            const radiusStep = (maxRadius - baseRadius) / Math.max(1, numShells);
+
+            let rings = "";
+            let electrons = "";
+            const compassAngles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI]; // N, E, S, W
+
+            shells.forEach((electronCount, sIdx) => {
+                const r = baseRadius + (sIdx + 1) * radiusStep;
+                rings += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="4,4"/>`;
+
+                const count = Math.max(0, parseInt(electronCount, 10) || 0);
+                if (count === 0) return;
+
+                let compassCounts = [0, 0, 0, 0];
+                if (sIdx === 0) {
+                    // Shell 1: North & South balance
+                    if (count === 1) compassCounts = [1, 0, 0, 0];
+                    else if (count === 2) compassCounts = [1, 0, 1, 0];
+                } else {
+                    // Outer shells: Fill singly N->E->S->W, then pair
+                    const singles = Math.min(count, 4);
+                    for (let i = 0; i < singles; i++) compassCounts[i] = 1;
+                    const pairs = Math.min(Math.max(0, count - 4), 4);
+                    for (let i = 0; i < pairs; i++) compassCounts[i] = 2;
+                }
+
+                const delta = Math.max(0.12, Math.min(0.24, 7.5 / r));
+                compassCounts.forEach((cNum, cIdx) => {
+                    const baseA = compassAngles[cIdx];
+                    if (cNum === 1) {
+                        electrons += `<circle cx="${(cx + r * Math.cos(baseA)).toFixed(1)}" cy="${(cy + r * Math.sin(baseA)).toFixed(1)}" r="4.3" fill="var(--electron-dot)" stroke="#ffffff" stroke-width="1.4"/>`;
+                    } else if (cNum >= 2) {
+                        electrons += `<circle cx="${(cx + r * Math.cos(baseA - delta)).toFixed(1)}" cy="${(cy + r * Math.sin(baseA - delta)).toFixed(1)}" r="4.3" fill="var(--electron-dot)" stroke="#ffffff" stroke-width="1.4"/>`;
+                        electrons += `<circle cx="${(cx + r * Math.cos(baseA + delta)).toFixed(1)}" cy="${(cy + r * Math.sin(baseA + delta)).toFixed(1)}" r="4.3" fill="var(--electron-dot)" stroke="#ffffff" stroke-width="1.4"/>`;
+                    }
+                });
+            });
+
+            return `<svg class="bohr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="180" height="180">
+                ${rings}
+                <circle cx="${cx}" cy="${cy}" r="16" fill="var(--nucleus-fill)" stroke="var(--border)" stroke-width="1.5"/>
+                <text x="${cx}" y="${cy + 4.5}" fill="var(--nucleus-text)" font-size="11" font-weight="900" text-anchor="middle">${opts.symbol || ''}</text>
+                ${electrons}
+                <text x="${cx}" y="195" font-size="11" font-weight="800" fill="var(--text-muted)" text-anchor="middle">Shells: (${shells.join(', ')})</text>
+            </svg>`;
+        }
+
+        /* 5. LEWIS STRUCTURE SVG */
+        function createLewisStructureSVG(opts = {}) {
+            const sym = opts.symbol || "X";
+            const val = Math.min(8, Math.max(0, parseInt(opts.valence || 0, 10)));
+            let dotCoords = [];
+
+            if (val === 1) dotCoords = [{ cx: 50, cy: 16 }];
+            else if (val === 2) dotCoords = [{ cx: 50, cy: 16 }, { cx: 50, cy: 84 }];
+            else if (val === 3) dotCoords = [{ cx: 50, cy: 16 }, { cx: 84, cy: 50 }, { cx: 50, cy: 84 }];
+            else if (val === 4) dotCoords = [{ cx: 50, cy: 16 }, { cx: 84, cy: 50 }, { cx: 50, cy: 84 }, { cx: 16, cy: 50 }];
+            else if (val === 5) dotCoords = [{ cx: 43, cy: 16 }, { cx: 57, cy: 16 }, { cx: 84, cy: 50 }, { cx: 50, cy: 84 }, { cx: 16, cy: 50 }];
+            else if (val === 6) dotCoords = [{ cx: 43, cy: 16 }, { cx: 57, cy: 16 }, { cx: 43, cy: 84 }, { cx: 57, cy: 84 }, { cx: 84, cy: 50 }, { cx: 16, cy: 50 }];
+            else if (val === 7) dotCoords = [{ cx: 43, cy: 16 }, { cx: 57, cy: 16 }, { cx: 84, cy: 43 }, { cx: 84, cy: 57 }, { cx: 43, cy: 84 }, { cx: 57, cy: 84 }, { cx: 16, cy: 50 }];
+            else if (val >= 8) dotCoords = [{ cx: 43, cy: 16 }, { cx: 57, cy: 16 }, { cx: 84, cy: 43 }, { cx: 84, cy: 57 }, { cx: 43, cy: 84 }, { cx: 57, cy: 84 }, { cx: 16, cy: 43 }, { cx: 16, cy: 57 }];
+
+            const dots = dotCoords.map(d => `<circle cx="${d.cx}" cy="${d.cy}" r="4.2" fill="var(--electron-dot)"/>`).join("");
+
+            return `<svg class="lewis-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="105" height="125">
+                <rect x="2" y="2" width="96" height="96" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2"/>
+                <text x="50" y="61" font-size="34" font-weight="900" fill="var(--text-main)" text-anchor="middle">${sym}</text>
+                ${dots}
+            </svg>`;
+        }
+
+        /* -------------------------------------------------------------
+           DATA STORE: 1 TO 20 ELEMENTS & MOLECULE DETAILS
+           ------------------------------------------------------------- */
+        const elementsData = [
+            { num: 1, sym: "H", name: "Hydrogen", mass: "1.008", p: 1, g: 1, shells: [1], val: 1, catColor: "#10b981", category: "Nonmetal" },
+            { num: 2, sym: "He", name: "Helium", mass: "4.003", p: 1, g: 18, shells: [2], val: 2, catColor: "#06b6d4", category: "Noble Gas" },
+            { num: 3, sym: "Li", name: "Lithium", mass: "6.94", p: 2, g: 1, shells: [2, 1], val: 1, catColor: "#ef4444", category: "Alkali Metal" },
+            { num: 4, sym: "Be", name: "Beryllium", mass: "9.012", p: 2, g: 2, shells: [2, 2], val: 2, catColor: "#f97316", category: "Alkaline Earth Metal" },
+            { num: 5, sym: "B", name: "Boron", mass: "10.81", p: 2, g: 13, shells: [2, 3], val: 3, catColor: "#eab308", category: "Metalloid" },
+            { num: 6, sym: "C", name: "Carbon", mass: "12.01", p: 2, g: 14, shells: [2, 4], val: 4, catColor: "#10b981", category: "Nonmetal" },
+            { num: 7, sym: "N", name: "Nitrogen", mass: "14.01", p: 2, g: 15, shells: [2, 5], val: 5, catColor: "#10b981", category: "Nonmetal" },
+            { num: 8, sym: "O", name: "Oxygen", mass: "16.00", p: 2, g: 16, shells: [2, 6], val: 6, catColor: "#10b981", category: "Nonmetal" },
+            { num: 9, sym: "F", name: "Fluorine", mass: "19.00", p: 2, g: 17, shells: [2, 7], val: 7, catColor: "#8b5cf6", category: "Halogen" },
+            { num: 10, sym: "Ne", name: "Neon", mass: "20.18", p: 2, g: 18, shells: [2, 8], val: 8, catColor: "#06b6d4", category: "Noble Gas" },
+            { num: 11, sym: "Na", name: "Sodium", mass: "22.99", p: 3, g: 1, shells: [2, 8, 1], val: 1, catColor: "#ef4444", category: "Alkali Metal" },
+            { num: 12, sym: "Mg", name: "Magnesium", mass: "24.31", p: 3, g: 2, shells: [2, 8, 2], val: 2, catColor: "#f97316", category: "Alkaline Earth Metal" },
+            { num: 13, sym: "Al", name: "Aluminium", mass: "26.98", p: 3, g: 13, shells: [2, 8, 3], val: 3, catColor: "#64748b", category: "Post-Transition Metal" },
+            { num: 14, sym: "Si", name: "Silicon", mass: "28.09", p: 3, g: 14, shells: [2, 8, 4], val: 4, catColor: "#eab308", category: "Metalloid" },
+            { num: 15, sym: "P", name: "Phosphorus", mass: "30.97", p: 3, g: 15, shells: [2, 8, 5], val: 5, catColor: "#10b981", category: "Nonmetal" },
+            { num: 16, sym: "S", name: "Sulfur", mass: "32.06", p: 3, g: 16, shells: [2, 8, 6], val: 6, catColor: "#10b981", category: "Nonmetal" },
+            { num: 17, sym: "Cl", name: "Chlorine", mass: "35.45", p: 3, g: 17, shells: [2, 8, 7], val: 7, catColor: "#8b5cf6", category: "Halogen" },
+            { num: 18, sym: "Ar", name: "Argon", mass: "39.95", p: 3, g: 18, shells: [2, 8, 8], val: 8, catColor: "#06b6d4", category: "Noble Gas" },
+            { num: 19, sym: "K", name: "Potassium", mass: "39.10", p: 4, g: 1, shells: [2, 8, 8, 1], val: 1, catColor: "#ef4444", category: "Alkali Metal" },
+            { num: 20, sym: "Ca", name: "Calcium", mass: "40.08", p: 4, g: 2, shells: [2, 8, 8, 2], val: 2, catColor: "#f97316", category: "Alkaline Earth Metal" }
+        ];
+
+        const moleculesData = {
+            "O2": {
+                title: "Oxygen Molecule (O₂)",
+                desc: "Each Oxygen atom has 6 valence electrons (Group 16: ones digit is 6) and needs 2 more. By sharing 2 pairs of electrons, an overlapping double covalent bond forms. Notice how each atom achieves a stable <strong>Octet of 8 electrons</strong> with lone pairs positioned on top and bottom."
+            },
+            "CO2": {
+                title: "Carbon Dioxide (CO₂)",
+                desc: "Carbon shares 2 electron pairs with each Oxygen atom, forming two double bonds (4 pairs = 8 shared electrons total). Each Oxygen maintains symmetrical lone pairs on top and bottom, giving all atoms a complete octet."
+            },
+            "H2O": {
+                title: "Water Molecule (H₂O)",
+                desc: "Oxygen shares 1 electron pair with each Hydrogen atom. Each Hydrogen achieves a stable <strong>Duplet of 2 electrons</strong>, while Oxygen achieves an <strong>Octet of 8 electrons</strong>. Notice how Oxygen's two non-bonding lone pairs are angled upwards at top-left and top-right."
+            },
+            "N2": {
+                title: "Nitrogen Molecule (N₂)",
+                desc: "Each Nitrogen has 5 valence electrons (Group 15: ones digit 5). They share 3 electron pairs in the overlap, forming a strong <strong>Triple Bond</strong> (6 shared electrons). Both atoms attain an octet."
+            },
+            "CH4": {
+                title: "Methane (CH₄)",
+                desc: "Carbon shares its 4 valence electrons with 4 separate Hydrogen atoms. Each Hydrogen shell holds a duplet of 2 shared electrons, and Carbon holds an octet of 8."
+            },
+            "NH3": {
+                title: "Ammonia (NH₃)",
+                desc: "Nitrogen forms 3 single shared bonds with 3 Hydrogen atoms, leaving 1 non-bonding lone pair at the top (North). All atoms satisfy their respective octet and duplet goals."
+            },
+            "NaCl": {
+                title: "Sodium Chloride (NaCl - Ionic Transfer)",
+                desc: "<strong>Ionic Transfer (Not Shared):</strong> Sodium gives away its single valence electron completely to Chlorine. In the dot-and-cross diagram, Chlorine displays 7 blue dots plus 1 transferred red cross, forming stable brackets with [Na]⁺ and [Cl]⁻."
+            },
+            "MgCl2": {
+                title: "Magnesium Chloride (MgCl₂ - Ionic)",
+                desc: "Magnesium releases both outer electrons to become [Mg]²⁺, transferring 1 electron to each of two Chlorine atoms (which become [Cl]⁻ with 7 dots and 1 cross). The brackets are spaced generously so charges and dots never overlap."
+            }
+        };
+
+        /* -------------------------------------------------------------
+           BUILD PERIODIC TABLE
+           ------------------------------------------------------------- */
+        function initPeriodicTable() {
+            const grid = document.getElementById("ptable-container");
+            const dropdown = document.getElementById("elem-dropdown");
+            grid.innerHTML = "";
+            dropdown.innerHTML = "";
+
+            elementsData.forEach(e => {
+                const opt = document.createElement("option");
+                opt.value = e.num;
+                opt.textContent = `${e.num}. ${e.name} (${e.sym}) - Group ${e.g}, Period ${e.p}`;
+                dropdown.appendChild(opt);
+            });
+
+            // Corner header
+            const corner = document.createElement("div");
+            corner.className = "ptable-header-cell";
+            corner.innerHTML = `<span style="font-size:0.62rem;">PERIOD / GRP</span>`;
+            grid.appendChild(corner);
+
+            // Group Number Headers (1 to 18)
+            for (let g = 1; g <= 18; g++) {
+                const gCell = document.createElement("div");
+                gCell.className = "ptable-header-cell";
+                let onesVal = "";
+                if (g === 1) onesVal = "1e⁻";
+                else if (g === 2) onesVal = "2e⁻";
+                else if (g >= 13 && g <= 18) onesVal = `${g - 10}e⁻`;
+
+                gCell.innerHTML = `<span>${g}</span><span class="val-tag">${onesVal}</span>`;
+                grid.appendChild(gCell);
+            }
+
+            // Periods 1 to 4
+            for (let p = 1; p <= 4; p++) {
+                const pLabel = document.createElement("div");
+                pLabel.className = "period-header-cell";
+                pLabel.innerHTML = `<strong>Period ${p}</strong><span>${p} Shell${p > 1 ? 's' : ''}</span>`;
+                grid.appendChild(pLabel);
+
+                for (let g = 1; g <= 18; g++) {
+                    const elem = elementsData.find(e => e.p === p && e.g === g);
+
+                    if (elem) {
+                        const cell = document.createElement("div");
+                        cell.className = "ptable-elem-cell";
+                        cell.style.borderTop = `3.5px solid ${elem.catColor}`;
+                        cell.dataset.num = elem.num;
+                        cell.innerHTML = `
+                            <span class="elem-num">${elem.num}</span>
+                            <span class="elem-sym">${elem.sym}</span>
+                            <span class="elem-name">${elem.name}</span>
+                        `;
+                        cell.onclick = () => selectElement(elem.num);
+                        grid.appendChild(cell);
+                    } else if (p === 1 && g === 2) {
+                        const gap = document.createElement("div");
+                        gap.className = "span-bridge";
+                        gap.style.gridColumn = "span 16";
+                        gap.style.border = "none";
+                        grid.appendChild(gap);
+                        g = 17;
+                    } else if ((p === 2 || p === 3) && g === 3) {
+                        const gap = document.createElement("div");
+                        gap.className = "span-bridge";
+                        gap.style.gridColumn = "span 10";
+                        gap.textContent = "Groups 3–12 (Transition Metals)";
+                        grid.appendChild(gap);
+                        g = 12;
+                    } else if (p === 4 && g === 3) {
+                        const gap = document.createElement("div");
+                        gap.className = "span-bridge";
+                        gap.style.gridColumn = "span 16";
+                        gap.textContent = "Elements 21–118 continue in the full periodic table (Periods 4 to 7)...";
+                        grid.appendChild(gap);
+                        g = 18;
+                    }
+                }
+            }
+        }
+
+        function selectElement(atomicNum) {
+            const data = elementsData.find(e => e.num === atomicNum);
+            if (!data) return;
+
+            document.querySelectorAll(".ptable-elem-cell").forEach(c => {
+                c.classList.toggle("selected", c.dataset.num === String(atomicNum));
+            });
+            document.getElementById("elem-dropdown").value = atomicNum;
+
+            document.getElementById("ins-elem-name").textContent = `${data.name} (${data.sym}) - Atomic #${data.num}`;
+            document.getElementById("ins-category-badge").textContent = data.category;
+            document.getElementById("ins-category-badge").style.borderColor = data.catColor;
+            document.getElementById("ins-category-badge").style.color = data.catColor;
+
+            document.getElementById("ins-tile-slot").innerHTML = createElementTileSVG({
+                symbol: data.sym, number: data.num, name: data.name, mass: data.mass
+            });
+            document.getElementById("ins-lewis-slot").innerHTML = createLewisStructureSVG({
+                symbol: data.sym, valence: data.val
+            });
+            document.getElementById("ins-bohr-slot").innerHTML = createBohrModelSVG({
+                symbol: data.sym, shells: data.shells
+            });
+
+            let onesExpl = `Group ${data.g} &rarr; <strong>${data.val} outer dot${data.val > 1 ? 's' : ''}</strong>`;
+            if (data.g >= 13) {
+                onesExpl = `Group 1<strong>${data.g - 10}</strong> &rarr; Ones digit is <strong>${data.val}</strong> (ignore tens digit!)`;
+            }
+
+            document.getElementById("ins-stats").innerHTML = `
+                <div class="stat-line"><span class="label">Period (Shells):</span><span class="val">Period ${data.p} (${data.p} Shell${data.p > 1 ? 's' : ''})</span></div>
+                <div class="stat-line"><span class="label">Group (Valence):</span><span class="val">${onesExpl}</span></div>
+                <div class="stat-line"><span class="label">Filling Order:</span><span class="val">${data.shells.join(' &rarr; ')} (innermost filled first)</span></div>
+                <div class="stat-line"><span class="label">Stability Goal:</span><span class="val">${data.p === 1 ? 'Duplet (2 max)' : 'Octet (8 max)'}</span></div>
+            `;
+        }
+
+        /* -------------------------------------------------------------
+           MOLECULE GALLERY & VIEW MODE CONTROLLER
+           ------------------------------------------------------------- */
+        function renderMolecule() {
+            const host = document.getElementById("mol-svg-host");
+            const infoHost = document.getElementById("mol-info-host");
+
+            if (currentViewMode === "overlap") {
+                host.innerHTML = createOverlappingShellsSVG(currentMol);
+            } else {
+                host.innerHTML = createMolecularLewisSVG(currentMol);
+            }
+
+            const item = moleculesData[currentMol] || { title: currentMol, desc: "" };
+            infoHost.innerHTML = `<h4>${item.title}</h4><p>${item.desc}</p>`;
+        }
+
+        function setMolecule(key) {
+            currentMol = key;
+            document.querySelectorAll(".mol-choice-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.mol === key);
+            });
+            renderMolecule();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            document.getElementById("btn-mode-overlap").classList.toggle("active", mode === "overlap");
+            document.getElementById("btn-mode-lewis").classList.toggle("active", mode === "lewis");
+            renderMolecule();
+        }
+
+        document.querySelectorAll(".mol-choice-btn").forEach(btn => {
+            btn.onclick = () => setMolecule(btn.dataset.mol);
+        });
+
+        /* -------------------------------------------------------------
+           DAY / NIGHT THEME TOGGLE
+           ------------------------------------------------------------- */
+        function updateThemeButton(theme) {
+            const icon = document.getElementById("theme-svg-icon");
+            const label = document.getElementById("theme-btn-text");
+
+            if (theme === "dark") {
+                icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+                label.textContent = "Day Mode";
+            } else {
+                icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+                label.textContent = "Night Mode";
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme") || "light";
+            const target = current === "light" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", target);
+            updateThemeButton(target);
+
+            const selectedCell = document.querySelector(".ptable-elem-cell.selected");
+            if (selectedCell) selectElement(parseInt(selectedCell.dataset.num, 10));
+            renderMolecule();
+        }
+
+        /* -------------------------------------------------------------
+           INIT
+           ------------------------------------------------------------- */
+        document.addEventListener("DOMContentLoaded", () => {
+            initPeriodicTable();
+            updateThemeButton("light");
+            selectElement(11); // Default to Sodium
+            setMolecule("O2"); // Default to O2
+        });
+    </script>
+</body>
+</html>
