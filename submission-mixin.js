@@ -251,8 +251,10 @@ export const SubmissionMixin = {
             }
         });
 
-        this.finalStudentName = nameAns; this.finalStudentClass = classAns;
-        this.finalScore = totalScore; this.finalTotalPossible = totalPossible;
+        this.finalStudentName = nameAns;
+        this.finalStudentClass = classAns;
+        this.finalScore = totalScore;
+        this.finalTotalPossible = totalPossible;
 
         let perc = totalPossible === 0 ? 100 : Math.round((totalScore / totalPossible) * 100);
         let state = perc >= 60 ? "pass" : perc > 0 ? "warning" : "fail";
@@ -262,34 +264,29 @@ export const SubmissionMixin = {
         this.saveResult(this.currentQuizName, nameAns, classAns, totalScore, totalPossible);
 
         const assignmentNameStr = formatDisplayString(cleanQuizTitle(this.currentQuizName)).replace(/<[^>]+>/g, '');
-        let msg = `Assignment: ${assignmentNameStr}\nStudent: ${nameAns} | Class: ${classAns}\nScore: ${totalScore}/${totalPossible} (${perc}%)\n\n`;
-        
-        if (perc === 100) {
-            msg += "Outstanding! Perfect score!";
+        const summaryMsg = `Assignment: ${assignmentNameStr}\nStudent: ${nameAns} | Class: ${classAns}\nScore: ${totalScore}/${totalPossible} (${perc}%)`;
+        const isZeroScore = (totalScore === 0 && totalPossible > 0);
+
+        let encourageMsg = "";
+        if (isZeroScore) {
+            encourageMsg = "You scored 0. You must do the homework and score at least 1 point to generate your result picture.";
+        } else if (perc === 100) {
+            encourageMsg = "Outstanding! Perfect score!";
         } else if (perc >= 80) {
-            msg += "Great job! Keep up the excellent work!";
+            encourageMsg = "Great job! Keep up the excellent work!";
         } else if (perc >= 60) {
-            msg += "Good effort! Review your mistakes and you'll do even better next time!";
-        } else if (perc > 0) {
-            msg += "We believe in you! Review your mistakes and try again—you've got this!";
+            encourageMsg = "Good effort! Review your mistakes and you'll do even better next time!";
         } else {
-            msg += "Don't give up! Every mistake is a learning opportunity. Give it another try!";
+            encourageMsg = "We believe in you! Review your mistakes and try again—you've got this!";
         }
 
         this.elements.btnSubmit?.classList.add("hidden");
         if (this.elements.btnSubmit) this.elements.btnSubmit.disabled = true;
         this.elements.btnRedo?.classList.remove("hidden");
         
-        if (!window.isOfflineMode) {
-            this.elements.btnSavePic?.classList.remove("hidden");
-            this._preloadWatermarkImage();
-        } else {
-            this.elements.btnSavePic?.classList.add("hidden");
-        }
-        
         if (this.elements.resultBox && this.elements.resultText) {
             this.elements.resultBox.dataset.status = state;
-            this.elements.resultText.innerText = msg;
+            this.elements.resultText.innerText = summaryMsg;
             this.elements.resultBox.classList.remove("hidden");
         }
 
@@ -302,16 +299,53 @@ export const SubmissionMixin = {
             this.elements.quizProgress.classList.add("hidden");
         }
 
-        if (firstWrongIndex !== -1) {
+        this._renderEncouragementMessage(encourageMsg, state);
+
+        if (this._renderedResultImage?.blobUrl) {
+            URL.revokeObjectURL(this._renderedResultImage.blobUrl);
+        }
+        this._renderedResultImage = null;
+        this._isRenderingResultImage = false;
+        this.elements.scrollArea?.querySelector('.quiz-result-image-box')?.remove();
+
+        const shouldScrollBottomOnFinish = (firstWrongIndex === -1 || isZeroScore);
+
+        if (!window.isOfflineMode && !isZeroScore) {
+            this.saveResultAsImage(shouldScrollBottomOnFinish);
+        }
+
+        if (isZeroScore || firstWrongIndex === -1) {
+            this.elements.scrollArea?.scrollTo({ top: this.elements.scrollArea.scrollHeight, behavior: 'smooth' });
+        } else {
             let targetFrame = this.root.querySelector(`[data-question-index="${firstWrongIndex}"]`);
             if (targetFrame && this.elements.scrollArea) {
                 let scrollArea = this.elements.scrollArea;
                 let offsetTop = targetFrame.getBoundingClientRect().top - scrollArea.getBoundingClientRect().top + scrollArea.scrollTop;
                 scrollArea.scrollTo({ top: offsetTop - 10, behavior: 'smooth' });
             }
-        } else {
-            this.elements.scrollArea?.scrollTo({ top: this.elements.scrollArea.scrollHeight, behavior: 'smooth' });
         }
+    },
+
+    _renderEncouragementMessage(message, state) {
+        const scrollArea = this.elements.scrollArea;
+        if (!scrollArea) return;
+
+        let msgBox = scrollArea.querySelector('.quiz-encouragement-box');
+        if (!msgBox) {
+            msgBox = document.createElement('div');
+            msgBox.className = 'quiz-encouragement-box';
+            const p = document.createElement('p');
+            p.className = 'quiz-encouragement-text';
+            msgBox.appendChild(p);
+            scrollArea.appendChild(msgBox);
+        }
+
+        msgBox.dataset.status = state;
+        const textEl = msgBox.querySelector('.quiz-encouragement-text');
+        if (textEl) {
+            textEl.innerText = message;
+        }
+        msgBox.classList.remove('hidden');
     },
 
     resetQuiz() {
@@ -453,12 +487,6 @@ export const SubmissionMixin = {
         return new Blob([bytes], { type: mime });
     },
 
-    _isIOSLikeDevice() {
-        if (typeof navigator === 'undefined') return false;
-        return /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    },
-
     _canShareResultFile(file) {
         if (!file || typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
             return false;
@@ -491,9 +519,9 @@ export const SubmissionMixin = {
         }
     },
 
-    _triggerResultImageShare() {
+    _triggerResultImageShareOrDownload() {
         const info = this._renderedResultImage;
-        if (!info || !info.file) return;
+        if (!info) return;
 
         if (!this._canShareResultFile(info.file)) {
             this._triggerResultImageDownload();
@@ -523,7 +551,7 @@ export const SubmissionMixin = {
         }
     },
 
-    _renderResultImagePreview(dataUrl, filename) {
+    _renderResultImagePreview(dataUrl, filename, shouldScrollToBottom = false) {
         if (this._renderedResultImage?.blobUrl) {
             URL.revokeObjectURL(this._renderedResultImage.blobUrl);
         }
@@ -570,75 +598,45 @@ export const SubmissionMixin = {
         titleEl.innerText = 'Result Picture';
         imageBox.appendChild(titleEl);
 
-        const canShare = this._canShareResultFile(file);
-        const isIOS = this._isIOSLikeDevice();
-
         const img = document.createElement('img');
         img.className = 'quiz-result-preview-img';
         img.src = dataUrl;
         img.alt = `${this.finalStudentClass} ${this.finalStudentName} Result`;
-        img.title = (isIOS && canShare)
-            ? 'Tap to Share or Save to Photos'
-            : 'Click to Download Result Picture';
-
-        img.addEventListener('click', () => {
-            if (isIOS && canShare) {
-                this._triggerResultImageShare();
-            } else {
-                this._triggerResultImageDownload();
-            }
-        });
+        img.title = 'Click to Share or Save Result Picture';
+        img.addEventListener('click', () => this._triggerResultImageShareOrDownload());
         imageBox.appendChild(img);
 
         const actionsRow = document.createElement('div');
         actionsRow.className = 'result-image-actions';
 
-        const downloadBtn = document.createElement('button');
-        downloadBtn.type = 'button';
-        downloadBtn.className = 'btn-primary btn-result-img-action';
-        downloadBtn.innerHTML = `
+        const shareSaveBtn = document.createElement('button');
+        shareSaveBtn.type = 'button';
+        shareSaveBtn.className = 'btn-primary btn-result-img-action';
+        shareSaveBtn.innerHTML = `
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
             </svg>
-            <span>Download</span>
+            <span>Share / Save</span>
         `;
-        downloadBtn.addEventListener('click', () => this._triggerResultImageDownload());
-        actionsRow.appendChild(downloadBtn);
-
-        if (canShare) {
-            const shareBtn = document.createElement('button');
-            shareBtn.type = 'button';
-            shareBtn.className = 'btn-secondary btn-result-img-action';
-            shareBtn.innerHTML = `
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                    <polyline points="16 6 12 2 8 6"></polyline>
-                    <line x1="12" y1="2" x2="12" y2="15"></line>
-                </svg>
-                <span>Share / Save</span>
-            `;
-            shareBtn.addEventListener('click', () => this._triggerResultImageShare());
-            actionsRow.appendChild(shareBtn);
-        }
+        shareSaveBtn.addEventListener('click', () => this._triggerResultImageShareOrDownload());
+        actionsRow.appendChild(shareSaveBtn);
 
         imageBox.appendChild(actionsRow);
 
-        const hintEl = document.createElement('p');
-        hintEl.className = 'result-image-hint';
-        hintEl.innerText = isIOS
-            ? 'Tap the picture or "Share / Save" to save to Photos or share. You can also press and hold the picture and choose "Save to Photos".'
-            : 'Click the picture or "Download" to save it, or use "Share / Save" if supported by your browser.';
-        imageBox.appendChild(hintEl);
-
-        requestAnimationFrame(() => {
-            scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' });
-        });
+        if (shouldScrollToBottom) {
+            requestAnimationFrame(() => {
+                scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' });
+            });
+        }
     },
 
-    saveResultAsImage() {
+    saveResultAsImage(shouldScrollToBottom = false) {
         if (!this.finalStudentName || !this.finalStudentClass || this._isRenderingResultImage) {
+            return;
+        }
+        if (this.finalScore === 0 && this.finalTotalPossible > 0) {
             return;
         }
         
@@ -719,8 +717,7 @@ export const SubmissionMixin = {
                 dataUrl = cleanCanvas.toDataURL('image/png');
             }
 
-            this._renderResultImagePreview(dataUrl, filename);
-            this._triggerResultImageDownload();
+            this._renderResultImagePreview(dataUrl, filename, shouldScrollToBottom);
         };
 
         const watermark = this._preloadWatermarkImage();

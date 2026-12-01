@@ -75,11 +75,11 @@ export const QuizRendererMixin = {
         this._renderedResultImage = null;
         this._isRenderingResultImage = false;
         this.elements.scrollArea?.querySelector('.quiz-result-image-box')?.remove();
+        this.elements.scrollArea?.querySelector('.quiz-encouragement-box')?.remove();
 
         this.elements.btnSubmit?.classList.remove("hidden");
         if (this.elements.btnSubmit) this.elements.btnSubmit.disabled = false;
         this.elements.btnRedo?.classList.add("hidden");
-        this.elements.btnSavePic?.classList.add("hidden");
         if (this.elements.errorMsg) this.elements.errorMsg.innerText = "";
         this.elements.stickyBank?.classList.add("hidden");
         this.elements.btnJumpTop?.classList.add("hidden");

@@ -63,7 +63,6 @@ export class QuizInstance {
             errorMsg: this.root.querySelector('.quiz-error-msg'),
             btnSubmit: this.root.querySelector('.btn-submit-quiz'),
             btnRedo: this.root.querySelector('.btn-redo-quiz'),
-            btnSavePic: this.root.querySelector('.btn-save-picture'),
             resultsList: this.root.querySelector('.results-list'),
             btnJumpTop: this.root.querySelector('.btn-jump-top'),
             btnJumpBottom: this.root.querySelector('.btn-jump-bottom'),
@@ -175,7 +174,6 @@ export class QuizInstance {
         // Submission Listeners
         this.elements.btnSubmit?.addEventListener('click', () => this.submitQuiz());
         this.elements.btnRedo?.addEventListener('click', () => this.resetQuiz());
-        this.elements.btnSavePic?.addEventListener('click', () => this.saveResultAsImage());
 
         // Trigger word bank sticky calculations AND sidebar focus/scrolling synchronization instantly on scroll
         this.elements.scrollArea?.addEventListener('scroll', () => {

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="both">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry Basics / 化学基础</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <!-- Custom Flask SVG -->
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="14" y="4" width="12" height="4" rx="2" fill="var(--primary)"/>
+        <path d="M16 8 L16 16 L7 31 Q5 35 10 35 L30 35 Q35 35 33 31 L24 16 L24 8 Z" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.2"/>
+        <path d="M11 26 L29 26 L32 31 Q33 33 30 33 L10 33 Q7 33 8 31 Z" fill="var(--accent)"/>
+        <circle cx="17" cy="29" r="1.6" fill="#ffffff"/>
+        <circle cx="23" cy="30" r="1.3" fill="#ffffff"/>
+        <circle cx="20" cy="22" r="1.8" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <h1>
+          <span class="en">Chemistry Basics</span>
+          <span class="zh">化学基础</span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="controls">
+      <!-- Language Switcher -->
+      <div class="btn-group" role="group" aria-label="Language selector">
+        <button id="lang-both" class="active" data-lang-btn="both">EN + 中文</button>
+        <button id="lang-en" data-lang-btn="en">English</button>
+        <button id="lang-zh" data-lang-btn="zh">中文</button>
+      </div>
+
+      <!-- Day / Night Toggle -->
+      <button class="action-btn" id="theme-toggle" aria-label="Toggle Day or Night Mode">
+        <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" style="display:none;">
+          <circle cx="12" cy="12" r="5" fill="var(--warn)"/>
+          <g stroke="var(--warn)" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+            <line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/>
+            <line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/>
+            <line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/>
+            <line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/>
+          </g>
+        </svg>
+        <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="var(--primary)"/>
+        </svg>
+        <span id="theme-label">
+          <span class="en">Night Mode</span>
+          <span class="zh">夜间模式</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="main-nav">
+    <button class="nav-tab active" data-section="sec-particles">
+      <span class="en">1. Particles &amp; States</span>
+      <span class="zh">1. 粒子与物态</span>
+    </button>
+    <button class="nav-tab" data-section="sec-transitions">
+      <span class="en">2. State Changes</span>
+      <span class="zh">2. 物态变化</span>
+    </button>
+    <button class="nav-tab" data-section="sec-atom">
+      <span class="en">3. The Atom</span>
+      <span class="zh">3. 原子结构</span>
+    </button>
+    <button class="nav-tab" data-section="sec-periodic">
+      <span class="en">4. Periodic Table</span>
+      <span class="zh">4. 元素周期表</span>
+    </button>
+    <button class="nav-tab" data-section="sec-density">
+      <span class="en">5. Air &amp; Density</span>
+      <span class="zh">5. 空气与密度</span>
+    </button>
+    <button class="nav-tab" data-section="sec-quiz">
+      <span class="en">6. Mini Quiz</span>
+      <span class="zh">6. 小测验</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== SECTION 1: PARTICLE THEORY & STATES ==================== -->
+  <section id="sec-particles" class="section active">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Particle Theory of Matter</span>
+        <span class="zh">物质的粒子理论</span>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <p class="bilingual-block">
+            <span class="en">Everything around us is <strong>matter</strong>. Matter has mass and takes up space.</span>
+            <span class="zh">我们周围的一切都是<strong>物质</strong>。物质具有质量并占据空间。</span>
+          </p>
+          <div class="info-box">
+            <p class="bilingual-block">
+              <span class="en"><strong>Four Key Rules of Particle Theory:</strong></span>
+              <span class="zh"><strong>粒子理论的四条核心规则：</strong></span>
+            </p>
+            <ol style="margin:6px 0 0; padding-left: 20px;">
+              <li>
+                <span class="en">All matter is made of tiny invisible <strong>particles</strong>.</span>
+                <span class="zh">所有物质都由极小的不可见<strong>粒子</strong>组成。</span>
+              </li>
+              <li>
+                <span class="en">There are empty <strong>spaces</strong> between particles.</span>
+                <span class="zh">粒子之间存在空隙（<strong>空间</strong>）。</span>
+              </li>
+              <li>
+                <span class="en">Particles are <strong>always moving</strong>. Heating makes them move faster!</span>
+                <span class="zh">粒子<strong>一直在运动</strong>。加热会让它们运动得更快！</span>
+              </li>
+              <li>
+                <span class="en">Particles <strong>attract</strong> (pull on) each other.</span>
+                <span class="zh">粒子之间相互<strong>吸引</strong>。</span>
+              </li>
+            </ol>
+          </div>
+          <div style="margin-top: 12px;">
+            <span class="vocab-pill"><span class="en">Matter</span><span class="zh">物质</span></span>
+            <span class="vocab-pill"><span class="en">Particle</span><span class="zh">粒子</span></span>
+            <span class="vocab-pill"><span class="en">Mass</span><span class="zh">质量</span></span>
+            <span class="vocab-pill"><span class="en">Volume</span><span class="zh">体积</span></span>
+            <span class="vocab-pill"><span class="en">Vibrate</span><span class="zh">振动</span></span>
+          </div>
+        </div>
+
+        <!-- Interactive Particle Simulator -->
+        <div class="svg-box">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div class="btn-group">
+              <button id="btn-solid" class="active" data-sim-state="solid">
+                <span class="en">Solid</span> <span class="zh">固体</span>
+              </button>
+              <button id="btn-liquid" data-sim-state="liquid">
+                <span class="en">Liquid</span> <span class="zh">液体</span>
+              </button>
+              <button id="btn-gas" data-sim-state="gas">
+                <span class="en">Gas</span> <span class="zh">气体</span>
+              </button>
+            </div>
+            <strong id="sim-temp-label" style="color:var(--primary);">20°C</strong>
+          </div>
+
+          <svg id="particle-sim-svg" width="380" height="230" viewBox="0 0 380 230" style="background:var(--surface); border:2px solid var(--border); border-radius:12px;">
+            <g id="sim-particles-layer"></g>
+          </svg>
+
+          <div class="slider-row" style="width:100%;">
+            <label for="temp-slider">
+              <span class="en">Temperature:</span>
+              <span class="zh">温度：</span>
+            </label>
+            <input id="temp-slider" type="range" min="-20" max="130" value="20" />
+          </div>
+          <p id="sim-desc" style="margin:4px 0 0; font-size:0.9rem; text-align:center;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- All States of Matter Comparison -->
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">States of Matter</span>
+        <span class="zh">物质的三种主要状态（物态）</span>
+      </h2>
+      <div class="grid-3">
+        <!-- Solid -->
+        <div class="svg-box" style="align-items:flex-start;">
+          <svg width="100%" height="110" viewBox="0 0 220 110">
+            <rect x="65" y="15" width="90" height="80" rx="6" fill="var(--primary-soft)" stroke="var(--solid-color)" stroke-width="2"/>
+            <g fill="var(--solid-color)">
+              <circle cx="82" cy="32" r="9"/><circle cx="102" cy="32" r="9"/><circle cx="122" cy="32" r="9"/><circle cx="142" cy="32" r="9"/>
+              <circle cx="82" cy="52" r="9"/><circle cx="102" cy="52" r="9"/><circle cx="122" cy="52" r="9"/><circle cx="142" cy="52" r="9"/>
+              <circle cx="82" cy="72" r="9"/><circle cx="102" cy="72" r="9"/><circle cx="122" cy="72" r="9"/><circle cx="142" cy="72" r="9"/>
+            </g>
+          </svg>
+          <h3 style="margin:8px 0 4px; color:var(--solid-color);">
+            <span class="en">Solid</span> <span class="zh">固体</span>
+          </h3>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><span class="en">Fixed shape &amp; fixed volume</span><span class="zh">形状固定，体积固定</span></li>
+            <li><span class="en">Particles packed tightly in neat rows</span><span class="zh">粒子紧密排列成整齐的行列</span></li>
+            <li><span class="en">Particles only vibrate in place</span><span class="zh">粒子只能在原地振动</span></li>
+            <li><span class="en">Example: Ice, Iron, Wood</span><span class="zh">例子：冰、铁、木头</span></li>
+          </ul>
+        </div>
+
+        <!-- Liquid -->
+        <div class="svg-box" style="align-items:flex-start;">
+          <svg width="100%" height="110" viewBox="0 0 220 110">
+            <path d="M55 15 L55 95 L165 95 L165 15" fill="none" stroke="var(--text-muted)" stroke-width="2.5"/>
+            <rect x="57" y="42" width="106" height="51" fill="var(--primary-soft)"/>
+            <g fill="var(--liquid-color)">
+              <circle cx="72" cy="54" r="9"/><circle cx="93" cy="56" r="9"/><circle cx="114" cy="52" r="9"/><circle cx="136" cy="57" r="9"/><circle cx="152" cy="54" r="9"/>
+              <circle cx="70" cy="76" r="9"/><circle cx="91" cy="79" r="9"/><circle cx="112" cy="74" r="9"/><circle cx="133" cy="80" r="9"/><circle cx="151" cy="77" r="9"/>
+            </g>
+          </svg>
+          <h3 style="margin:8px 0 4px; color:var(--liquid-color);">
+            <span class="en">Liquid</span> <span class="zh">液体</span>
+          </h3>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><span class="en">Takes container's shape; fixed volume</span><span class="zh">随容器改变形状，体积固定</span></li>
+            <li><span class="en">Particles are close, but unorganized</span><span class="zh">粒子距离近，但排列不规则</span></li>
+            <li><span class="en">Particles slide and flow past each other</span><span class="zh">粒子可以相互滑动和流动</span></li>
+            <li><span class="en">Example: Water, Milk, Oil</span><span class="zh">例子：水、牛奶、油</span></li>
+          </ul>
+        </div>
+
+        <!-- Gas -->
+        <div class="svg-box" style="align-items:flex-start;">
+          <svg width="100%" height="110" viewBox="0 0 220 110">
+            <rect x="55" y="12" width="110" height="86" rx="8" fill="none" stroke="var(--text-muted)" stroke-width="2.5"/>
+            <g fill="var(--gas-color)">
+              <circle cx="78" cy="30" r="8"/>
+              <circle cx="145" cy="28" r="8"/>
+              <circle cx="112" cy="55" r="8"/>
+              <circle cx="76" cy="80" r="8"/>
+              <circle cx="146" cy="82" r="8"/>
+            </g>
+            <g stroke="var(--gas-color)" stroke-width="2" stroke-linecap="round">
+              <line x1="87" y1="30" x2="100" y2="35"/>
+              <line x1="136" y1="28" x2="124" y2="20"/>
+              <line x1="112" y1="65" x2="118" y2="78"/>
+            </g>
+          </svg>
+          <h3 style="margin:8px 0 4px; color:var(--gas-color);">
+            <span class="en">Gas</span> <span class="zh">气体</span>
+          </h3>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><span class="en">Fills the entire container (no fixed shape/volume)</span><span class="zh">充满整个容器（无固定形状和体积）</span></li>
+            <li><span class="en">Particles are very far apart</span><span class="zh">粒子之间距离非常远</span></li>
+            <li><span class="en">Particles move very fast in all directions</span><span class="zh">粒子向各个方向高速运动</span></li>
+            <li><span class="en">Example: Air, Oxygen, Steam</span><span class="zh">例子：空气、氧气、水蒸气</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box accent" style="margin-top:16px;">
+        <p class="bilingual-block" style="margin:0;">
+          <span class="en"><strong>Bonus 4th State — Plasma:</strong> At extremely high temperatures (like inside the Sun or lightning), gas particles break into charged parts. This super-hot glowing state is called <strong>plasma</strong>.</span>
+          <span class="zh"><strong>拓展第四态——等离子体：</strong>在极高温度下（如太阳内部或闪电中），气体粒子会分解成带电粒子。这种超高温发光状态叫做<strong>等离子体</strong>。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: STATE TRANSITIONS ==================== -->
+  <section id="sec-transitions" class="section">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Names for Transitions of States</span>
+        <span class="zh">物态变化的名称</span>
+      </h2>
+      <p class="bilingual-block">
+        <span class="en">Click any arrow in the diagram below to learn what happens when matter changes state! Red/orange arrows mean <strong>adding heat</strong> (吸热). Blue arrows mean <strong>removing heat / cooling</strong> (放热).</span>
+        <span class="zh">点击下方图中的任意箭头，了解物质改变状态时发生了什么！橙红色箭头表示<strong>吸热（加热）</strong>，蓝色箭头表示<strong>放热（冷却）</strong>。</span>
+      </p>
+
+      <div class="svg-box" style="margin:16px 0;">
+        <svg viewBox="0 0 760 360" width="760" height="360">
+          <defs>
+            <marker id="arrow-heat" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#ea580c"/>
+            </marker>
+            <marker id="arrow-cool" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+            </marker>
+            <marker id="arrow-sub" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#dc2626"/>
+            </marker>
+            <marker id="arrow-dep" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#2563eb"/>
+            </marker>
+          </defs>
+
+          <rect x="40" y="190" width="160" height="100" rx="14" fill="var(--primary-soft)" stroke="var(--solid-color)" stroke-width="3"/>
+          <text x="120" y="232" text-anchor="middle" font-size="20" font-weight="800" fill="var(--solid-color)">SOLID</text>
+          <text x="120" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">固体</text>
+
+          <rect x="300" y="190" width="160" height="100" rx="14" fill="var(--accent-soft)" stroke="var(--liquid-color)" stroke-width="3"/>
+          <text x="380" y="232" text-anchor="middle" font-size="20" font-weight="800" fill="var(--liquid-color)">LIQUID</text>
+          <text x="380" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">液体</text>
+
+          <rect x="560" y="190" width="160" height="100" rx="14" fill="var(--warn-soft)" stroke="var(--gas-color)" stroke-width="3"/>
+          <text x="640" y="232" text-anchor="middle" font-size="20" font-weight="800" fill="var(--gas-color)">GAS</text>
+          <text x="640" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">气体</text>
+
+          <g class="transition-btn" data-transition="melting">
+            <path d="M205 215 L292 215" stroke="#ea580c" stroke-width="4" marker-end="url(#arrow-heat)"/>
+            <rect x="208" y="176" width="84" height="32" rx="6" fill="var(--surface)" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="250" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">Melting</text>
+            <text x="250" y="204" text-anchor="middle" font-size="11" fill="var(--text)">熔化</text>
+          </g>
+
+          <g class="transition-btn" data-transition="freezing">
+            <path d="M295 268 L208 268" stroke="#0284c7" stroke-width="4" marker-end="url(#arrow-cool)"/>
+            <rect x="208" y="276" width="84" height="32" rx="6" fill="var(--surface)" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="250" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0284c7">Freezing</text>
+            <text x="250" y="304" text-anchor="middle" font-size="11" fill="var(--text)">凝固</text>
+          </g>
+
+          <g class="transition-btn" data-transition="vaporization">
+            <path d="M465 215 L552 215" stroke="#ea580c" stroke-width="4" marker-end="url(#arrow-heat)"/>
+            <rect x="462" y="166" width="96" height="42" rx="6" fill="var(--surface)" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="510" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">Evaporation /</text>
+            <text x="510" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">Boiling</text>
+            <text x="510" y="205" text-anchor="middle" font-size="10.5" fill="var(--text)">汽化(蒸发/沸腾)</text>
+          </g>
+
+          <g class="transition-btn" data-transition="condensation">
+            <path d="M555 268 L468 268" stroke="#0284c7" stroke-width="4" marker-end="url(#arrow-cool)"/>
+            <rect x="464" y="276" width="92" height="34" rx="6" fill="var(--surface)" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="510" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0284c7">Condensation</text>
+            <text x="510" y="305" text-anchor="middle" font-size="11" fill="var(--text)">液化 / 凝结</text>
+          </g>
+
+          <g class="transition-btn" data-transition="sublimation">
+            <path d="M120 185 Q380 20 635 182" fill="none" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow-sub)"/>
+            <rect x="305" y="42" width="150" height="40" rx="8" fill="var(--surface)" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="380" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Sublimation (Heat +)</text>
+            <text x="380" y="75" text-anchor="middle" font-size="12" fill="var(--text)">升华（吸热）</text>
+          </g>
+
+          <g class="transition-btn" data-transition="deposition">
+            <path d="M640 295 Q380 390 126 298" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-dep)"/>
+            <rect x="305" y="314" width="150" height="40" rx="8" fill="var(--surface)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="380" y="331" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">Deposition (Cool -)</text>
+            <text x="380" y="347" text-anchor="middle" font-size="12" fill="var(--text)">凝华（放热）</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="transition-detail" class="info-box">
+        <p class="bilingual-block" style="margin:0;">
+          <span class="en"><strong>Click a transition arrow above</strong> to see the explanation and real-life example!</span>
+          <span class="zh"><strong>点击上方任意箭头</strong>查看详细解释和生活中的例子！</span>
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Change</span><span class="zh">变化</span></th>
+            <th><span class="en">English Name</span><span class="zh">英文名称</span></th>
+            <th><span class="en">Chinese</span><span class="zh">中文名称</span></th>
+            <th><span class="en">Heat</span><span class="zh">热量</span></th>
+            <th><span class="en">Example</span><span class="zh">例子</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Solid → Liquid</td><td><strong>Melting</strong></td><td>熔化</td>
+            <td>+ Heat (吸热)</td>
+            <td><span class="en">Ice cube becoming water</span><span class="zh">冰块变成水</span></td>
+          </tr>
+          <tr>
+            <td>Liquid → Solid</td><td><strong>Freezing</strong></td><td>凝固</td>
+            <td>- Heat (放热)</td>
+            <td><span class="en">Water freezing into ice</span><span class="zh">水结成冰</span></td>
+          </tr>
+          <tr>
+            <td>Liquid → Gas</td><td><strong>Vaporization (Evaporation / Boiling)</strong></td><td>汽化（蒸发/沸腾）</td>
+            <td>+ Heat (吸热)</td>
+            <td><span class="en">Puddle drying; kettle boiling</span><span class="zh">水洼变干；水壶烧开</span></td>
+          </tr>
+          <tr>
+            <td>Gas → Liquid</td><td><strong>Condensation</strong></td><td>液化 / 凝结</td>
+            <td>- Heat (放热)</td>
+            <td><span class="en">Water drops on a cold glass</span><span class="zh">冷玻璃杯外壁的水珠</span></td>
+          </tr>
+          <tr>
+            <td>Solid → Gas</td><td><strong>Sublimation</strong></td><td>升华</td>
+            <td>+ Heat (吸热)</td>
+            <td><span class="en">Dry ice turning directly into gas</span><span class="zh">干冰直接变成气体</span></td>
+          </tr>
+          <tr>
+            <td>Gas → Solid</td><td><strong>Deposition</strong></td><td>凝华</td>
+            <td>- Heat (放热)</td>
+            <td><span class="en">Frost forming on cold windows</span><span class="zh">冷窗户上结霜</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: THE ATOM ==================== -->
+  <section id="sec-atom" class="section">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Inside the Atom</span>
+        <span class="zh">原子的内部结构</span>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <p class="bilingual-block">
+            <span class="en">An <strong>atom</strong> is the smallest building block of an element. Inside every atom there are three subatomic particles:</span>
+            <span class="zh"><strong>原子</strong>是构成元素的最小基本单位。每个原子内部都有三种更小的微粒：</span>
+          </p>
+          <div class="info-box" style="border-left-color:var(--proton-color);">
+            <strong><span class="en">1. Proton (+)</span><span class="zh">1. 质子 (+)</span></strong><br/>
+            <span class="en">Found in the center (<strong>nucleus</strong>). Has a <strong>positive (+1)</strong> charge. The number of protons decides which element it is!</span>
+            <span class="zh">位于原子中心（<strong>原子核</strong>）内。带<strong>正电 (+1)</strong>。质子数决定了它是哪一种元素！</span>
+          </div>
+          <div class="info-box" style="border-left-color:var(--neutron-color);">
+            <strong><span class="en">2. Neutron (0)</span><span class="zh">2. 中子 (0)</span></strong><br/>
+            <span class="en">Also in the <strong>nucleus</strong>. Has <strong>no charge (neutral, 0)</strong>. It adds mass and holds the nucleus together. Only real isotopes exist!</span>
+            <span class="zh">也位于<strong>原子核</strong>内。<strong>不带电（电中性，0）</strong>。它增加质量并稳定原子核。每种元素只能形成真实存在的同位素！</span>
+          </div>
+          <div class="info-box" style="border-left-color:var(--electron-color);">
+            <strong><span class="en">3. Electron (-)</span><span class="zh">3. 电子 (-)</span></strong><br/>
+            <span class="en">Tiny and very light. Moves fast around the nucleus in rings called <strong>electron shells</strong>. Has a <strong>negative (-1)</strong> charge.</span>
+            <span class="zh">体积小且极轻。在原子核外被称为<strong>电子层</strong>的轨道上高速运动。带<strong>负电 (-1)</strong>。</span>
+          </div>
+          <div class="formula-box" style="font-size:1rem;">
+            <span class="en">Atomic Number = Protons | Mass Number = Protons + Neutrons</span><br/>
+            <span class="zh">原子序数 = 质子数 | 质量数 = 质子数 + 中子数</span>
+          </div>
+        </div>
+
+        <!-- Interactive Atom Builder -->
+        <div class="svg-box">
+          <h3 style="margin:0 0 8px;">
+            <span class="en">Interactive Atom Builder (Isotopes &amp; Ions)</span>
+            <span class="zh">互动原子构造器（真实同位素与离子）</span>
+          </h3>
+          <svg id="atom-builder-svg" width="320" height="270" viewBox="0 0 320 270">
+            <circle cx="160" cy="135" r="65" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="160" cy="135" r="108" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="160" y="64" text-anchor="middle" font-size="10" fill="var(--text-muted)">Shell 1 (max 2)</text>
+            <text x="160" y="21" text-anchor="middle" font-size="10" fill="var(--text-muted)">Shell 2 (max 8)</text>
+            <g id="atom-nucleus-layer"></g>
+            <g id="atom-electrons-layer"></g>
+          </svg>
+
+          <div id="atom-readout" style="text-align:center; margin-bottom:10px; font-weight:700;"></div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; width:100%;">
+            <div class="svg-box" style="padding:8px;">
+              <span style="font-size:0.82rem; color:var(--proton-color); font-weight:700;"><span class="en">Protons (+)</span><span class="zh">质子</span></span>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                <button id="btn-p-minus" class="action-btn" style="padding:2px 9px;" data-atom-type="p" data-atom-delta="-1">-</button>
+                <strong id="cnt-p">6</strong>
+                <button id="btn-p-plus" class="action-btn" style="padding:2px 9px;" data-atom-type="p" data-atom-delta="1">+</button>
+              </div>
+              <small id="range-p" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">1–10</small>
+            </div>
+            <div class="svg-box" style="padding:8px;">
+              <span style="font-size:0.82rem; color:var(--neutron-color); font-weight:700;"><span class="en">Neutrons (0)</span><span class="zh">中子</span></span>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                <button id="btn-n-minus" class="action-btn" style="padding:2px 9px;" data-atom-type="n" data-atom-delta="-1">-</button>
+                <strong id="cnt-n">6</strong>
+                <button id="btn-n-plus" class="action-btn" style="padding:2px 9px;" data-atom-type="n" data-atom-delta="1">+</button>
+              </div>
+              <small id="range-n" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;"></small>
+            </div>
+            <div class="svg-box" style="padding:8px;">
+              <span style="font-size:0.82rem; color:var(--electron-color); font-weight:700;"><span class="en">Electrons (-)</span><span class="zh">电子</span></span>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                <button id="btn-e-minus" class="action-btn" style="padding:2px 9px;" data-atom-type="e" data-atom-delta="-1">-</button>
+                <strong id="cnt-e">6</strong>
+                <button id="btn-e-plus" class="action-btn" style="padding:2px 9px;" data-atom-type="e" data-atom-delta="1">+</button>
+              </div>
+              <small id="range-e" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;"></small>
+            </div>
+          </div>
+
+          <button id="btn-atom-neutral" class="action-btn" style="margin-top:10px; font-size:0.82rem;">
+            <span class="en">Reset to Stable Neutral Atom</span>
+            <span class="zh">重置为稳定中性原子</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: PERIODIC TABLE ==================== -->
+  <section id="sec-periodic" class="section">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">The Periodic Table: 7 Periods &amp; 18 Groups</span>
+        <span class="zh">元素周期表：7个周期与18个族</span>
+      </h2>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="info-box">
+          <strong><span class="en">7 Periods (Horizontal Rows ↔)</span><span class="zh">7个周期（横行 ↔）</span></strong><br/>
+          <span class="en">Rows go from left to right (1 to 7). The period number tells you how many <strong>electron shells</strong> an atom has! Click any Period number (P1–P7) below to highlight it.</span>
+          <span class="zh">从左到右共有7行（第1到第7周期）。周期数等于该元素原子的<strong>电子层数</strong>！点击下方任意周期编号（P1–P7）即可高亮显示。</span>
+        </div>
+        <div class="info-box accent">
+          <strong><span class="en">18 Groups (Vertical Columns ↕)</span><span class="zh">18个族（纵列 ↕）</span></strong><br/>
+          <span class="en">Columns go top to bottom (1 to 18). Elements in the same group have similar chemical properties because they have similar outer electrons! Click any Group number (1–18) below.</span>
+          <span class="zh">从上到下共有18列（第1到第18族）。同一族的元素具有相似的最外层电子数，因此化学性质相似！点击下方任意族号（1–18）。</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div id="pt-filter-status" style="font-size:0.9rem; font-weight:600; color:var(--primary);">
+          <span class="en">Showing all 118 elements. Click any element, Period (P1–P7), or Group (1–18).</span>
+          <span class="zh">显示全部118种元素。点击任意元素、周期(P1–P7)或族(1–18)查看详情。</span>
+        </div>
+        <button id="pt-reset-btn" class="action-btn">
+          <span class="en">Reset Highlight</span><span class="zh">重置高亮</span>
+        </button>
+      </div>
+
+      <div class="legend-row">
+        <span class="legend-item cat-alkali"><span class="en">Alkali Metals</span><span class="zh">碱金属</span></span>
+        <span class="legend-item cat-alkaline"><span class="en">Alkaline Earth</span><span class="zh">碱土金属</span></span>
+        <span class="legend-item cat-transition"><span class="en">Transition Metals</span><span class="zh">过渡金属</span></span>
+        <span class="legend-item cat-post"><span class="en">Post-Transition</span><span class="zh">贫金属</span></span>
+        <span class="legend-item cat-metalloid"><span class="en">Metalloids</span><span class="zh">类金属</span></span>
+        <span class="legend-item cat-nonmetal"><span class="en">Reactive Nonmetals</span><span class="zh">非金属</span></span>
+        <span class="legend-item cat-halogen"><span class="en">Halogens</span><span class="zh">卤素</span></span>
+        <span class="legend-item cat-noble"><span class="en">Noble Gases</span><span class="zh">稀有气体</span></span>
+        <span class="legend-item cat-lanth"><span class="en">Lanthanides (P6)</span><span class="zh">镧系 (第6周期)</span></span>
+        <span class="legend-item cat-actin"><span class="en">Actinides (P7)</span><span class="zh">锕系 (第7周期)</span></span>
+      </div>
+
+      <div class="ptable-wrapper">
+        <div id="ptable-grid" class="ptable-grid"></div>
+      </div>
+
+      <!-- Element Inspector Card -->
+      <div id="element-inspector" class="card" style="margin-top:18px; margin-bottom:0; background:var(--surface-alt);">
+        <div class="grid-2" style="align-items:center;">
+          <div id="el-details"></div>
+          <div class="svg-box" style="background:var(--surface);">
+            <svg id="el-bohr-svg" width="220" height="220" viewBox="0 0 220 220"></svg>
+            <div id="el-shells-text" style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: AIR, FLOATING GASES & DENSITY ==================== -->
+  <section id="sec-density" class="section">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Composition of Air</span>
+        <span class="zh">空气的成分</span>
+      </h2>
+      <div class="grid-2" style="align-items:center;">
+        <div class="svg-box">
+          <svg width="260" height="260" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="90" fill="none" stroke="var(--primary)" stroke-width="46"
+                    stroke-dasharray="441.1 565.5" transform="rotate(-90 130 130)"/>
+            <circle cx="130" cy="130" r="90" fill="none" stroke="var(--accent)" stroke-width="46"
+                    stroke-dasharray="118.8 565.5" stroke-dashoffset="-441.1" transform="rotate(-90 130 130)"/>
+            <circle cx="130" cy="130" r="90" fill="none" stroke="var(--warn)" stroke-width="46"
+                    stroke-dasharray="5.6 565.5" stroke-dashoffset="-559.9" transform="rotate(-90 130 130)"/>
+            <text x="130" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">AIR</text>
+            <text x="130" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-muted)">空气</text>
+          </svg>
+        </div>
+        <div>
+          <p class="bilingual-block">
+            <span class="en">Air is a <strong>mixture</strong> of different gases. It is mostly Nitrogen and Oxygen:</span>
+            <span class="zh">空气是多种气体的<strong>混合物</strong>，主要由氮气和氧气组成：</span>
+          </p>
+          <div class="info-box" style="border-left-color:var(--primary);">
+            <strong>78% <span class="en">Nitrogen (N₂)</span><span class="zh">氮气 (N₂)</span></strong> —
+            <span class="en">Unreactive gas; keeps oxygen from burning everything too fast.</span>
+            <span class="zh">性质稳定，防止氧气让物体燃烧得过快。</span>
+          </div>
+          <div class="info-box" style="border-left-color:var(--accent);">
+            <strong>21% <span class="en">Oxygen (O₂)</span><span class="zh">氧气 (O₂)</span></strong> —
+            <span class="en">Needed by humans and animals to breathe, and needed for fire to burn!</span>
+            <span class="zh">人类和动物呼吸所需，也是燃烧所必需的气体！</span>
+          </div>
+          <div class="info-box" style="border-left-color:var(--warn);">
+            <strong>~1% <span class="en">Argon (0.93%), Carbon Dioxide (0.04%) &amp; Water Vapor</span><span class="zh">氩气 (0.93%)、二氧化碳 (0.04%) 与水蒸气</span></strong>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:10px;">
+            <div class="svg-box" style="flex:1; min-width:130px; padding:10px;">
+              <svg width="90" height="44" viewBox="0 0 90 44">
+                <circle cx="30" cy="22" r="14" fill="var(--primary)"/>
+                <circle cx="60" cy="22" r="14" fill="var(--primary)"/>
+                <text x="30" y="26" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">N</text>
+                <text x="60" y="26" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">N</text>
+              </svg>
+              <small><span class="en">Nitrogen (N₂)</span><span class="zh">氮气分子</span></small>
+            </div>
+            <div class="svg-box" style="flex:1; min-width:130px; padding:10px;">
+              <svg width="90" height="44" viewBox="0 0 90 44">
+                <circle cx="30" cy="22" r="14" fill="var(--accent)"/>
+                <circle cx="60" cy="22" r="14" fill="var(--accent)"/>
+                <text x="30" y="26" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">O</text>
+                <text x="60" y="26" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">O</text>
+              </svg>
+              <small><span class="en">Oxygen (O₂)</span><span class="zh">氧气分子</span></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">What is Density? &amp; How to Calculate It</span>
+        <span class="zh">什么是密度？如何计算密度？</span>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <p class="bilingual-block">
+            <span class="en"><strong>Density</strong> tells us how much mass is packed into a certain space (volume). High density = heavy for its size!</span>
+            <span class="zh"><strong>密度</strong>表示一定体积（空间）内挤进了多少质量。密度大 = 同样大小却更重！</span>
+          </p>
+          <div class="formula-box">
+            <span class="en">Density = Mass ÷ Volume</span><br/>
+            <span class="zh">密度 = 质量 ÷ 体积</span><br/>
+            <span style="font-size:1rem;">ρ = m / V &nbsp;(g/cm³ or g/L)</span>
+          </div>
+          <div class="info-box accent">
+            <span class="en"><strong>Float or Sink Rule:</strong> An object or gas <strong>floats</strong> if its density is <strong>LESS</strong> than the fluid around it. Water has a density of <strong>1.0 g/cm³</strong>. Air has a density of <strong>1.29 g/L</strong> (at 0°C).</span><br/>
+            <span class="zh"><strong>沉浮规律：</strong>如果物体或气体的密度<strong>小于</strong>周围流体的密度，它就会<strong>上浮</strong>。水的密度是 <strong>1.0 g/cm³</strong>，空气的密度是 <strong>1.29 g/L</strong>（0°C时）。</span>
+          </div>
+        </div>
+
+        <div class="svg-box" style="align-items:stretch;">
+          <h3 style="margin:0 0 8px; text-align:center;">
+            <span class="en">Density Calculator</span> <span class="zh">密度计算器</span>
+          </h3>
+          <div class="slider-row">
+            <label for="calc-mass" style="min-width:110px;"><span class="en">Mass (g):</span><span class="zh">质量 (克):</span></label>
+            <input id="calc-mass" type="range" min="1" max="500" value="100" />
+            <strong id="calc-mass-val" style="min-width:55px;">100 g</strong>
+          </div>
+          <div class="slider-row">
+            <label for="calc-vol" style="min-width:110px;"><span class="en">Volume (cm³):</span><span class="zh">体积 (立方厘米):</span></label>
+            <input id="calc-vol" type="range" min="10" max="500" value="125" />
+            <strong id="calc-vol-val" style="min-width:65px;">125 cm³</strong>
+          </div>
+          <div id="calc-result" class="formula-box" style="margin:8px 0;"></div>
+          <div id="calc-float" style="text-align:center; font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Why Do Hydrogen (H₂) and Helium (He) Float in Air?</span>
+        <span class="zh">为什么氢气和氦气会在空气中上浮？</span>
+      </h2>
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <p class="bilingual-block">
+            <span class="en">Hydrogen (Atomic #1) and Helium (Atomic #2) are the two lightest elements in the universe!</span>
+            <span class="zh">氢（1号元素）和氦（2号元素）是宇宙中最轻的两种元素！</span>
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th><span class="en">Gas</span><span class="zh">气体</span></th>
+                <th><span class="en">Density (at 0°C)</span><span class="zh">密度 (0°C)</span></th>
+                <th><span class="en">In Air?</span><span class="zh">在空气中</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hydrogen (H₂ / 氢气)</strong></td>
+                <td>0.09 g/L</td>
+                <td style="color:var(--accent); font-weight:700;"><span class="en">Floats fast!</span><span class="zh">快速上浮！</span></td>
+              </tr>
+              <tr>
+                <td><strong>Helium (He / 氦气)</strong></td>
+                <td>0.18 g/L</td>
+                <td style="color:var(--accent); font-weight:700;"><span class="en">Floats!</span><span class="zh">上浮！</span></td>
+              </tr>
+              <tr>
+                <td><strong>Air (N₂ + O₂ / 空气)</strong></td>
+                <td>1.29 g/L</td>
+                <td><span class="en">Reference</span><span class="zh">参照物</span></td>
+              </tr>
+              <tr>
+                <td><strong>Carbon Dioxide (CO₂ / 二氧化碳)</strong></td>
+                <td>1.98 g/L</td>
+                <td style="color:var(--danger); font-weight:700;"><span class="en">Sinks!</span><span class="zh">下沉！</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="info-box warn">
+            <span class="en"><strong>Safety Note:</strong> Even though Hydrogen floats slightly better, it catches fire easily! That is why party balloons use safe, non-flammable <strong>Helium</strong>.</span><br/>
+            <span class="zh"><strong>安全提示：</strong>虽然氢气浮力略强，但它极易燃烧爆炸！因此派对气球使用的是安全、不可燃的<strong>氦气</strong>。</span>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="gas-float-svg" width="380" height="270" viewBox="0 0 380 270" style="background:var(--surface); border-radius:12px; border:1px solid var(--border);">
+            <text x="190" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">
+              Air Density = 1.29 g/L (Surrounding Air)
+            </text>
+            <g id="b-h2" transform="translate(65, 65)">
+              <ellipse cx="0" cy="0" rx="28" ry="34" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="2.5"/>
+              <line x1="0" y1="34" x2="0" y2="62" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="800" fill="var(--danger)">H₂</text>
+              <text x="0" y="13" text-anchor="middle" font-size="10" fill="var(--text)">0.09 g/L</text>
+            </g>
+            <g id="b-he" transform="translate(150, 75)">
+              <ellipse cx="0" cy="0" rx="28" ry="34" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="2.5"/>
+              <line x1="0" y1="34" x2="0" y2="62" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="800" fill="var(--purple)">He</text>
+              <text x="0" y="13" text-anchor="middle" font-size="10" fill="var(--text)">0.18 g/L</text>
+            </g>
+            <g id="b-air" transform="translate(235, 165)">
+              <ellipse cx="0" cy="0" rx="28" ry="34" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
+              <line x1="0" y1="34" x2="0" y2="55" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">Air</text>
+              <text x="0" y="13" text-anchor="middle" font-size="10" fill="var(--text)">1.29 g/L</text>
+            </g>
+            <g id="b-co2" transform="translate(320, 210)">
+              <ellipse cx="0" cy="0" rx="28" ry="34" fill="var(--surface-alt)" stroke="var(--text-muted)" stroke-width="2.5"/>
+              <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">CO₂</text>
+              <text x="0" y="13" text-anchor="middle" font-size="10" fill="var(--text)">1.98 g/L</text>
+            </g>
+            <line x1="20" y1="252" x2="360" y2="252" stroke="var(--border)" stroke-width="3"/>
+          </svg>
+          <p style="font-size:0.85rem; text-align:center; margin:8px 0 0;">
+            <span class="en">Heavier air pushes lighter H₂ and He balloons upward!</span>
+            <span class="zh">较重的空气把较轻的氢气球和氦气球向上推（浮力）！</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Classic Puzzle: 1 kg of Feathers vs 1 kg of Steel</span>
+        <span class="zh">经典问题：1千克羽毛 vs 1千克钢铁</span>
+      </h2>
+      <div class="grid-2" style="align-items:center;">
+        <div class="svg-box">
+          <svg viewBox="0 0 420 260" width="420" height="260">
+            <polygon points="180,245 240,245 220,220 200,220" fill="var(--text-muted)"/>
+            <rect x="206" y="70" width="8" height="152" fill="var(--text-muted)"/>
+            <rect x="45" y="66" width="330" height="8" rx="4" fill="var(--primary)"/>
+            <circle cx="210" cy="70" r="8" fill="var(--warn)"/>
+
+            <line x1="75" y1="74" x2="55" y2="175" stroke="var(--text-muted)" stroke-width="2"/>
+            <line x1="75" y1="74" x2="95" y2="175" stroke="var(--text-muted)" stroke-width="2"/>
+            <path d="M30 175 L120 175 L110 185 L40 185 Z" fill="var(--text-muted)"/>
+            <path d="M22 175 Q15 110 55 95 Q80 82 105 98 Q135 115 128 175 Z" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"/>
+            <path d="M50 155 Q70 130 95 120 M45 135 Q65 120 82 110 M75 160 Q90 145 108 138" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round"/>
+            <text x="75" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">1 kg Feathers</text>
+            <text x="75" y="222" text-anchor="middle" font-size="11" fill="var(--text-muted)">1千克羽毛 (Huge Volume)</text>
+
+            <line x1="345" y1="74" x2="325" y2="175" stroke="var(--text-muted)" stroke-width="2"/>
+            <line x1="345" y1="74" x2="365" y2="175" stroke="var(--text-muted)" stroke-width="2"/>
+            <path d="M300 175 L390 175 L380 185 L310 185 Z" fill="var(--text-muted)"/>
+            <rect x="331" y="147" width="28" height="28" rx="3" fill="#64748b" stroke="var(--text)" stroke-width="2"/>
+            <text x="345" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">1 kg Steel</text>
+            <text x="345" y="222" text-anchor="middle" font-size="11" fill="var(--text-muted)">1千克钢铁 (Tiny Volume)</text>
+
+            <text x="210" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent)">EQUAL MASS: 1 kg = 1 kg!</text>
+            <text x="210" y="56" text-anchor="middle" font-size="12" fill="var(--text-muted)">质量完全相等！天平是平的！</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="info-box accent">
+            <strong><span class="en">Which is heavier? Neither!</span><span class="zh">哪个更重？一样重！</span></strong><br/>
+            <span class="en">1 kg is 1 kg! Both have the exact same <strong>mass</strong>.</span>
+            <span class="zh">1千克就是1千克！两者的<strong>质量</strong>完全相同。</span>
+          </div>
+          <p class="bilingual-block">
+            <span class="en"><strong>Why do they look so different in size?</strong> Because of <strong>DENSITY</strong>!</span>
+            <span class="zh"><strong>为什么它们的体积差这么多？</strong>因为<strong>密度</strong>不同！</span>
+          </p>
+          <ul style="padding-left:18px;">
+            <li>
+              <span class="en"><strong>Feathers (Low Density ~0.02 g/cm³):</strong> Particles have lots of air spaces between them. You need a huge ~50 Liter bag to get 1 kg!</span>
+              <span class="zh"><strong>羽毛（密度小，约0.02 g/cm³）：</strong>之间有很多空气空隙，需要约50升的巨大一袋才有1千克！</span>
+            </li>
+            <li>
+              <span class="en"><strong>Steel (High Density ~7.8 g/cm³):</strong> Heavy iron atoms are packed super tightly together. Just a tiny 0.13 Liter block weighs 1 kg!</span>
+              <span class="zh"><strong>钢铁（密度大，约7.8 g/cm³）：</strong>重铁原子挤得非常紧密，仅仅0.13升的小块就有1千克！</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Air in a Balloon vs Water in a Balloon (Particle Density)</span>
+        <span class="zh">装空气的气球 vs 装水的气球（粒子与密度对比）</span>
+      </h2>
+      <p class="bilingual-block">
+        <span class="en">Imagine two balloons of the <strong>exact same size (same volume, 4 Liters)</strong>. One is filled with <strong>Air</strong> and one is filled with <strong>Water</strong>. Look at the particles inside!</span>
+        <span class="zh">想象两个<strong>大小完全相同（相同体积，4升）</strong>的气球。一个装满<strong>空气</strong>，另一个装满<strong>水</strong>。观察它们内部的粒子！</span>
+      </p>
+
+      <div class="svg-box" style="margin:12px 0;">
+        <svg id="balloon-compare-svg" viewBox="0 0 600 290" width="600" height="290">
+          <g id="air-balloon-group" transform="translate(0,0)">
+            <ellipse cx="150" cy="115" rx="82" ry="96" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3"/>
+            <polygon points="142,211 158,211 150,222" fill="var(--primary)"/>
+            <g fill="var(--gas-color)">
+              <circle cx="115" cy="70" r="6"/>
+              <circle cx="185" cy="82" r="6"/>
+              <circle cx="145" cy="118" r="6"/>
+              <circle cx="102" cy="145" r="6"/>
+              <circle cx="192" cy="152" r="6"/>
+              <circle cx="152" cy="175" r="6"/>
+            </g>
+            <text x="150" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">Air Balloon / 空气气球</text>
+            <text x="150" y="266" text-anchor="middle" font-size="12" fill="var(--text)">Mass ≈ 5 g | Low Density (0.0012 g/cm³)</text>
+            <text x="150" y="282" text-anchor="middle" font-size="11" fill="var(--text-muted)">粒子稀疏，质量极轻，缓慢飘落</text>
+          </g>
+
+          <text x="300" y="125" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text-muted)">VS</text>
+
+          <g id="water-balloon-group" transform="translate(0,0)">
+            <ellipse cx="450" cy="115" rx="82" ry="96" fill="var(--accent-soft)" stroke="var(--liquid-color)" stroke-width="3"/>
+            <polygon points="442,211 458,211 450,222" fill="var(--liquid-color)"/>
+            <g fill="var(--liquid-color)">
+              <circle cx="425" cy="45" r="6"/><circle cx="445" cy="43" r="6"/><circle cx="465" cy="45" r="6"/><circle cx="482" cy="55" r="6"/>
+              <circle cx="408" cy="60" r="6"/><circle cx="428" cy="63" r="6"/><circle cx="448" cy="61" r="6"/><circle cx="468" cy="64" r="6"/><circle cx="490" cy="72" r="6"/>
+              <circle cx="395" cy="80" r="6"/><circle cx="415" cy="82" r="6"/><circle cx="435" cy="80" r="6"/><circle cx="455" cy="82" r="6"/><circle cx="475" cy="84" r="6"/><circle cx="498" cy="90" r="6"/>
+              <circle cx="388" cy="100" r="6"/><circle cx="408" cy="102" r="6"/><circle cx="428" cy="100" r="6"/><circle cx="448" cy="102" r="6"/><circle cx="468" cy="104" r="6"/><circle cx="488" cy="102" r="6"/><circle cx="508" cy="108" r="6"/>
+              <circle cx="388" cy="120" r="6"/><circle cx="408" cy="122" r="6"/><circle cx="428" cy="120" r="6"/><circle cx="448" cy="122" r="6"/><circle cx="468" cy="124" r="6"/><circle cx="488" cy="122" r="6"/><circle cx="508" cy="128" r="6"/>
+              <circle cx="395" cy="142" r="6"/><circle cx="415" cy="142" r="6"/><circle cx="435" cy="140" r="6"/><circle cx="455" cy="142" r="6"/><circle cx="475" cy="144" r="6"/><circle cx="496" cy="146" r="6"/>
+              <circle cx="406" cy="162" r="6"/><circle cx="426" cy="164" r="6"/><circle cx="446" cy="162" r="6"/><circle cx="466" cy="164" r="6"/><circle cx="486" cy="164" r="6"/>
+              <circle cx="420" cy="182" r="6"/><circle cx="440" cy="184" r="6"/><circle cx="460" cy="182" r="6"/><circle cx="478" cy="180" r="6"/>
+              <circle cx="440" cy="198" r="6"/><circle cx="458" cy="198" r="6"/>
+            </g>
+            <text x="450" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="var(--liquid-color)">Water Balloon / 水气球</text>
+            <text x="450" y="266" text-anchor="middle" font-size="12" fill="var(--text)">Mass = 4,000 g (4 kg) | High Density (1.0 g/cm³)</text>
+            <text x="450" y="282" text-anchor="middle" font-size="11" fill="var(--text-muted)">粒子紧密排列，质量很大，迅速下坠</text>
+          </g>
+        </svg>
+
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button id="btn-drop-balloons" class="action-btn primary">
+            <span class="en">Drop Both Balloons!</span><span class="zh">同时松手让气球下落！</span>
+          </button>
+          <button id="btn-reset-balloons" class="action-btn">
+            <span class="en">Reset</span><span class="zh">重置</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: QUIZ ==================== -->
+  <section id="sec-quiz" class="section">
+    <div class="card">
+      <h2 class="card-title">
+        <span class="en">Quick Chemistry Quiz</span>
+        <span class="zh">化学基础小测验</span>
+      </h2>
+      <p class="bilingual-block">
+        <span class="en">Test what you learned! Click an answer for instant feedback.</span>
+        <span class="zh">测试一下你学到的知识！点击选项即可获得即时反馈。</span>
+      </p>
+      <div id="quiz-container"></div>
+      <button id="btn-restart-quiz" class="action-btn primary">
+        <span class="en">Restart Quiz</span><span class="zh">重新开始测验</span>
+      </button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
+

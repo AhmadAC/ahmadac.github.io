@@ -1,18 +1,30 @@
+
 /* modals-ui.css - Results, Sidebar, Theme Toggles, Modals, Fractions, QR Codes, and Media Queries */
 
-.quiz-result-box {
+.quiz-result-box,
+.quiz-encouraging-box {
     margin: 10px 20px;
     border-radius: 5px;
     padding: 15px;
     text-align: center;
 }
-.quiz-result-box[data-status="pass"] { background-color: var(--success-bg); border: 1px solid var(--success-border); }
-.quiz-result-box[data-status="warning"] { background-color: var(--warning-bg); border: 1px solid var(--warning-border); }
-.quiz-result-box[data-status="fail"] { background-color: var(--fail-bg); border: 1px solid var(--fail-border); }
-.quiz-result-box p { margin: 0; font-size: 14px; font-weight: bold; white-space: pre-wrap; line-height: 1.5; }
-.quiz-result-box[data-status="pass"] p { color: var(--success-border); }
-.quiz-result-box[data-status="warning"] p { color: var(--warning-border); }
-.quiz-result-box[data-status="fail"] p { color: var(--fail-border); }
+.quiz-encouraging-box {
+    margin-bottom: 24px;
+}
+.quiz-result-box[data-status="pass"],
+.quiz-encouraging-box[data-status="pass"] { background-color: var(--success-bg); border: 1px solid var(--success-border); }
+.quiz-result-box[data-status="warning"],
+.quiz-encouraging-box[data-status="warning"] { background-color: var(--warning-bg); border: 1px solid var(--warning-border); }
+.quiz-result-box[data-status="fail"],
+.quiz-encouraging-box[data-status="fail"] { background-color: var(--fail-bg); border: 1px solid var(--fail-border); }
+.quiz-result-box p,
+.quiz-encouraging-box p { margin: 0; font-size: 14px; font-weight: bold; white-space: pre-wrap; line-height: 1.5; }
+.quiz-result-box[data-status="pass"] p,
+.quiz-encouraging-box[data-status="pass"] p { color: var(--success-border); }
+.quiz-result-box[data-status="warning"] p,
+.quiz-encouraging-box[data-status="warning"] p { color: var(--warning-border); }
+.quiz-result-box[data-status="fail"] p,
+.quiz-encouraging-box[data-status="fail"] p { color: var(--fail-border); }
 
 .quiz-score-lbl {
     font-size: 13px;
@@ -108,11 +120,6 @@
     height: 100%;
     border: none;
     background-color: transparent;
-}
-
-/* Hide Save Picture button specifically in offline server mode */
-body.offline-mode .btn-save-picture {
-    display: none !important;
 }
 
 /* --- QR CODE BUTTON ON MAIN SCREEN --- */
