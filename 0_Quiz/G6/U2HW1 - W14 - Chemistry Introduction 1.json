@@ -1,0 +1,245 @@
+[
+    {
+        "quiz_metadata": {
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW1 - W14 - Chemistry Introduction 1_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW1 - W14 - Chemistry Introduction 1_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "url": "",
+        "question number": 1,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Look at the particle diagram below showing particles packed tightly in neat rows and vibrating in place.<br/><svg width='240' height='130' viewBox='0 0 240 130' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='65' y='18' width='110' height='92' rx='8' fill='#dceaff' stroke='#2563eb' stroke-width='2.5'/><g fill='#2563eb'><circle cx='86' cy='38' r='9'/><circle cx='108' cy='38' r='9'/><circle cx='130' cy='38' r='9'/><circle cx='152' cy='38' r='9'/><circle cx='86' cy='62' r='9'/><circle cx='108' cy='62' r='9'/><circle cx='130' cy='62' r='9'/><circle cx='152' cy='62' r='9'/><circle cx='86' cy='86' r='9'/><circle cx='108' cy='86' r='9'/><circle cx='130' cy='86' r='9'/><circle cx='152' cy='86' r='9'/></g><g stroke='#1d6fe8' stroke-width='1.5' stroke-linecap='round'><line x1='72' y1='34' x2='72' y2='42'/><line x1='166' y1='82' x2='166' y2='90'/></g></svg>Which state of matter is shown, and what are its shape and volume properties?",
+        "a": "b64:TGlxdWlkOiB2YXJpYWJsZSBzaGFwZSwgdmFyaWFibGUgdm9sdW1l",
+        "b": "b64:U29saWQ6IGZpeGVkIHNoYXBlLCBmaXhlZCB2b2x1bWU=",
+        "c": "b64:R2FzOiBmaXhlZCBzaGFwZSwgZml4ZWQgdm9sdW1l",
+        "d": "b64:U29saWQ6IHZhcmlhYmxlIHNoYXBlLCBmaXhlZCB2b2x1bWU=",
+        "e": "b64:TGlxdWlkOiBmaXhlZCBzaGFwZSwgdmFyaWFibGUgdm9sdW1l",
+        "f": "b64:UGxhc21hOiBmaXhlZCBzaGFwZSwgZml4ZWQgdm9sdW1l",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 2,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "According to the Four Rules of Particle Theory, what happens to the particles inside a substance when it is heated from 20°C to 85°C (as shown below)?<br/><svg width='340' height='130' viewBox='0 0 340 130' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='25' y='24' width='110' height='84' rx='8' fill='#d7f5ea' stroke='#0891b2' stroke-width='2'/><text x='80' y='44' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>20°C (Cooler)</text><circle cx='55' cy='76' r='8' fill='#0891b2'/><circle cx='80' cy='82' r='8' fill='#0891b2'/><circle cx='105' cy='74' r='8' fill='#0891b2'/><path d='M145 66 L185 66' stroke='#ea580c' stroke-width='4' stroke-linecap='round'/><polygon points='183,59 196,66 183,73' fill='#ea580c'/><text x='170' y='54' text-anchor='middle' font-size='11' font-weight='700' fill='#ea580c'>+ Heat</text><rect x='205' y='24' width='110' height='84' rx='8' fill='#fef3c7' stroke='#ea580c' stroke-width='2'/><text x='260' y='44' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>85°C (Warmer)</text><circle cx='232' cy='76' r='8' fill='#ea580c'/><circle cx='262' cy='68' r='8' fill='#ea580c'/><circle cx='290' cy='84' r='8' fill='#ea580c'/><g stroke='#ea580c' stroke-width='2' stroke-linecap='round'><line x1='242' y1='76' x2='252' y2='76'/><line x1='272' y1='68' x2='284' y2='63'/><line x1='280' y1='86' x2='268' y2='92'/></g></svg>",
+        "a": "b64:UGFydGljbGVzIHN0b3AgbW92aW5nIGFuZCBmcmVlemUgaW4gcGxhY2U=",
+        "b": "b64:UGFydGljbGVzIGRpc2FwcGVhciBpbnRvIGVtcHR5IHNwYWNl",
+        "c": "b64:RWFjaCBwYXJ0aWNsZSBncm93cyBsYXJnZXIgaW4gbWFzcw==",
+        "d": "b64:UGFydGljbGVzIGdhaW4gZW5lcmd5IGFuZCBtb3ZlIGZhc3Rlcg==",
+        "e": "b64:UGFydGljbGVzIGxvc2UgZW5lcmd5IGFuZCBtb3ZlIHNsb3dlcg==",
+        "f": "b64:UGFydGljbGVzIGxvc2UgYWxsIGF0dHJhY3Rpb24=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 3,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "Compare Container X (Liquid) and Container Y (Gas) in the diagram. Why does the gas spread out to fill the entire container while the liquid stays at the bottom?<br/><svg width='330' height='140' viewBox='0 0 330 140' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='30' y='16' width='115' height='94' rx='8' fill='none' stroke='#526075' stroke-width='2.5'/><rect x='32' y='60' width='111' height='48' rx='4' fill='#d7f5ea'/><g fill='#0891b2'><circle cx='50' cy='74' r='7'/><circle cx='70' cy='76' r='7'/><circle cx='90' cy='73' r='7'/><circle cx='110' cy='76' r='7'/><circle cx='128' cy='74' r='7'/><circle cx='52' cy='94' r='7'/><circle cx='72' cy='96' r='7'/><circle cx='92' cy='93' r='7'/><circle cx='112' cy='95' r='7'/><circle cx='128' cy='94' r='7'/></g><text x='87' y='128' text-anchor='middle' font-size='12' font-weight='700' fill='#0891b2'>X: Liquid</text><rect x='185' y='16' width='115' height='94' rx='8' fill='none' stroke='#526075' stroke-width='2.5'/><g fill='#ea580c'><circle cx='208' cy='36' r='7'/><circle cx='275' cy='34' r='7'/><circle cx='242' cy='62' r='7'/><circle cx='206' cy='90' r='7'/><circle cx='278' cy='92' r='7'/></g><g stroke='#ea580c' stroke-width='2' stroke-linecap='round'><line x1='217' y1='36' x2='230' y2='42'/><line x1='265' y1='34' x2='252' y2='28'/><line x1='242' y1='71' x2='250' y2='82'/></g><text x='242' y='128' text-anchor='middle' font-size='12' font-weight='700' fill='#ea580c'>Y: Gas</text></svg>",
+        "a": "b64:R2FzIHBhcnRpY2xlcyBoYXZlIG5vIG1hc3M=",
+        "b": "b64:TGlxdWlkIHBhcnRpY2xlcyBjYW5ub3QgbW92ZSBhdCBhbGw=",
+        "c": "b64:R2FzIHBhcnRpY2xlcyBhcmUgZmFyIGFwYXJ0IGFuZCBtb3ZlIGZhc3Q=",
+        "d": "b64:R2FzIHBhcnRpY2xlcyBhcmUgbG9ja2VkIGluIG5lYXQgcm93cw==",
+        "e": "b64:TGlxdWlkIHBhcnRpY2xlcyBhcmUgbXVjaCBmYXJ0aGVyIGFwYXJ0",
+        "f": "b64:TGlxdWlkIGhhcyBubyBmaXhlZCB2b2x1bWU=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 4,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NS4w",
+        "question text": "At extremely high temperatures (such as inside the Sun or in lightning, shown below), gas particles break into glowing charged parts (+ and -). What is this bonus 4th state of matter called?<br/><svg width='260' height='125' viewBox='0 0 260 125' style='display:block;margin:10px 0;background:#0f172a;border:1px solid #334155;border-radius:10px;'><polygon points='135,14 102,66 126,66 112,112 158,54 132,54' fill='#fbbf24' stroke='#ffffff' stroke-width='1.5'/><circle cx='62' cy='42' r='11' fill='#e11d48'/><text x='62' y='46' text-anchor='middle' font-size='13' font-weight='800' fill='#ffffff'>+</text><circle cx='196' cy='40' r='11' fill='#0284c7'/><text x='196' y='44' text-anchor='middle' font-size='13' font-weight='800' fill='#ffffff'>-</text><circle cx='72' cy='90' r='11' fill='#0284c7'/><text x='72' y='94' text-anchor='middle' font-size='13' font-weight='800' fill='#ffffff'>-</text><circle cx='192' cy='88' r='11' fill='#e11d48'/><text x='192' y='92' text-anchor='middle' font-size='13' font-weight='800' fill='#ffffff'>+</text></svg>",
+        "a": "b64:U29saWQ=",
+        "b": "b64:TGlxdWlk",
+        "c": "b64:R2Fz",
+        "d": "b64:VmFwb3I=",
+        "e": "b64:UGxhc21h",
+        "f": "b64:TWl4dHVyZQ==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 5,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "Look at the state transition diagram below showing Arrow 1 (Solid to Liquid with + Heat) and Arrow 2 (Liquid to Solid with - Heat). Which pair correctly names Arrow 1 and Arrow 2?<br/><svg width='360' height='140' viewBox='0 0 360 140' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='20' y='40' width='95' height='60' rx='10' fill='#dceaff' stroke='#2563eb' stroke-width='2.5'/><text x='67' y='75' text-anchor='middle' font-size='15' font-weight='800' fill='#2563eb'>SOLID</text><rect x='245' y='40' width='95' height='60' rx='10' fill='#d7f5ea' stroke='#0891b2' stroke-width='2.5'/><text x='292' y='75' text-anchor='middle' font-size='15' font-weight='800' fill='#0891b2'>LIQUID</text><path d='M122 52 L232 52' stroke='#ea580c' stroke-width='3.5'/><polygon points='230,46 241,52 230,58' fill='#ea580c'/><text x='180' y='38' text-anchor='middle' font-size='11' font-weight='700' fill='#ea580c'>1: ? (+ Heat)</text><path d='M238 88 L128 88' stroke='#0284c7' stroke-width='3.5'/><polygon points='130,82 119,88 130,94' fill='#0284c7'/><text x='180' y='112' text-anchor='middle' font-size='11' font-weight='700' fill='#0284c7'>2: ? (- Heat)</text></svg>",
+        "a": "b64:MTogTWVsdGluZywgMjogRnJlZXppbmc=",
+        "b": "b64:MTogRnJlZXppbmcsIDI6IE1lbHRpbmc=",
+        "c": "b64:MTogQm9pbGluZywgMjogQ29uZGVuc2luZw==",
+        "d": "b64:MTogU3VibGltYXRpb24sIDI6IERlcG9zaXRpb24=",
+        "e": "b64:MTogRXZhcG9yYXRpb24sIDI6IEZyZWV6aW5n",
+        "f": "b64:MTogTWVsdGluZywgMjogRGVwb3NpdGlvbg==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 6,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Ni4w",
+        "question text": "Both diagrams show **Vaporization (Liquid to Gas)** when heat is added. In **X**, particles escape slowly only at the liquid surface. In **Y**, bubbles form throughout the entire liquid. Which labels match X and Y?<br/><svg width='330' height='140' viewBox='0 0 330 140' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><path d='M35 30 L35 106 L135 106 L135 30' fill='none' stroke='#526075' stroke-width='2.5'/><rect x='37' y='60' width='96' height='44' fill='#d7f5ea'/><g stroke='#ea580c' stroke-width='2' stroke-linecap='round'><line x1='60' y1='56' x2='60' y2='36'/><line x1='85' y1='56' x2='85' y2='32'/><line x1='110' y1='56' x2='110' y2='38'/></g><text x='85' y='128' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>X: Surface only</text><path d='M195 30 L195 106 L295 106 L295 30' fill='none' stroke='#526075' stroke-width='2.5'/><rect x='197' y='60' width='96' height='44' fill='#d7f5ea'/><g fill='#ffffff' stroke='#0891b2' stroke-width='1.5'><circle cx='222' cy='92' r='5'/><circle cx='248' cy='80' r='6'/><circle cx='268' cy='90' r='5'/><circle cx='236' cy='68' r='5'/></g><text x='245' y='128' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>Y: Bubbles everywhere</text></svg>",
+        "a": "b64:WDogQm9pbGluZywgWTogRXZhcG9yYXRpb24=",
+        "b": "b64:WDogTWVsdGluZywgWTogQm9pbGluZw==",
+        "c": "b64:WDogQ29uZGVuc2F0aW9uLCBZOiBCb2lsaW5n",
+        "d": "b64:WDogRnJlZXppbmcsIFk6IEV2YXBvcmF0aW9u",
+        "e": "b64:WDogU3VibGltYXRpb24sIFk6IERlcG9zaXRpb24=",
+        "f": "b64:WDogRXZhcG9yYXRpb24sIFk6IEJvaWxpbmc=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 7,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "On a warm day, warm water vapor in the air touches the outside of an ice-cold glass and forms liquid water drops (shown below). Which transition and heat direction explain this?<br/><svg width='260' height='140' viewBox='0 0 260 140' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><path d='M85 24 L95 118 L165 118 L175 24 Z' fill='#dceaff' stroke='#0891b2' stroke-width='2.5'/><rect x='106' y='44' width='22' height='22' rx='3' fill='#ffffff' stroke='#60a5fa' stroke-width='1.5'/><rect x='132' y='62' width='22' height='22' rx='3' fill='#ffffff' stroke='#60a5fa' stroke-width='1.5'/><circle cx='83' cy='58' r='4.5' fill='#0284c7'/><circle cx='87' cy='86' r='5' fill='#0284c7'/><circle cx='177' cy='68' r='5' fill='#0284c7'/><circle cx='174' cy='96' r='4.5' fill='#0284c7'/><text x='42' y='64' text-anchor='middle' font-size='11' font-weight='700' fill='#ea580c'>Gas</text><path d='M54 60 L75 60' stroke='#0284c7' stroke-width='2.5'/><text x='130' y='134' text-anchor='middle' font-size='11' font-weight='700' fill='#0284c7'>Water drops on cold glass</text></svg>",
+        "a": "b64:RXZhcG9yYXRpb24gKCsgSGVhdCk=",
+        "b": "b64:U3VibGltYXRpb24gKCsgSGVhdCk=",
+        "c": "b64:Q29uZGVuc2F0aW9uICgtIEhlYXQp",
+        "d": "b64:TWVsdGluZyAoKyBIZWF0KQ==",
+        "e": "b64:RGVwb3NpdGlvbiAoLSBIZWF0KQ==",
+        "f": "b64:RnJlZXppbmcgKC0gSGVhdCk=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 8,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Look at the direct Solid <-> Gas transitions shown: **Process P** turns dry ice (solid CO₂) directly into gas without melting, while **Process Q** turns water vapor directly into frost crystals on a cold window. Which pair correctly names P and Q?<br/><svg width='360' height='145' viewBox='0 0 360 145' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='24' y='52' width='88' height='46' rx='8' fill='#dceaff' stroke='#2563eb' stroke-width='2.5'/><text x='68' y='80' text-anchor='middle' font-size='13' font-weight='800' fill='#2563eb'>SOLID</text><rect x='248' y='52' width='88' height='46' rx='8' fill='#fef3c7' stroke='#ea580c' stroke-width='2.5'/><text x='292' y='80' text-anchor='middle' font-size='13' font-weight='800' fill='#ea580c'>GAS</text><path d='M68 48 Q180 4 286 46' fill='none' stroke='#dc2626' stroke-width='3'/><polygon points='282,39 292,48 279,50' fill='#dc2626'/><text x='180' y='20' text-anchor='middle' font-size='11' font-weight='700' fill='#dc2626'>P: Dry ice -> Gas (+ Heat)</text><path d='M292 102 Q180 140 74 104' fill='none' stroke='#2563eb' stroke-width='3'/><polygon points='78,99 68,101 76,110' fill='#2563eb'/><text x='180' y='134' text-anchor='middle' font-size='11' font-weight='700' fill='#2563eb'>Q: Vapor -> Frost (- Heat)</text></svg>",
+        "a": "b64:UDogTWVsdGluZywgUTogRnJlZXppbmc=",
+        "b": "b64:UDogU3VibGltYXRpb24sIFE6IERlcG9zaXRpb24=",
+        "c": "b64:UDogRGVwb3NpdGlvbiwgUTogU3VibGltYXRpb24=",
+        "d": "b64:UDogRXZhcG9yYXRpb24sIFE6IENvbmRlbnNhdGlvbg==",
+        "e": "b64:UDogQm9pbGluZywgUTogTWVsdGluZw==",
+        "f": "b64:UDogQ29uZGVuc2F0aW9uLCBROiBGcmVlemluZw==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 9,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "The SVG atom model shows a nucleus containing **6 red protons (+)** and **6 gray neutrons (0)**, surrounded by **6 blue electrons (-)** in two shells ([2, 4]). Which atom is this, and what is its Mass Number?<br/><svg width='240' height='210' viewBox='0 0 240 210' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><circle cx='120' cy='105' r='52' fill='none' stroke='#cfd9e6' stroke-width='2' stroke-dasharray='4 3'/><circle cx='120' cy='105' r='86' fill='none' stroke='#cfd9e6' stroke-width='2' stroke-dasharray='4 3'/><g stroke='#ffffff' stroke-width='1'><circle cx='120' cy='105' r='6' fill='#e11d48'/><circle cx='111' cy='100' r='6' fill='#64748b'/><circle cx='129' cy='100' r='6' fill='#e11d48'/><circle cx='111' cy='111' r='6' fill='#e11d48'/><circle cx='129' cy='111' r='6' fill='#64748b'/><circle cx='120' cy='94' r='6' fill='#64748b'/><circle cx='120' cy='117' r='6' fill='#e11d48'/><circle cx='103' cy='106' r='6' fill='#64748b'/><circle cx='137' cy='106' r='6' fill='#e11d48'/><circle cx='114' cy='121' r='6' fill='#64748b'/><circle cx='126' cy='121' r='6' fill='#e11d48'/><circle cx='120' cy='87' r='6' fill='#64748b'/></g><g fill='#0284c7' stroke='#ffffff' stroke-width='1.2'><circle cx='120' cy='53' r='5.5'/><circle cx='120' cy='157' r='5.5'/><circle cx='120' cy='19' r='5.5'/><circle cx='206' cy='105' r='5.5'/><circle cx='120' cy='191' r='5.5'/><circle cx='34' cy='105' r='5.5'/></g></svg>",
+        "a": "b64:Q2FyYm9uLTYgKE1hc3MgTnVtYmVyID0gNik=",
+        "b": "b64:T3h5Z2VuLTEyIChNYXNzIE51bWJlciA9IDEyKQ==",
+        "c": "b64:Q2FyYm9uLTE4IChNYXNzIE51bWJlciA9IDE4KQ==",
+        "d": "b64:Q2FyYm9uLTEyIChNYXNzIE51bWJlciA9IDEyKQ==",
+        "e": "b64:SGVsaXVtLTEyIChNYXNzIE51bWJlciA9IDEyKQ==",
+        "f": "b64:Tml0cm9nZW4tMTIgKE1hc3MgTnVtYmVyID0gMTIp",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 10,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "Look at the atom diagram below. Which subatomic particle is located inside the **nucleus**, carries a **+1 positive charge**, and determines which element the atom is?<br/><svg width='260' height='160' viewBox='0 0 260 160' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><circle cx='130' cy='80' r='56' fill='none' stroke='#cfd9e6' stroke-width='2' stroke-dasharray='4 3'/><circle cx='123' cy='76' r='9' fill='#e11d48'/><text x='123' y='80' text-anchor='middle' font-size='11' font-weight='800' fill='#ffffff'>+</text><circle cx='138' cy='84' r='9' fill='#64748b'/><text x='138' y='88' text-anchor='middle' font-size='11' font-weight='800' fill='#ffffff'>0</text><circle cx='186' cy='80' r='7' fill='#0284c7'/><text x='186' y='84' text-anchor='middle' font-size='10' font-weight='800' fill='#ffffff'>-</text><text x='46' y='44' font-size='11' font-weight='700' fill='#e11d48'>Red (+1)</text><line x1='92' y1='44' x2='116' y2='69' stroke='#e11d48' stroke-width='1.5'/><text x='46' y='124' font-size='11' font-weight='700' fill='#64748b'>Gray (0)</text><line x1='90' y1='118' x2='129' y2='90' stroke='#64748b' stroke-width='1.5'/><text x='204' y='52' font-size='11' font-weight='700' fill='#0284c7'>Blue (-1)</text><line x1='208' y1='57' x2='190' y2='74' stroke='#0284c7' stroke-width='1.5'/></svg>",
+        "a": "b64:UHJvdG9u",
+        "b": "b64:TmV1dHJvbg==",
+        "c": "b64:RWxlY3Ryb24=",
+        "d": "b64:RWxlY3Ryb24gc2hlbGw=",
+        "e": "b64:SXNvdG9wZQ==",
+        "f": "b64:UGxhc21hIGlvbg==",
+        "_variation_on": true
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

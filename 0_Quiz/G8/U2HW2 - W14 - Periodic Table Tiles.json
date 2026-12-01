@@ -1,0 +1,227 @@
+[
+    {
+        "url": "",
+        "question number": "Q1",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "An alkali metal is located in **Group 1, Period 2** of the periodic table. Which tile shows the correct element name, symbol, atomic number, and average atomic mass?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkgiIG51bWJlcj0iMSIgbmFtZT0iSHlkcm9nZW4iIG1hc3M9IjEuMDA4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkJlIiBudW1iZXI9IjQiIG5hbWU9IkJlcnlsbGl1bSIgbWFzcz0iOS4wMTIiPjwvZWxlbWVudC10aWxlPg==",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkxpIiBudW1iZXI9IjMiIG5hbWU9IkxpdGhpdW0iIG1hc3M9IjYuOTQiPjwvZWxlbWVudC10aWxlPg==",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjIyLjk5MCI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkIiIG51bWJlcj0iNSIgbmFtZT0iQm9yb24iIG1hc3M9IjEwLjgxIj48L2VsZW1lbnQtdGlsZT4=",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IksiIG51bWJlcj0iMTkiIG5hbWU9IlBvdGFzc2l1bSIgbWFzcz0iMzkuMDk4Ij48L2VsZW1lbnQtdGlsZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q2",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "Examine the mystery tile below where the chemical symbol has been replaced by '?':<br><element-tile symbol=\"?\" number=\"6\" name=\"Carbon\" mass=\"12.011\" style=\"display: inline-block; width: 120px; outline: 3px solid orange;\"></element-tile><br>Which tile correctly identifies this **Group 14, Period 2** element?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkMiIG51bWJlcj0iNiIgbmFtZT0iQ2FyYm9uIiBtYXNzPSIxMi4wMTEiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNhIiBudW1iZXI9IjIwIiBuYW1lPSJDYWxjaXVtIiBtYXNzPSI0MC4wNzgiPjwvZWxlbWVudC10aWxlPg==",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNsIiBudW1iZXI9IjE3IiBuYW1lPSJDaGxvcmluZSIgbWFzcz0iMzUuNDUiPjwvZWxlbWVudC10aWxlPg==",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNyIiBudW1iZXI9IjI0IiBuYW1lPSJDaHJvbWl1bSIgbWFzcz0iNTEuOTk2Ij48L2VsZW1lbnQtdGlsZT4=",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNvIiBudW1iZXI9IjI3IiBuYW1lPSJDb2JhbHQiIG1hc3M9IjU4LjkzMyI+PC9lbGVtZW50LXRpbGU+",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkN1IiBudW1iZXI9IjI5IiBuYW1lPSJDb3BwZXIiIG1hc3M9IjYzLjU0NiI+PC9lbGVtZW50LXRpbGU+"
+    },
+    {
+        "url": "",
+        "question number": "Q3",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "An alkaline earth metal is located in **Group 2, Period 3**. Which tile correctly shows its atomic number, symbol, name, and atomic mass?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkJlIiBudW1iZXI9IjQiIG5hbWU9IkJlcnlsbGl1bSIgbWFzcz0iOS4wMTIiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjIyLjk5MCI+PC9lbGVtZW50LXRpbGU+",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNhIiBudW1iZXI9IjIwIiBuYW1lPSJDYWxjaXVtIiBtYXNzPSI0MC4wNzgiPjwvZWxlbWVudC10aWxlPg==",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik1nIiBudW1iZXI9IjEyIiBuYW1lPSJNYWduZXNpdW0iIG1hc3M9IjI0LjMwNSI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkFsIiBudW1iZXI9IjEzIiBuYW1lPSJBbHVtaW51bSIgbWFzcz0iMjYuOTgyIj48L2VsZW1lbnQtdGlsZT4=",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik1nIiBudW1iZXI9IjI1IiBuYW1lPSJNYW5nYW5lc2UiIG1hc3M9IjU0LjkzOCI+PC9lbGVtZW50LXRpbGU+"
+    },
+    {
+        "url": "",
+        "question number": "Q4",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "The mystery tile below has its atomic number hidden with '?':<br><element-tile symbol=\"O\" number=\"?\" name=\"Oxygen\" mass=\"15.999\" style=\"display: inline-block; width: 120px; outline: 3px solid orange;\"></element-tile><br>Because Oxygen is located in **Group 16, Period 2**, which tile correctly shows its atomic number?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik8iIG51bWJlcj0iNiIgbmFtZT0iT3h5Z2VuIiBtYXNzPSIxNS45OTkiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik8iIG51bWJlcj0iOCIgbmFtZT0iT3h5Z2VuIiBtYXNzPSIxNS45OTkiPjwvZWxlbWVudC10aWxlPg==",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik8iIG51bWJlcj0iMTYiIG5hbWU9Ik94eWdlbiIgbWFzcz0iMTUuOTk5Ij48L2VsZW1lbnQtdGlsZT4=",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik4iIG51bWJlcj0iNyIgbmFtZT0iTml0cm9nZW4iIG1hc3M9IjE0LjAwNyI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkYiIG51bWJlcj0iOSIgbmFtZT0iRmx1b3JpbmUiIG1hc3M9IjE4Ljk5OCI+PC9lbGVtZW50LXRpbGU+",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlMiIG51bWJlcj0iMTYiIG5hbWU9IlN1bGZ1ciIgbWFzcz0iMzIuMDYiPjwvZWxlbWVudC10aWxlPg=="
+    },
+    {
+        "url": "",
+        "question number": "Q5",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "Which periodic table tile represents the noble gas located in **Group 18, Period 2** with 10 protons and 10 electrons?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkhlIiBudW1iZXI9IjIiIG5hbWU9IkhlbGl1bSIgbWFzcz0iNC4wMDMiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkFyIiBudW1iZXI9IjE4IiBuYW1lPSJBcmdvbiIgbWFzcz0iMzkuOTQ4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkYiIG51bWJlcj0iOSIgbmFtZT0iRmx1b3JpbmUiIG1hc3M9IjE4Ljk5OCI+PC9lbGVtZW50LXRpbGU+",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik4iIG51bWJlcj0iNyIgbmFtZT0iTml0cm9nZW4iIG1hc3M9IjE0LjAwNyI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5lIiBudW1iZXI9IjEwIiBuYW1lPSJOZW9uIiBtYXNzPSIyMC4xODAiPjwvZWxlbWVudC10aWxlPg==",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjIyLjk5MCI+PC9lbGVtZW50LXRpbGU+"
+    },
+    {
+        "url": "",
+        "question number": "Q6",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Examine the mystery tile below where the element name is hidden with '?':<br><element-tile symbol=\"Si\" number=\"14\" name=\"?\" mass=\"28.085\" style=\"display: inline-block; width: 120px; outline: 3px solid orange;\"></element-tile><br>Located in **Group 14, Period 3**, which tile correctly displays the complete details for this metalloid?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlMiIG51bWJlcj0iMTYiIG5hbWU9IlN1bGZ1ciIgbWFzcz0iMzIuMDYiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNpIiBudW1iZXI9IjE0IiBuYW1lPSJTaWxpY29uIiBtYXNzPSIyOC4wODUiPjwvZWxlbWVudC10aWxlPg==",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNjIiBudW1iZXI9IjIxIiBuYW1lPSJTY2FuZGl1bSIgbWFzcz0iNDQuOTU2Ij48L2VsZW1lbnQtdGlsZT4=",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNuIiBudW1iZXI9IjUwIiBuYW1lPSJUaW4iIG1hc3M9IjExOC43MSI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNlIiBudW1iZXI9IjM0IiBuYW1lPSJTZWxlbml1bSIgbWFzcz0iNzguOTcxIj48L2VsZW1lbnQtdGlsZT4=",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNyIiBudW1iZXI9IjM4IiBuYW1lPSJTdHJvbnRpdW0iIG1hc3M9Ijg3LjYyIj48L2VsZW1lbnQtdGlsZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q7",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Ni4w",
+        "question text": "A halogen is in **Group 17, Period 3** and has 17 protons in its nucleus. Which periodic table tile correctly identifies this element?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkYiIG51bWJlcj0iOSIgbmFtZT0iRmx1b3JpbmUiIG1hc3M9IjE4Ljk5OCI+PC9lbGVtZW50LXRpbGU+",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkJyIiBudW1iZXI9IjM1IiBuYW1lPSJCcm9taW5lIiBtYXNzPSI3OS45MDQiPjwvZWxlbWVudC10aWxlPg==",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlMiIG51bWJlcj0iMTYiIG5hbWU9IlN1bGZ1ciIgbWFzcz0iMzIuMDYiPjwvZWxlbWVudC10aWxlPg==",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkFyIiBudW1iZXI9IjE4IiBuYW1lPSJBcmdvbiIgbWFzcz0iMzkuOTQ4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlAiIG51bWJlcj0iMTUiIG5hbWU9IlBob3NwaG9ydXMiIG1hc3M9IjMwLjk3NCI+PC9lbGVtZW50LXRpbGU+",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNsIiBudW1iZXI9IjE3IiBuYW1lPSJDaGxvcmluZSIgbWFzcz0iMzUuNDUiPjwvZWxlbWVudC10aWxlPg=="
+    },
+    {
+        "url": "",
+        "question number": "Q8",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "The mystery tile below has its average atomic mass hidden with '?':<br><element-tile symbol=\"Na\" number=\"11\" name=\"Sodium\" mass=\"?\" style=\"display: inline-block; width: 120px; outline: 3px solid orange;\"></element-tile><br>This alkali metal is in **Group 1, Period 3**. Which tile correctly identifies Sodium with its accurate average atomic mass?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjIyLjk5MCI+PC9lbGVtZW50LXRpbGU+",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjExLjAwMCI+PC9lbGVtZW50LXRpbGU+",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjI0LjMwNSI+PC9lbGVtZW50LXRpbGU+",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik1nIiBudW1iZXI9IjEyIiBuYW1lPSJNYWduZXNpdW0iIG1hc3M9IjI0LjMwNSI+PC9lbGVtZW50LXRpbGU+",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IksiIG51bWJlcj0iMTkiIG5hbWU9IlBvdGFzc2l1bSIgbWFzcz0iMzkuMDk4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkxpIiBudW1iZXI9IjMiIG5hbWU9IkxpdGhpdW0iIG1hc3M9IjYuOTQiPjwvZWxlbWVudC10aWxlPg=="
+    },
+    {
+        "url": "",
+        "question number": "Q9",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "Which periodic table tile correctly represents the reactive metal found in **Group 1, Period 4** with an atomic number of 19?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNhIiBudW1iZXI9IjIwIiBuYW1lPSJDYWxjaXVtIiBtYXNzPSI0MC4wNzgiPjwvZWxlbWVudC10aWxlPg==",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik5hIiBudW1iZXI9IjExIiBuYW1lPSJTb2RpdW0iIG1hc3M9IjIyLjk5MCI+PC9lbGVtZW50LXRpbGU+",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlAiIG51bWJlcj0iMTUiIG5hbWU9IlBob3NwaG9ydXMiIG1hc3M9IjMwLjk3NCI+PC9lbGVtZW50LXRpbGU+",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IksiIG51bWJlcj0iMTkiIG5hbWU9IlBvdGFzc2l1bSIgbWFzcz0iMzkuMDk4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IktyIiBudW1iZXI9IjM2IiBuYW1lPSJLcnlwdG9uIiBtYXNzPSI4My43OTgiPjwvZWxlbWVudC10aWxlPg==",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNjIiBudW1iZXI9IjIxIiBuYW1lPSJTY2FuZGl1bSIgbWFzcz0iNDQuOTU2Ij48L2VsZW1lbnQtdGlsZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q10",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "An alkaline earth metal in **Group 2, Period 4** has 20 electrons in its neutral atom. Which tile correctly displays its atomic number, symbol, name, and atomic mass?",
+        "a": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IksiIG51bWJlcj0iMTkiIG5hbWU9IlBvdGFzc2l1bSIgbWFzcz0iMzkuMDk4Ij48L2VsZW1lbnQtdGlsZT4=",
+        "b": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9Ik1nIiBudW1iZXI9IjEyIiBuYW1lPSJNYWduZXNpdW0iIG1hc3M9IjI0LjMwNSI+PC9lbGVtZW50LXRpbGU+",
+        "c": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkNhIiBudW1iZXI9IjIwIiBuYW1lPSJDYWxjaXVtIiBtYXNzPSI0MC4wNzgiPjwvZWxlbWVudC10aWxlPg==",
+        "d": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkMiIG51bWJlcj0iNiIgbmFtZT0iQ2FyYm9uIiBtYXNzPSIxMi4wMTEiPjwvZWxlbWVudC10aWxlPg==",
+        "e": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IlNjIiBudW1iZXI9IjIxIiBuYW1lPSJTY2FuZGl1bSIgbWFzcz0iNDQuOTU2Ij48L2VsZW1lbnQtdGlsZT4=",
+        "f": "b64:PGVsZW1lbnQtdGlsZSBzeW1ib2w9IkJhIiBudW1iZXI9IjU2IiBuYW1lPSJCYXJpdW0iIG1hc3M9IjEzNy4zMyI+PC9lbGVtZW50LXRpbGU+"
+    },
+    {
+        "quiz_metadata": {
+            "randomize_questions": true,
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW2 - W14 - Periodic Table Tiles_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW2 - W14 - Periodic Table Tiles_questions.pdf</a>&nbsp;",
+            "variation on": false
+        }
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

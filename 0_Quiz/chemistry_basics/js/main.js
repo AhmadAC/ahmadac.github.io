@@ -1,6 +1,12 @@
-
-
-import { setLang, toggleTheme, showSection } from './uiControls.js';
+import {
+  setLang,
+  toggleTheme,
+  showSection,
+  openMobileNav,
+  closeMobileNav,
+  scrollToTop,
+  initScrollSpy
+} from './uiControls.js';
 import { initSim, setSimState, onTempChange } from './particleSim.js';
 import { selectTransition } from './stateTransitions.js';
 import { changeAtom, resetAtomToNeutralStable, renderAtomBuilder } from './atomBuilder.js';
@@ -16,8 +22,13 @@ function bindEvents() {
   document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
   document.querySelectorAll('.nav-tab[data-section]').forEach((btn) => {
-    btn.addEventListener('click', () => showSection(btn.dataset.section, btn));
+    btn.addEventListener('click', () => showSection(btn.dataset.section));
   });
+
+  document.getElementById('mobile-nav-toggle').addEventListener('click', openMobileNav);
+  document.getElementById('mobile-nav-close').addEventListener('click', closeMobileNav);
+  document.getElementById('side-backdrop').addEventListener('click', closeMobileNav);
+  document.getElementById('btn-back-to-top').addEventListener('click', scrollToTop);
 
   document.querySelectorAll('[data-sim-state]').forEach((btn) => {
     btn.addEventListener('click', () => setSimState(btn.dataset.simState));
@@ -47,9 +58,9 @@ function bindEvents() {
 }
 
 bindEvents();
+initScrollSpy();
 initSim();
 renderAtomBuilder();
 buildPeriodicTable();
 updateDensityCalc();
 renderQuiz();
-

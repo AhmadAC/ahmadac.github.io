@@ -1,0 +1,245 @@
+[
+    {
+        "quiz_metadata": {
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW2 - W15 - Chemistry Introduction 2_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW2 - W15 - Chemistry Introduction 2_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "url": "",
+        "question number": 1,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NS4w",
+        "question text": "The diagram compares two isotopes of Carbon: **Carbon-12** and **Carbon-14**. Why are both atoms still the element **Carbon** even though they have different Mass Numbers?<br/><svg width='390' height='125' viewBox='0 0 390 125' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='16' y='16' width='170' height='92' rx='10' fill='#d7f5ea' stroke='#0e9f6e' stroke-width='2'/><text x='101' y='38' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1b2432'>Carbon-12 (Stable)</text><text x='101' y='60' text-anchor='middle' font-size='12' font-weight='700' fill='#e11d48'>6 Protons (+)</text><text x='101' y='78' text-anchor='middle' font-size='12' font-weight='700' fill='#64748b'>6 Neutrons (0)</text><text x='101' y='96' text-anchor='middle' font-size='11' fill='#526075'>Mass Number = 12</text><rect x='204' y='16' width='170' height='92' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='289' y='38' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1b2432'>Carbon-14 (Radioactive)</text><text x='289' y='60' text-anchor='middle' font-size='12' font-weight='700' fill='#e11d48'>6 Protons (+)</text><text x='289' y='78' text-anchor='middle' font-size='12' font-weight='700' fill='#64748b'>8 Neutrons (0)</text><text x='289' y='96' text-anchor='middle' font-size='11' fill='#526075'>Mass Number = 14</text></svg>",
+        "a": "b64:Qm90aCBoYXZlIDYgbmV1dHJvbnMgaW4gdGhlIG51Y2xldXM=",
+        "b": "b64:Qm90aCBoYXZlIDE0IGVsZWN0cm9ucyBpbiBTaGVsbCAy",
+        "c": "b64:Qm90aCBoYXZlIHRoZSBzYW1lIE1hc3MgTnVtYmVy",
+        "d": "b64:Qm90aCBoYXZlIDggbmV1dHJvbnMgaW4gdGhlIG51Y2xldXM=",
+        "e": "b64:Qm90aCBoYXZlIDYgcHJvdG9ucyAoQXRvbWljIE51bWJlciA2KQ==",
+        "f": "b64:TmV1dHJvbiBjb3VudCBkZWNpZGVzIHRoZSBlbGVtZW50",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 2,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Ni4w",
+        "question text": "The SVG shows a **Lithium** ion containing **3 protons (+)**, **4 neutrons (0)**, and **2 electrons (-)** in Shell 1 (which holds a max of 2). What is its overall charge and ion type?<br/><svg width='220' height='175' viewBox='0 0 220 175' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><circle cx='110' cy='85' r='50' fill='none' stroke='#cfd9e6' stroke-width='2' stroke-dasharray='4 3'/><circle cx='110' cy='35' r='6' fill='#0284c7' stroke='#ffffff' stroke-width='1'/><circle cx='110' cy='135' r='6' fill='#0284c7' stroke='#ffffff' stroke-width='1'/><circle cx='103' cy='79' r='6' fill='#e11d48'/><circle cx='117' cy='79' r='6' fill='#e11d48'/><circle cx='110' cy='92' r='6' fill='#e11d48'/><circle cx='102' cy='91' r='6' fill='#64748b'/><circle cx='118' cy='91' r='6' fill='#64748b'/><circle cx='110' cy='77' r='6' fill='#64748b'/><circle cx='110' cy='85' r='6' fill='#64748b'/><text x='110' y='162' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>3 Protons (+), 2 Electrons (-)</text></svg>",
+        "a": "b64:TmV1dHJhbCAoMCBjaGFyZ2Up",
+        "b": "b64:LTEgQ2hhcmdlIChBbmlvbik=",
+        "c": "b64:LTIgQ2hhcmdlIChBbmlvbik=",
+        "d": "b64:KzIgQ2hhcmdlIChDYXRpb24p",
+        "e": "b64:KzMgQ2hhcmdlIChDYXRpb24p",
+        "f": "b64:KzEgQ2hhcmdlIChDYXRpb24p",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 3,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "Look at the highlighted row on the Periodic Table below. What do horizontal rows (1 to 7) represent, and what does the Period number tell us about an atom?<br/><svg width='360' height='120' viewBox='0 0 360 120' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='20' y='35' width='44' height='36' rx='6' fill='#1d6fe8'/><text x='42' y='58' text-anchor='middle' font-size='13' font-weight='800' fill='#ffffff'>P3</text><rect x='68' y='35' width='270' height='36' rx='6' fill='#dceaff' stroke='#1d6fe8' stroke-width='2'/><text x='78' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Na</text><text x='108' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Mg</text><text x='146' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Al</text><text x='180' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Si</text><text x='212' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>P</text><text x='242' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>S</text><text x='270' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Cl</text><text x='302' y='58' font-size='12' font-weight='700' fill='#1d6fe8'>Ar</text><text x='180' y='100' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>Horizontal Row ↔ Period 3</text></svg>",
+        "a": "b64:UGVyaW9kczsgdGVsbHMgdGhlIG51bWJlciBvZiBlbGVjdHJvbiBzaGVsbHM=",
+        "b": "b64:R3JvdXBzOyB0ZWxscyB0aGUgbnVtYmVyIG9mIHZhbGVuY2UgZWxlY3Ryb25z",
+        "c": "b64:UGVyaW9kczsgdGVsbHMgd2hldGhlciBpdCBpcyBhIGdhcw==",
+        "d": "b64:R3JvdXBzOyB0ZWxscyB0aGUgbnVtYmVyIG9mIG5ldXRyb25z",
+        "e": "b64:UGVyaW9kczsgdGVsbHMgdGhlIGVsZW1lbnQncyByYWRpb2FjdGl2aXR5",
+        "f": "b64:RmFtaWxpZXM7IHRlbGxzIHRoZSBib2lsaW5nIHBvaW50",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 4,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "Look at the highlighted vertical column (Group 18) below containing He, Ne, Ar, Kr, Xe, and Rn. Why are elements in this group called **Noble Gases**, and how do they behave chemically?<br/><svg width='200' height='220' viewBox='0 0 200 220' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='65' y='12' width='70' height='26' rx='5' fill='#7c3aed'/><text x='100' y='30' text-anchor='middle' font-size='12' font-weight='800' fill='#ffffff'>Group 18</text><g fill='#f3e8ff' stroke='#7c3aed' stroke-width='1.5'><rect x='72' y='44' width='56' height='24' rx='4'/><rect x='72' y='72' width='56' height='24' rx='4'/><rect x='72' y='100' width='56' height='24' rx='4'/><rect x='72' y='128' width='56' height='24' rx='4'/><rect x='72' y='156' width='56' height='24' rx='4'/><rect x='72' y='184' width='56' height='24' rx='4'/></g><g font-size='11' font-weight='800' fill='#581c87' text-anchor='middle'><text x='100' y='60'>He</text><text x='100' y='88'>Ne</text><text x='100' y='116'>Ar</text><text x='100' y='144'>Kr</text><text x='100' y='172'>Xe</text><text x='100' y='200'>Rn</text></g></svg>",
+        "a": "b64:VmVyeSByZWFjdGl2ZSBtZXRhbHMgd2l0aCAxIHZhbGVuY2UgZWxlY3Ryb24=",
+        "b": "b64:U2FsdC1mb3JtaW5nIGhhbG9nZW5zIHdpdGggNyB2YWxlbmNlIGVsZWN0cm9ucw==",
+        "c": "b64:TWV0YWxsaWMgY29uZHVjdG9ycyB3aXRoIGVtcHR5IG91dGVyIHNoZWxscw==",
+        "d": "b64:VW5yZWFjdGl2ZSBhbmQgc3RhYmxlLCB3aXRoIGEgZnVsbCBvdXRlciBlbGVjdHJvbiBzaGVsbA==",
+        "e": "b64:RXh0cmVtZWx5IGZsYW1tYWJsZSBnYXNlcyB1c2VkIGluIHJvY2tldCBmdWVs",
+        "f": "b64:QWxrYWxpbmUgZWFydGggZWxlbWVudHMgd2l0aCAyIGVsZWN0cm9uIHNoZWxscw==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 5,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "A neutral **Nitrogen-15** atom has an Atomic Number of 7 and a Mass Number of 15. Based on atomic structure rules and the Periodic Table, which description is completely correct?",
+        "a": "b64:NyBwcm90b25zLCAxNSBuZXV0cm9ucywgNyBlbGVjdHJvbnM7IFBlcmlvZCA3LCBHcm91cCAxNQ==",
+        "b": "b64:OCBwcm90b25zLCA3IG5ldXRyb25zLCA4IGVsZWN0cm9uczsgUGVyaW9kIDIsIEdyb3VwIDE2",
+        "c": "b64:NyBwcm90b25zLCA4IG5ldXRyb25zLCA3IGVsZWN0cm9uczsgUGVyaW9kIDIsIEdyb3VwIDE1",
+        "d": "b64:MTUgcHJvdG9ucywgNyBuZXV0cm9ucywgMTUgZWxlY3Ryb25zOyBQZXJpb2QgMywgR3JvdXAgNQ==",
+        "e": "b64:NyBwcm90b25zLCA4IG5ldXRyb25zLCAxNSBlbGVjdHJvbnM7IFBlcmlvZCAxLCBHcm91cCA3",
+        "f": "b64:NyBwcm90b25zLCA3IG5ldXRyb25zLCA4IGVsZWN0cm9uczsgUGVyaW9kIDIsIEdyb3VwIDE4",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 6,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "The pie chart displays the composition of air. Which gases make up **Gas A (78%)** and **Gas B (21%)**, and what is their primary role?<br/><svg width='290' height='170' viewBox='0 0 290 170' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><circle cx='85' cy='85' r='55' fill='none' stroke='#1d6fe8' stroke-width='32' stroke-dasharray='269.5 345.6' transform='rotate(-90 85 85)'/><circle cx='85' cy='85' r='55' fill='none' stroke='#0e9f6e' stroke-width='32' stroke-dasharray='72.6 345.6' stroke-dashoffset='-269.5' transform='rotate(-90 85 85)'/><circle cx='85' cy='85' r='55' fill='none' stroke='#d97706' stroke-width='32' stroke-dasharray='3.5 345.6' stroke-dashoffset='-342.1' transform='rotate(-90 85 85)'/><text x='85' y='90' text-anchor='middle' font-size='13' font-weight='800' fill='#1b2432'>AIR</text><rect x='190' y='42' width='13' height='13' rx='3' fill='#1d6fe8'/><text x='212' y='53' font-size='11' font-weight='700' fill='#1d6fe8'>A: 78%</text><rect x='190' y='74' width='13' height='13' rx='3' fill='#0e9f6e'/><text x='212' y='85' font-size='11' font-weight='700' fill='#0e9f6e'>B: 21%</text><rect x='190' y='106' width='13' height='13' rx='3' fill='#d97706'/><text x='212' y='117' font-size='11' font-weight='700' fill='#d97706'>~1% Other</text></svg>",
+        "a": "b64:QSBpcyBPeHlnZW4gKGJyZWF0aGluZyk7IEIgaXMgTml0cm9nZW4gKHByZXZlbnRzIGJ1cm5pbmcp",
+        "b": "b64:QSBpcyBOaXRyb2dlbiAocHJldmVudHMgZmFzdCBidXJuaW5nKTsgQiBpcyBPeHlnZW4gKGJyZWF0aGluZyAmIGZpcmUp",
+        "c": "b64:QSBpcyBIZWxpdW0gKGZsb2F0aW5nKTsgQiBpcyBDYXJib24gRGlveGlkZSAoYnVybmluZyk=",
+        "d": "b64:QSBpcyBBcmdvbiAodW5yZWFjdGl2ZSk7IEIgaXMgT3h5Z2VuIChmaXJlKQ==",
+        "e": "b64:QSBpcyBIeWRyb2dlbiAoZmxhbW1hYmxlKTsgQiBpcyBOaXRyb2dlbiAodW5yZWFjdGl2ZSk=",
+        "f": "b64:QSBpcyBDYXJib24gRGlveGlkZTsgQiBpcyBXYXRlciBWYXBvcg==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 7,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NS4w",
+        "question text": "A solid rectangular block has a mass of **150 g** and a volume of **200 cm³**. What is its density, and will it float or sink when placed in pure water (density = 1.0 g/cm³)?<br/><svg width='260' height='130' viewBox='0 0 260 130' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><rect x='70' y='28' width='120' height='58' rx='6' fill='#dceaff' stroke='#1d6fe8' stroke-width='2'/><text x='130' y='54' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>Mass = 150 g</text><text x='130' y='72' text-anchor='middle' font-size='12' font-weight='700' fill='#1b2432'>Volume = 200 cm³</text><text x='130' y='110' text-anchor='middle' font-size='11' font-weight='700' fill='#0891b2'>Formula: Density = Mass ÷ Volume</text></svg>",
+        "a": "b64:MC43NSBnL2NtwrMsIHNpbmtzIGluIHdhdGVy",
+        "b": "b64:MS4zMyBnL2NtwrMsIGZsb2F0cyBpbiB3YXRlcg==",
+        "c": "b64:MS4zMyBnL2NtwrMsIHNpbmtzIGluIHdhdGVy",
+        "d": "b64:MzAsMDAwIGcvY23Csywgc2lua3MgaW4gd2F0ZXI=",
+        "e": "b64:MC43NSBnL2NtwrMsIGZsb2F0cyBpbiB3YXRlcg==",
+        "f": "b64:MC41MCBnL2NtwrMsIHNpbmtzIGluIHdhdGVy",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 8,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "Four balloons are released in air (density = 0.00129 g/mL at 0°C). Which statement correctly explains why Balloon 1 (H₂) and Balloon 2 (He) float, and why party balloons use Helium rather than Hydrogen?<br/><svg width='360' height='140' viewBox='0 0 360 140' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><text x='180' y='20' text-anchor='middle' font-size='11' font-weight='700' fill='#526075'>Surrounding Air: 0.00129 g/mL</text><g transform='translate(55, 65)'><ellipse cx='0' cy='0' rx='22' ry='28' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='0' y='-4' text-anchor='middle' font-size='11' font-weight='800' fill='#dc2626'>H₂</text><text x='0' y='10' text-anchor='middle' font-size='8' fill='#1b2432'>0.00009</text></g><g transform='translate(135, 75)'><ellipse cx='0' cy='0' rx='22' ry='28' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='0' y='-4' text-anchor='middle' font-size='11' font-weight='800' fill='#7c3aed'>He</text><text x='0' y='10' text-anchor='middle' font-size='8' fill='#1b2432'>0.00018</text></g><g transform='translate(220, 102)'><ellipse cx='0' cy='0' rx='22' ry='28' fill='#dceaff' stroke='#1d6fe8' stroke-width='2'/><text x='0' y='-4' text-anchor='middle' font-size='10' font-weight='800' fill='#1d6fe8'>Air</text><text x='0' y='10' text-anchor='middle' font-size='8' fill='#1b2432'>0.00129</text></g><g transform='translate(305, 115)'><ellipse cx='0' cy='0' rx='22' ry='28' fill='#eaf0f8' stroke='#526075' stroke-width='2'/><text x='0' y='-4' text-anchor='middle' font-size='10' font-weight='800' fill='#1b2432'>CO₂</text><text x='0' y='10' text-anchor='middle' font-size='8' fill='#526075'>0.00198</text></g><line x1='20' y1='134' x2='340' y2='134' stroke='#cfd9e6' stroke-width='2'/></svg>",
+        "a": "b64:T25seSBIeWRyb2dlbiBmbG9hdHMsIGFuZCBpdCBpcyBzYWZlIGJlY2F1c2UgaXQgY2Fubm90IGJ1cm4=",
+        "b": "b64:Q08yIGZsb2F0cyBmYXN0ZXN0IGJlY2F1c2UgaXQgaGFzIHRoZSBoaWdoZXN0IGRlbnNpdHk=",
+        "c": "b64:QWxsIGJhbGxvb25zIHNpbmsgYmVjYXVzZSBhbGwgZ2FzZXMgaGF2ZSBubyBwb3NpdGl2ZSBidW95YW5jeQ==",
+        "d": "b64:Qm90aCBIMiBhbmQgSGUgZmxvYXQgKGRlbnNpdHkgPCBsZXNzIHRoYW4gYWlyKTsgSGUgaXMgdXNlZCBiZWNhdXNlIGl0IGlzIG5vbi1mbGFtbWFibGU=",
+        "e": "b64:SGUgc2lua3MgYmVjYXVzZSAwLjAwMDE4IGlzIGdyZWF0ZXIgdGhhbiAwLjAwMTI5",
+        "f": "b64:SDIgaXMgdXNlZCBpbiBwYXJ0eSBiYWxsb29ucyBiZWNhdXNlIGl0IGNhdGNoZXMgZmlyZSBxdWlja2x5",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 9,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "A classic puzzle compares **1 kg of feathers** and **1 kg of steel** balanced equally on a balance scale (shown below). Which statement is TRUE?<br/><svg width='360' height='150' viewBox='0 0 360 150' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><polygon points='160,135 200,135 180,105' fill='#526075'/><rect x='50' y='65' width='260' height='6' rx='3' fill='#1d6fe8'/><circle cx='180' cy='68' r='6' fill='#d97706'/><line x1='80' y1='71' x2='80' y2='105' stroke='#526075' stroke-width='2'/><ellipse cx='80' cy='95' rx='32' ry='16' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/><text x='80' y='126' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1b2432'>1 kg Feathers</text><line x1='280' y1='71' x2='280' y2='105' stroke='#526075' stroke-width='2'/><rect x='270' y='92' width='20' height='20' rx='3' fill='#64748b' stroke='#1b2432' stroke-width='1.5'/><text x='280' y='126' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1b2432'>1 kg Steel</text><text x='180' y='32' text-anchor='middle' font-size='12' font-weight='800' fill='#0e9f6e'>EQUAL MASS: 1 kg = 1 kg!</text></svg>",
+        "a": "b64:Qm90aCBoYXZlIHRoZSBleGFjdCBzYW1lIG1hc3MsIGJ1dCBmZWF0aGVycyBoYXZlIGEgbXVjaCBsYXJnZXIgdm9sdW1lIGR1ZSB0byBsb3dlciBkZW5zaXR5",
+        "b": "b64:MSBrZyBvZiBzdGVlbCBoYXMgbW9yZSBtYXNzIGJlY2F1c2Ugc3RlZWwgaXMgaGVhdmllcg==",
+        "c": "b64:MSBrZyBvZiBmZWF0aGVycyBoYXMgbW9yZSBtYXNzIGJlY2F1c2UgaXQgdGFrZXMgdXAgYSBsYXJnZXIgc3BhY2U=",
+        "d": "b64:Qm90aCBoYXZlIHRoZSBleGFjdCBzYW1lIHZvbHVtZSBhbmQgdGhlIGV4YWN0IHNhbWUgZGVuc2l0eQ==",
+        "e": "b64:RmVhdGhlcnMgaGF2ZSBhIGhpZ2hlciBkZW5zaXR5IHRoYW4gc3RlZWw=",
+        "f": "b64:VGhlIHNjYWxlIHdpbGwgdGlwIGRvd253YXJkIHRvd2FyZCBzdGVlbCBiZWNhdXNlIG1ldGFsIGlzIGhhcmRlcg==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 10,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Two identical 4-Liter balloons are compared: Balloon A contains Air (density = 0.0012 g/cm³, mass ≈ 5 g), while Balloon B contains Water (density = 1.0 g/cm³, mass = 4,000 g). Look at the particle diagrams below. Why does the water balloon fall much faster and feel much heavier?<br/><svg width='360' height='160' viewBox='0 0 360 160' style='display:block;margin:10px 0;background:#ffffff;border:1px solid #cfd9e6;border-radius:10px;'><g transform='translate(95, 70)'><ellipse cx='0' cy='0' rx='42' ry='48' fill='#dceaff' stroke='#1d6fe8' stroke-width='2'/><circle cx='-16' cy='-18' r='4' fill='#ea580c'/><circle cx='18' cy='-10' r='4' fill='#ea580c'/><circle cx='-10' cy='16' r='4' fill='#ea580c'/><circle cx='16' cy='20' r='4' fill='#ea580c'/><text x='0' y='64' text-anchor='middle' font-size='10' font-weight='700' fill='#1d6fe8'>Air Balloon (4 L, ~5 g)</text></g><text x='180' y='76' text-anchor='middle' font-size='15' font-weight='800' fill='#526075'>VS</text><g transform='translate(265, 70)'><ellipse cx='0' cy='0' rx='42' ry='48' fill='#d7f5ea' stroke='#0891b2' stroke-width='2'/><g fill='#0891b2'><circle cx='-24' cy='-24' r='3.5'/><circle cx='-10' cy='-24' r='3.5'/><circle cx='6' cy='-24' r='3.5'/><circle cx='20' cy='-24' r='3.5'/><circle cx='-24' cy='-10' r='3.5'/><circle cx='-10' cy='-10' r='3.5'/><circle cx='6' cy='-10' r='3.5'/><circle cx='20' cy='-10' r='3.5'/><circle cx='-24' cy='4' r='3.5'/><circle cx='-10' cy='4' r='3.5'/><circle cx='6' cy='4' r='3.5'/><circle cx='20' cy='4' r='3.5'/><circle cx='-24' cy='18' r='3.5'/><circle cx='-10' cy='18' r='3.5'/><circle cx='6' cy='18' r='3.5'/><circle cx='20' cy='18' r='3.5'/><circle cx='-16' cy='30' r='3.5'/><circle cx='-2' cy='30' r='3.5'/><circle cx='12' cy='30' r='3.5'/></g><text x='0' y='64' text-anchor='middle' font-size='10' font-weight='700' fill='#0891b2'>Water Balloon (4 L, 4,000 g)</text></g></svg>",
+        "a": "b64:QWlyIHBhcnRpY2xlcyBhcmUgbXVjaCBoZWF2aWVyIHRoYW4gd2F0ZXIgcGFydGljbGVz",
+        "b": "b64:V2F0ZXIgcGFydGljbGVzIGFyZSBwYWNrZWQgbXVjaCBtb3JlIGRlbnNlbHksIGdpdmluZyBpdCBmYXIgbW9yZSBtYXNzIGZvciB0aGUgc2FtZSB2b2x1bWU=",
+        "c": "b64:VGhlIGFpciBiYWxsb29uIGhhcyBhIGdyZWF0ZXIgdm9sdW1lIHRoYW4gdGhlIHdhdGVyIGJhbGxvb24=",
+        "d": "b64:V2F0ZXIgaGFzIGEgbG93ZXIgZGVuc2l0eSB0aGFuIGFpciwgc28gaXQgc2lua3Mgc2xvd2x5",
+        "e": "b64:Qm90aCBiYWxsb29ucyBoYXZlIHRoZSBleGFjdCBzYW1lIG51bWJlciBvZiBwYXJ0aWNsZXMgaW5zaWRl",
+        "f": "b64:R3Jhdml0eSBvbmx5IGFjdHMgb24gbGlxdWlkcywgZ2FzZXMgaGF2ZSBubyBtYXNz",
+        "_variation_on": true
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

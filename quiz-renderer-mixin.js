@@ -10,10 +10,10 @@ import {
     decodeUtf8B64, 
     createSvgChart, 
     renderMathToHtml,
-    createElementTileSVG,
-    createBohrModelSVG,
-    createLewisStructureSVG,
-    expandDiagramShortcodesAndTags
+    createElementTileSVG, 
+    createBohrModelSVG, 
+    createLewisStructureSVG, 
+    expandDiagramShortcodesAndTags 
 } from './utils.js?v=2.2';
 import { setupAtomBuilderUI } from './atom-builder-ui.js?v=2.2';
 import { setupMultipleChoiceUI, setupClassSelectionUI, setupComplexMatchingUI } from './question-renderers.js?v=2.2';
@@ -439,7 +439,7 @@ export const QuizRendererMixin = {
             let type = q.type || q.question_type;
             let qTextRaw = q['question text'] || q.question_text || q['Question Text'] || q['Question_Text'] || "";
             
-            qTextRaw = expandDiagramShortcodesAndTags(String(qTextRaw));
+            qTextRaw = expandDiagramShortcodesAndTags(String(qTextRaw), true);
 
             let embeddedSvg = "";
             let qTextPost = "";
@@ -451,6 +451,11 @@ export const QuizRendererMixin = {
                 if (parts.length > 1 && parts[1].trim()) {
                     qTextPost = parts[1].trim().replace(/^(?:<br\s*\/?>\s*)+/i, '').trim();
                 }
+            }
+
+            if (embeddedSvg && (/viewBox="0 0 120 140"/i.test(embeddedSvg) || /viewBox="0 0 120 120"/i.test(embeddedSvg))) {
+                embeddedSvg = embeddedSvg.replace(/stroke=["']#008ee2["']/gi, 'stroke="#ea580c"');
+                embeddedSvg = embeddedSvg.replace(/stroke=["']blue["']/gi, 'stroke="#ea580c"');
             }
 
             let qText = formatDisplayString(String(qTextRaw));
@@ -528,7 +533,7 @@ export const QuizRendererMixin = {
                 } else if (q.chart && typeof q.chart === 'object') {
                     svgMarkup = createSvgChart(q.chart);
                 } else if (q.element_tile || q.element || (q.type === 'element_tile')) {
-                    svgMarkup = createElementTileSVG(q.element_tile || q.element || q);
+                    svgMarkup = createElementTileSVG(Object.assign({}, q.element_tile || q.element || q, { isQuestion: true }));
                 } else if (q.bohr_model || q.bohr || (q.type === 'bohr_model' && q.shells)) {
                     svgMarkup = createBohrModelSVG(q.bohr_model || q.bohr || q);
                 } else if (q.lewis_structure || q.lewis || (q.type === 'lewis_structure' && q.valence !== undefined)) {
@@ -537,7 +542,12 @@ export const QuizRendererMixin = {
             }
 
             if (svgMarkup) {
-                header += `<div class="question-svg-wrapper">${svgMarkup}</div>`;
+                const isTileSvg = /viewBox=["']0 0 120 140["']/i.test(svgMarkup) || /class=["'][^"']*element-tile-svg/i.test(svgMarkup);
+                if (isTileSvg) {
+                    header += `<div class="question-tile-wrapper">${svgMarkup}</div>`;
+                } else {
+                    header += `<div class="question-svg-wrapper">${svgMarkup}</div>`;
+                }
             }
 
             if (qTextPostFormatted) {

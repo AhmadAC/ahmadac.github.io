@@ -1,4 +1,3 @@
-
 /* quiz-questions.css - Question Frames, MCQ Options, Word Banks, Modals, Results, and Global UI */
 
 .quiz-info-section {
@@ -59,6 +58,26 @@
     margin: 15px auto;
     border-radius: 4px;
     object-fit: contain;
+}
+
+/* Question Periodic Table Tile Wrapper: keeps the tile centered at its exact 120x140 size */
+.question-tile-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 6px auto 14px auto;
+    width: 120px;
+    height: 140px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.question-tile-wrapper .element-tile-svg {
+    width: 120px !important;
+    height: 140px !important;
+    margin: 0 !important;
+    display: block;
 }
 
 /* SVG Drawing & Chart Wrapper Styles */
@@ -133,8 +152,9 @@ body.dark-theme .chart-grid {
 .element-tile-svg {
     display: block;
     margin: 4px auto;
+    width: 120px;
+    height: 140px;
     max-width: 100%;
-    height: auto;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));
     transition: transform 0.15s ease-in-out;
 }
@@ -143,6 +163,10 @@ body.dark-theme .chart-grid {
     stroke: var(--primary, #008ee2);
     stroke-width: 2.5;
     transition: fill 0.2s, stroke 0.2s;
+}
+.element-tile-svg.question-tile .tile-bg {
+    stroke: #ea580c !important;
+    stroke-width: 3 !important;
 }
 .element-tile-svg .tile-number,
 .element-tile-svg .tile-symbol,
@@ -154,6 +178,9 @@ body.dark-theme .chart-grid {
 body.dark-theme .element-tile-svg .tile-bg {
     fill: var(--card-even-bg, #344450);
     stroke: var(--primary, #008ee2);
+}
+body.dark-theme .element-tile-svg.question-tile .tile-bg {
+    stroke: #ea580c !important;
 }
 body.dark-theme .element-tile-svg .tile-number,
 body.dark-theme .element-tile-svg .tile-symbol,

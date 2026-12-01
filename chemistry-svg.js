@@ -1,3 +1,4 @@
+
 // chemistry-svg.js - Pure SVG generators for Periodic Table tiles, Bohr models, and Lewis structures
 
 import { createMolecularLewisSVG } from './molecular-lewis-svg.js?v=2.2';
@@ -12,8 +13,25 @@ export function createElementTileSVG(opts = {}) {
     const width = opts.width || 120;
     const height = opts.height || 140;
 
-    return `<svg class="element-tile-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="${width}" height="${height}">
-        <rect class="tile-bg" x="3" y="3" width="114" height="134" rx="10" ry="10"/>
+    let stroke = opts.stroke || opts.outline || opts.border || opts.color;
+    const hasQuestionMark = symbol.includes('?') || number.includes('?') || name.includes('?') || mass.includes('?');
+
+    if (!stroke) {
+        if (opts.isQuestion || hasQuestionMark) {
+            stroke = "#ea580c";
+        } else {
+            stroke = "#008ee2";
+        }
+    } else if (String(stroke).trim().toLowerCase() === "orange") {
+        stroke = "#ea580c";
+    }
+
+    const isOrange = (stroke === "#ea580c" || opts.isQuestion || hasQuestionMark);
+    const extraClass = isOrange ? " question-tile" : "";
+    const strokeAttr = `stroke="${stroke}"`;
+
+    return `<svg class="element-tile-svg${extraClass}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="${width}" height="${height}">
+        <rect class="tile-bg" x="3" y="3" width="114" height="134" rx="10" ry="10" fill="#ffffff" ${strokeAttr} stroke-width="3"/>
         <text class="tile-number" x="12" y="24" font-size="14" font-weight="700">${number}</text>
         <text class="tile-symbol" x="60" y="76" font-size="38" font-weight="800" text-anchor="middle">${symbol}</text>
         <text class="tile-name" x="60" y="102" font-size="12" font-weight="600" text-anchor="middle">${name}</text>
@@ -138,7 +156,7 @@ export function createLewisStructureSVG(opts = {}) {
     </svg>`;
 }
 
-export function expandDiagramShortcodesAndTags(text) {
+export function expandDiagramShortcodesAndTags(text, isQuestion = false) {
     if (!text || typeof text !== 'string') return text;
 
     text = text.replace(/<element-tile\b([^>]*)(?:>(?:[\s\S]*?<\/element-tile>)?|\/>)/gi, (match, attrs) => {
@@ -151,7 +169,9 @@ export function expandDiagramShortcodesAndTags(text) {
             symbol: getAttr('symbol'),
             number: getAttr('number'),
             name: getAttr('name'),
-            mass: getAttr('mass')
+            mass: getAttr('mass'),
+            stroke: getAttr('stroke') || getAttr('outline') || getAttr('border') || getAttr('color'),
+            isQuestion: isQuestion
         });
     });
 
@@ -202,7 +222,7 @@ export function expandDiagramShortcodesAndTags(text) {
             name = parts[2] || "";
             mass = parts[3] || "";
         }
-        return createElementTileSVG({ symbol, number, name, mass });
+        return createElementTileSVG({ symbol, number, name, mass, isQuestion: isQuestion });
     });
 
     text = text.replace(/\[BOHR:([^\]]+)\]/gi, (match, body) => {
