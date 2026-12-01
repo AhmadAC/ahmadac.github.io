@@ -269,7 +269,9 @@ export const SubmissionMixin = {
 
         let encourageMsg = "";
         if (isZeroScore) {
-            encourageMsg = "You scored 0. You must do the homework and score at least 1 point to generate your result picture.";
+            encourageMsg = window.isOfflineMode
+                ? "You scored 0. Please review your mistakes and try again!"
+                : "You scored 0. You must do the homework and score at least 1 point to generate your result picture.";
         } else if (perc === 100) {
             encourageMsg = "Outstanding! Perfect score!";
         } else if (perc >= 80) {
@@ -299,14 +301,15 @@ export const SubmissionMixin = {
             this.elements.quizProgress.classList.add("hidden");
         }
 
-        this._renderEncouragementMessage(encourageMsg, state);
-
         if (this._renderedResultImage?.blobUrl) {
             URL.revokeObjectURL(this._renderedResultImage.blobUrl);
         }
         this._renderedResultImage = null;
         this._isRenderingResultImage = false;
         this.elements.scrollArea?.querySelector('.quiz-result-image-box')?.remove();
+
+        const placeInsideResultBox = Boolean(window.isOfflineMode || isZeroScore);
+        this._renderEncouragementMessage(encourageMsg, state, placeInsideResultBox);
 
         const shouldScrollBottomOnFinish = (firstWrongIndex === -1 || isZeroScore);
 
@@ -326,11 +329,32 @@ export const SubmissionMixin = {
         }
     },
 
-    _renderEncouragementMessage(message, state) {
+    _renderEncouragementMessage(message, state, insideResultBox = false) {
         const scrollArea = this.elements.scrollArea;
         if (!scrollArea) return;
 
-        let msgBox = scrollArea.querySelector('.quiz-encouragement-box');
+        const existingOutsideBox = scrollArea.querySelector('.quiz-encouragement-box');
+        const resultBox = this.elements.resultBox;
+
+        if (insideResultBox && resultBox) {
+            if (existingOutsideBox) {
+                existingOutsideBox.remove();
+            }
+            let inlineMsg = resultBox.querySelector('.quiz-result-encouragement');
+            if (!inlineMsg) {
+                inlineMsg = document.createElement('p');
+                inlineMsg.className = 'quiz-result-encouragement';
+                resultBox.appendChild(inlineMsg);
+            }
+            inlineMsg.innerText = message;
+            return;
+        }
+
+        if (resultBox) {
+            resultBox.querySelector('.quiz-result-encouragement')?.remove();
+        }
+
+        let msgBox = existingOutsideBox;
         if (!msgBox) {
             msgBox = document.createElement('div');
             msgBox.className = 'quiz-encouragement-box';

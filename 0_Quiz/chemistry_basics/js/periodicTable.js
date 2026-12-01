@@ -1,6 +1,6 @@
-
-
+// js/periodicTable.js
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const CARDINAL_ANGLES = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
 
 const ELEMENTS = [
   [1,'H','Hydrogen','氢',1.008,1,1,'nonmetal','Gas'],
@@ -152,6 +152,29 @@ let selectedElNum = 6;
 
 function getShells(num) {
   return SHELL_TABLE[num - 1] || [num];
+}
+
+function getShellElectronAngles(count, radius, dotRadius, isFirstShell) {
+  if (isFirstShell || count > 8) {
+    const angles = [];
+    for (let i = 0; i < count; i++) {
+      angles.push((i * 2 * Math.PI) / count - Math.PI / 2);
+    }
+    return angles;
+  }
+  const angles = [];
+  const pairOffset = (dotRadius * 1.4) / radius;
+  for (let slot = 0; slot < 4; slot++) {
+    const base = CARDINAL_ANGLES[slot];
+    const hasFirst = count > slot;
+    const hasSecond = count > slot + 4;
+    if (hasFirst && hasSecond) {
+      angles.push(base - pairOffset, base + pairOffset);
+    } else if (hasFirst) {
+      angles.push(base);
+    }
+  }
+  return angles;
 }
 
 export function buildPeriodicTable() {
@@ -341,6 +364,7 @@ function inspectElement(num) {
   const maxR = 96;
   const minR = 30;
   const step = shells.length > 1 ? (maxR - minR) / (shells.length - 1) : 0;
+  const dotRadius = shells.length > 4 ? 2.6 : 3.6;
 
   shells.forEach((count, sIdx) => {
     const r = shells.length === 1 ? 55 : (minR + sIdx * step);
@@ -353,20 +377,19 @@ function inspectElement(num) {
     ring.setAttribute('stroke-width', '1.5');
     svg.appendChild(ring);
 
-    for (let i = 0; i < count; i++) {
-      const a = (i * 2 * Math.PI) / count - Math.PI / 2;
+    const angles = getShellElectronAngles(count, r, dotRadius, sIdx === 0);
+    angles.forEach((a) => {
       const ex = cx + Math.cos(a) * r;
       const ey = cy + Math.sin(a) * r;
       const eDot = document.createElementNS(SVG_NS, 'circle');
       eDot.setAttribute('cx', ex.toFixed(1));
       eDot.setAttribute('cy', ey.toFixed(1));
-      eDot.setAttribute('r', shells.length > 4 ? '2.6' : '3.6');
+      eDot.setAttribute('r', String(dotRadius));
       eDot.setAttribute('fill', 'var(--electron-color)');
       svg.appendChild(eDot);
-    }
+    });
   });
 
   document.getElementById('el-shells-text').innerHTML =
     `<span class="en">Electrons per shell: [${shells.join(', ')}]</span> <span class="zh">各层电子数：[${shells.join(', ')}]</span>`;
 }
-

@@ -1,3 +1,4 @@
+
 // quiz-renderer-mixin.js - Main Quiz Renderer Mixin Orchestrator
 
 import { normalizeQuizData, quizIndex } from './quiz-data.js?v=2.2';
@@ -69,6 +70,8 @@ export const QuizRendererMixin = {
         this.elements.quizScoreLbl?.classList.add("hidden");
         
         this.elements.resultBox?.classList.add("hidden");
+        if (this.elements.resultText) this.elements.resultText.innerText = "";
+        this.elements.resultBox?.querySelector('.quiz-result-encouragement')?.remove();
         if (this._renderedResultImage?.blobUrl) {
             URL.revokeObjectURL(this._renderedResultImage.blobUrl);
         }
@@ -122,7 +125,6 @@ export const QuizRendererMixin = {
             
             console.log(`[DEBUG][Inst ${this.instanceId}] Raw JSON loaded & decoded successfully.`); 
 
-            // Auto-detect and unpack if a document-wrapped JSON actually contains quiz data
             if (rawData && rawData.metadata && rawData.metadata.type === 'document') {
                 let docData = rawData.data;
                 let parsedQuiz = null;
@@ -268,7 +270,6 @@ export const QuizRendererMixin = {
 
             let normalized = normalizeQuizData(rawData);
 
-            // Separate regular quiz questions from admin questions and deduplicate cleanly
             let quizQuestions = [];
             let classQuestions = [];
             let nameQuestions = [];
@@ -329,7 +330,6 @@ export const QuizRendererMixin = {
                 return (!isNaN(n) && n > max) ? n : max;
             }, 0);
 
-            // Deduplicate: Keep exactly ONE English Name question
             let singleNameQ = null;
             if (nameQuestions.length > 0) {
                 singleNameQ = nameQuestions.find(q => {
@@ -347,7 +347,6 @@ export const QuizRendererMixin = {
                 };
             }
 
-            // Deduplicate: Keep exactly ONE Class Selection question (unless bonus)
             let singleClassQ = null;
             if (!this.isBonus) {
                 if (classQuestions.length > 0) {
@@ -440,7 +439,6 @@ export const QuizRendererMixin = {
             let type = q.type || q.question_type;
             let qTextRaw = q['question text'] || q.question_text || q['Question Text'] || q['Question_Text'] || "";
             
-            // Expand custom diagram shortcodes and tags first so embedded SVGs are captured
             qTextRaw = expandDiagramShortcodesAndTags(String(qTextRaw));
 
             let embeddedSvg = "";

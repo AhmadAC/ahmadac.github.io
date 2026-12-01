@@ -1,5 +1,4 @@
-
-# quiz_store.py 
+# quiz_store.py
 import os
 import json
 import re
@@ -45,8 +44,8 @@ def _get_question_info(item):
         if item.get("quiz_metadata"):
             return None, None, None
         q_txt = str(
-            item.get("question text") or item.get("question_text") or 
-            item.get("Question Text") or item.get("Question_Text") or 
+            item.get("question text") or item.get("question_text") or
+            item.get("Question Text") or item.get("Question_Text") or
             item.get("question") or ""
         ).strip()
         q_type = str(item.get("type") or item.get("question_type") or "").strip()
@@ -122,16 +121,15 @@ def ensure_admin_questions_in_file(file_path, is_bonus=False):
 
     is_list = isinstance(raw, list)
     is_dict_data = isinstance(raw, dict) and isinstance(raw.get("data"), list)
-    
+
     if not is_list and not is_dict_data:
         return False
 
     items = raw if is_list else raw["data"]
 
-    # Verify that this file actually represents a quiz
     has_any_question = any(
         (isinstance(item, dict) and not item.get("quiz_metadata") and (
-            item.get("question text") or item.get("question_text") or 
+            item.get("question text") or item.get("question_text") or
             item.get("Question Text") or item.get("type") or item.get("question_type")
         )) or (isinstance(item, list) and len(item) > 5)
         for item in items
@@ -156,7 +154,6 @@ def ensure_admin_questions_in_file(file_path, is_bonus=False):
 
     needs_change = False
 
-    # Check for duplicates, missing questions, or unwanted class selection in bonus quizzes
     if len(class_items) > 1:
         needs_change = True
     if len(name_items) > 1:
@@ -171,7 +168,6 @@ def ensure_admin_questions_in_file(file_path, is_bonus=False):
     if not needs_change:
         return False
 
-    # Compute maximum question number from regular items
     max_q_num = 0.0
     for item in regular_items:
         _, _, raw_num = _get_question_info(item)
@@ -188,9 +184,7 @@ def ensure_admin_questions_in_file(file_path, is_bonus=False):
     new_items.extend(metadata_items)
     new_items.extend(regular_items)
 
-    # 1. Exactly one English Name question
     if name_items:
-        # Prefer the item containing the full prompt if available
         chosen_name = next((n for n in name_items if "english name used in class" in str(n).lower()), name_items[0])
         if isinstance(chosen_name, dict):
             chosen_name["question number"] = max_q_num + 1.0
@@ -209,10 +203,8 @@ def ensure_admin_questions_in_file(file_path, is_bonus=False):
         }
         new_items.append(new_name_q)
 
-    # 2. Exactly one Class Selection question (unless bonus)
     if not is_bonus:
         if class_items:
-            # Prefer the item containing the full class breakdown if available
             chosen_class = next((c for c in class_items if "grade 6 class a" in str(c).lower()), class_items[0])
             if isinstance(chosen_class, dict):
                 chosen_class["question number"] = max_q_num + 2.0
@@ -292,30 +284,46 @@ def update_quiz_index():
         return index_data, []
 
     all_quizzes = []
+    seen_paths = set()
     for root, dirs, files in os.walk(DATA_DIR):
         if "media" in root:
             continue
-        is_bonus_dir = "bonus" in root
+        is_bonus_dir = "bonus" in root.replace('\\', '/').split('/')
         for f in files:
             if f.endswith('.json') and f not in CONFIG_FILES:
                 quiz_name = f[:-5]
                 full_path = os.path.join(root, f)
-
-                # Automatically clean duplicates and ensure Class and Name questions exist directly in the JSON on disk
-                ensure_admin_questions_in_file(full_path, is_bonus=is_bonus_dir)
+                seen_paths.add(full_path)
 
                 rel_path = os.path.relpath(full_path, DATA_DIR).replace('\\', '/')
                 index_data[quiz_name] = rel_path
 
-                mtime = os.path.getmtime(full_path)
+                try:
+                    st = os.stat(full_path)
+                    mtime = st.st_mtime
+                    size = st.st_size
+                except OSError:
+                    mtime = 0
+                    size = 0
+
                 cached = _QUIZ_CACHE.get(full_path)
-                if cached and cached.get("mtime") == mtime:
+                if cached and cached.get("mtime") == mtime and cached.get("size") == size:
                     pts = cached.get("points", 0)
                 else:
+                    ensure_admin_questions_in_file(full_path, is_bonus=is_bonus_dir)
+                    try:
+                        st_after = os.stat(full_path)
+                        mtime = st_after.st_mtime
+                        size = st_after.st_size
+                    except OSError:
+                        pass
                     pts = get_quiz_points(full_path)
-                    _QUIZ_CACHE[full_path] = {"mtime": mtime, "points": pts}
+                    _QUIZ_CACHE[full_path] = {"mtime": mtime, "size": size, "points": pts}
 
                 all_quizzes.append({"name": quiz_name, "points": pts})
+
+    for stale_path in [p for p in _QUIZ_CACHE if p not in seen_paths]:
+        _QUIZ_CACHE.pop(stale_path, None)
 
     try:
         with open(os.path.join(DATA_DIR, 'quiz_index.json'), 'w', encoding='utf-8') as out_f:

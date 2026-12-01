@@ -1,3 +1,4 @@
+# server.py
 import os
 import re
 import sys
@@ -77,12 +78,10 @@ def install_global_ampersand_fix() -> None:
         wrapper._ampersand_fixed = True
         setattr(cls, method_name, wrapper)
 
-    # Actions
     QAction = getattr(QtGui, "QAction", None)
     for m in ("__init__", "setText", "setIconText"):
         _wrap_method(QAction, m, _clean_text_or_icon_text)
 
-    # Buttons
     for cls_name in (
         "QAbstractButton",
         "QPushButton",
@@ -95,7 +94,6 @@ def install_global_ampersand_fix() -> None:
         for m in ("__init__", "setText"):
             _wrap_method(cls, m, _clean_text_or_icon_text)
 
-    # Menus, menu bars, toolbars, and widget actions
     QMenu = getattr(QtWidgets, "QMenu", None)
     for m in ("__init__", "setTitle", "addAction", "addMenu"):
         _wrap_method(QMenu, m, _clean_text_or_icon_text)
@@ -107,7 +105,6 @@ def install_global_ampersand_fix() -> None:
     _wrap_method(getattr(QtWidgets, "QToolBar", None), "addAction", _clean_text_or_icon_text)
     _wrap_method(getattr(QtWidgets, "QWidget", None), "addAction", _clean_text_or_icon_text)
 
-    # Tabs
     QTabBar = getattr(QtWidgets, "QTabBar", None)
     _wrap_method(QTabBar, "addTab", _clean_text_or_icon_text)
     _wrap_method(QTabBar, "insertTab", _clean_after_one_arg)
@@ -118,7 +115,6 @@ def install_global_ampersand_fix() -> None:
     _wrap_method(QTabWidget, "insertTab", _clean_after_two_args)
     _wrap_method(QTabWidget, "setTabText", _clean_after_one_arg)
 
-    # Group boxes & dialog buttons
     QGroupBox = getattr(QtWidgets, "QGroupBox", None)
     for m in ("__init__", "setTitle"):
         _wrap_method(QGroupBox, m, _clean_text_or_icon_text)
@@ -168,21 +164,24 @@ from browser import launch_browser_app
 from api_handler import QuizAPIHandler
 
 
+class QuizThreadingTCPServer(ThreadingTCPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = 64
+
+
 def keep_screen_awake_virtual_key():
     """Waits 3 seconds after startup, then enters a non-intrusive virtual key once to keep the screen awake."""
     time.sleep(3)
     try:
         if platform.system() == "Windows":
             import ctypes
-            # VK_F15 (0x7E) is a non-character virtual function key in Windows.
-            # Pressing and releasing it simulates user input without polluting text inputs or altering state.
             VK_F15 = 0x7E
             KEYEVENTF_KEYUP = 0x0002
             ctypes.windll.user32.keybd_event(VK_F15, 0, 0, 0)
             time.sleep(0.05)
             ctypes.windll.user32.keybd_event(VK_F15, 0, KEYEVENTF_KEYUP, 0)
 
-            # Signal Windows kernel that display is required to remain powered on
             ES_CONTINUOUS = 0x80000000
             ES_SYSTEM_REQUIRED = 0x00000001
             ES_DISPLAY_REQUIRED = 0x00000002
@@ -205,7 +204,7 @@ def keep_screen_awake_virtual_key():
 
 def run_app():
     try:
-        httpd = ThreadingTCPServer(("127.0.0.1", 0), QuizAPIHandler)
+        httpd = QuizThreadingTCPServer(("127.0.0.1", 0), QuizAPIHandler)
         assigned_port = httpd.server_address[1]
     except OSError as e:
         print(f"Failed to bind local server address: {e}")
@@ -228,7 +227,6 @@ def run_app():
     update_thread = threading.Thread(target=check_for_updates, daemon=True)
     update_thread.start()
 
-    # Launch awake background thread to press a virtual key after 3 seconds
     awake_thread = threading.Thread(target=keep_screen_awake_virtual_key, daemon=True)
     awake_thread.start()
 

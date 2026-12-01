@@ -1,4 +1,6 @@
+# api_handler.py
 import os
+import gc
 import json
 import shutil
 import urllib.request
@@ -34,6 +36,53 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
         self.send_header('Expires', '0')
         super().end_headers()
 
+    def copyfile(self, source, outputfile):
+        """Stream file contents using a small reusable buffer to avoid 1 MiB allocation spikes."""
+        chunk_size = 65536
+        buf = None
+        for candidate_size in (65536, 16384, 4096):
+            try:
+                buf = bytearray(candidate_size)
+                chunk_size = candidate_size
+                break
+            except MemoryError:
+                gc.collect()
+
+        if buf is None:
+            chunk_size = 1024
+            buf = bytearray(chunk_size)
+
+        readinto = getattr(source, 'readinto', None)
+        try:
+            if callable(readinto):
+                mv = memoryview(buf)
+                while True:
+                    try:
+                        n = readinto(buf)
+                    except MemoryError:
+                        gc.collect()
+                        fallback_chunk = source.read(4096)
+                        if not fallback_chunk:
+                            break
+                        outputfile.write(fallback_chunk)
+                        continue
+                    if not n:
+                        break
+                    outputfile.write(mv[:n])
+            else:
+                while True:
+                    try:
+                        chunk = source.read(chunk_size)
+                    except MemoryError:
+                        gc.collect()
+                        chunk_size = min(chunk_size, 4096)
+                        chunk = source.read(chunk_size)
+                    if not chunk:
+                        break
+                    outputfile.write(chunk)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
+
     def do_GET(self):
         clean_path = urllib.parse.unquote(self.path).replace('\\', '/')
         if '?' in clean_path:
@@ -48,29 +97,38 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
             ]
             for ico_path in possible_icon_paths:
                 if os.path.exists(ico_path):
-                    self.send_response(200)
-                    self.send_header('Content-type', 'image/x-icon')
-                    self.end_headers()
-                    with open(ico_path, 'rb') as f:
-                        self.wfile.write(f.read())
+                    try:
+                        with open(ico_path, 'rb') as f:
+                            fs = os.fstat(f.fileno())
+                            self.send_response(200)
+                            self.send_header('Content-type', 'image/x-icon')
+                            self.send_header('Content-Length', str(fs.st_size))
+                            self.end_headers()
+                            self.copyfile(f, self.wfile)
+                    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                        pass
                     return
 
         if clean_path == '/api/results':
             results_file = os.path.join(DATA_DIR, 'QuizResults.json')
             data = robust_json_load_file(results_file) or {}
+            payload = json.dumps(data).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
+            self.send_header('Content-Length', str(len(payload)))
             self.end_headers()
-            self.wfile.write(json.dumps(data).encode('utf-8'))
+            self.wfile.write(payload)
             return
 
         if clean_path == '/api/check_update':
             with _UPDATE_LOCK:
                 resp_data = dict(_UPDATE_STATUS)
+            payload = json.dumps(resp_data).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
+            self.send_header('Content-Length', str(len(payload)))
             self.end_headers()
-            self.wfile.write(json.dumps(resp_data).encode('utf-8'))
+            self.wfile.write(payload)
             return
 
         if clean_path == '/api/config':
@@ -101,6 +159,7 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
             })
 
             header_items = set()
+
             def harvest_headers(node):
                 if isinstance(node, dict):
                     for k, v in node.items():
@@ -108,14 +167,11 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                             header_items.add(k)
                         elif isinstance(v, dict):
                             harvest_headers(v)
+
             harvest_headers(canvas_data)
             for h in header_items:
                 if not any(q.get('name') == h for q in all_quizzes):
                     all_quizzes.append({"name": h, "points": 0, "isHeader": True})
-
-            self.send_response(200)
-            self.send_header('Content-type', 'application/json')
-            self.end_headers()
 
             response = {
                 "is_offline_mode": True,
@@ -129,36 +185,53 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                 "quizzes": all_quizzes,
                 "folder": DATA_DIR
             }
-            self.wfile.write(json.dumps(response).encode('utf-8'))
+            payload = json.dumps(response).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.send_header('Content-Length', str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
             return
 
         custom_folder_name = os.path.basename(DATA_DIR)
         for prefix in ["/0_Quiz/", "/0 Quiz/", f"/{custom_folder_name}/"]:
             if clean_path.startswith(prefix):
-                relative_file_path = clean_path[len(prefix):]
-                target_file = os.path.join(DATA_DIR, relative_file_path)
+                relative_file_path = clean_path[len(prefix):].lstrip('/')
+                base_data_dir = os.path.abspath(DATA_DIR)
+                target_file = os.path.abspath(os.path.join(base_data_dir, relative_file_path))
+                if os.path.commonpath([base_data_dir, target_file]) != base_data_dir:
+                    self.send_error(403, "Access denied")
+                    return
                 if os.path.exists(target_file) and os.path.isfile(target_file):
                     if target_file.lower().endswith('.json') and os.path.basename(target_file) not in CONFIG_FILES:
                         is_bonus_file = "bonus" in target_file.replace('\\', '/').split('/')
                         ensure_admin_questions_in_file(target_file, is_bonus=is_bonus_file)
 
-                    self.send_response(200)
-                    ctype = self.guess_type(target_file) or 'application/octet-stream'
-                    if target_file.lower().endswith('.pdf'):
-                        ctype = 'application/pdf'
-                    self.send_header("Content-type", ctype)
-                    filename = os.path.basename(target_file)
-                    quoted_filename = urllib.parse.quote(filename)
-                    self.send_header("Content-Disposition", f'inline; filename="{filename}"; filename*=UTF-8\'\'{quoted_filename}')
-                    self.end_headers()
-                    with open(target_file, 'rb') as f:
-                        self.wfile.write(f.read())
+                    try:
+                        with open(target_file, 'rb') as f:
+                            fs = os.fstat(f.fileno())
+                            self.send_response(200)
+                            ctype = self.guess_type(target_file) or 'application/octet-stream'
+                            if target_file.lower().endswith('.pdf'):
+                                ctype = 'application/pdf'
+                            self.send_header("Content-type", ctype)
+                            self.send_header("Content-Length", str(fs.st_size))
+                            filename = os.path.basename(target_file)
+                            quoted_filename = urllib.parse.quote(filename)
+                            self.send_header("Content-Disposition", f'inline; filename="{filename}"; filename*=UTF-8\'\'{quoted_filename}')
+                            self.end_headers()
+                            self.copyfile(f, self.wfile)
+                    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                        pass
                     return
                 else:
                     self.send_error(404, f"File {relative_file_path} not found in quiz folder")
                     return
 
-        super().do_GET()
+        try:
+            super().do_GET()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
 
     def do_POST(self):
         clean_path = urllib.parse.unquote(self.path).replace('\\', '/')
@@ -205,7 +278,7 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                     new_name = r.get('new_name')
                     if not old_name or not new_name or old_name == new_name:
                         continue
-                    
+
                     if old_name.startswith('[HEADER]') or old_name.startswith('[NOTICE]'):
                         continue
 

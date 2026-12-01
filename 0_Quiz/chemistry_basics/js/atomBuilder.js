@@ -1,4 +1,6 @@
+// js/atomBuilder.js
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const CARDINAL_ANGLES = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
 
 const ATOM_DATA = {
   1: {
@@ -16,7 +18,7 @@ const ATOM_DATA = {
       1: { en: 'Helium-3 (³He)', zh: '氦-3 (³He)', stable: true },
       2: { en: 'Helium-4 (⁴He)', zh: '氦-4 (⁴He)', stable: true }
     },
-    minE: 0, maxE: 2
+    minE: 2, maxE: 2
   },
   3: {
     en: 'Lithium', zh: '锂', sym: 'Li', defaultN: 4,
@@ -41,7 +43,7 @@ const ATOM_DATA = {
       5: { en: 'Boron-10 (¹⁰B)', zh: '硼-10 (¹⁰B)', stable: true },
       6: { en: 'Boron-11 (¹¹B)', zh: '硼-11 (¹¹B)', stable: true }
     },
-    minE: 2, maxE: 5
+    minE: 5, maxE: 5
   },
   6: {
     en: 'Carbon', zh: '碳', sym: 'C', defaultN: 6,
@@ -51,7 +53,7 @@ const ATOM_DATA = {
       7: { en: 'Carbon-13 (¹³C)', zh: '碳-13 (¹³C)', stable: true },
       8: { en: 'Carbon-14 (¹⁴C)', zh: '碳-14 (¹⁴C)', stable: false }
     },
-    minE: 2, maxE: 10
+    minE: 6, maxE: 10
   },
   7: {
     en: 'Nitrogen', zh: '氮', sym: 'N', defaultN: 7,
@@ -87,7 +89,7 @@ const ATOM_DATA = {
       11: { en: 'Neon-21 (²¹Ne)', zh: '氖-21 (²¹Ne)', stable: true },
       12: { en: 'Neon-22 (²²Ne)', zh: '氖-22 (²²Ne)', stable: true }
     },
-    minE: 9, maxE: 10
+    minE: 10, maxE: 10
   }
 };
 
@@ -101,6 +103,29 @@ function findNearestValid(target, list) {
   return list.reduce((best, curr) =>
     Math.abs(curr - target) < Math.abs(best - target) ? curr : best
   , list[0]);
+}
+
+function getShellElectronAngles(count, radius, dotRadius, isFirstShell) {
+  if (isFirstShell || count > 8) {
+    const angles = [];
+    for (let i = 0; i < count; i++) {
+      angles.push((i * 2 * Math.PI) / count - Math.PI / 2);
+    }
+    return angles;
+  }
+  const angles = [];
+  const pairOffset = (dotRadius * 1.4) / radius;
+  for (let slot = 0; slot < 4; slot++) {
+    const base = CARDINAL_ANGLES[slot];
+    const hasFirst = count > slot;
+    const hasSecond = count > slot + 4;
+    if (hasFirst && hasSecond) {
+      angles.push(base - pairOffset, base + pairOffset);
+    } else if (hasFirst) {
+      angles.push(base);
+    }
+  }
+  return angles;
 }
 
 export function changeAtom(type, delta) {
@@ -189,14 +214,12 @@ export function renderAtomBuilder() {
 
   const s1 = Math.min(2, e);
   const s2 = Math.max(0, e - 2);
-  for (let i = 0; i < s1; i++) {
-    const a = (i * 2 * Math.PI) / s1 - Math.PI / 2;
+  getShellElectronAngles(s1, 65, 6, true).forEach((a) => {
     drawElectron(elecLayer, 160 + Math.cos(a) * 65, 135 + Math.sin(a) * 65);
-  }
-  for (let i = 0; i < s2; i++) {
-    const a = (i * 2 * Math.PI) / s2 - Math.PI / 2;
+  });
+  getShellElectronAngles(s2, 108, 6, false).forEach((a) => {
     drawElectron(elecLayer, 160 + Math.cos(a) * 108, 135 + Math.sin(a) * 108);
-  }
+  });
 
   const charge = p - e;
   const chargeEn = charge === 0 ? 'Neutral (0)' : (charge > 0 ? `+${charge} Cation` : `${charge} Anion`);
@@ -213,4 +236,3 @@ export function renderAtomBuilder() {
     ${stabilityBadge}
   `;
 }
-
