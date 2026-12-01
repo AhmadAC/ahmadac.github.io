@@ -1,5 +1,3 @@
-
-
 // submission-mixin.js
 
 import { triggerConfetti, formatDisplayString, cleanQuizTitle, hideFloatingTextPopup } from './utils.js?v=2.2';
@@ -284,6 +282,7 @@ export const SubmissionMixin = {
         
         if (!window.isOfflineMode) {
             this.elements.btnSavePic?.classList.remove("hidden");
+            this._preloadWatermarkImage();
         } else {
             this.elements.btnSavePic?.classList.add("hidden");
         }
@@ -432,8 +431,214 @@ export const SubmissionMixin = {
         }
     },
 
+    _preloadWatermarkImage() {
+        if (this._watermarkImg) return this._watermarkImg;
+        const watermark = new Image();
+        watermark.crossOrigin = "Anonymous";
+        watermark.src = "0_Quiz/media/coopersig.png";
+        this._watermarkImg = watermark;
+        return watermark;
+    },
+
+    _dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+        const binary = atob(parts[1]);
+        const len = binary.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+        return new Blob([bytes], { type: mime });
+    },
+
+    _isIOSLikeDevice() {
+        if (typeof navigator === 'undefined') return false;
+        return /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    },
+
+    _canShareResultFile(file) {
+        if (!file || typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+            return false;
+        }
+        if (typeof navigator.canShare === 'function') {
+            try {
+                return navigator.canShare({ files: [file] });
+            } catch (_) {
+                return false;
+            }
+        }
+        return true;
+    },
+
+    _triggerResultImageDownload() {
+        const info = this._renderedResultImage;
+        if (!info) return;
+
+        const link = document.createElement('a');
+        if ('download' in link) {
+            link.href = info.blobUrl || info.dataUrl;
+            link.download = info.filename;
+            link.rel = 'noopener';
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } else {
+            window.open(info.blobUrl || info.dataUrl, '_blank', 'noopener');
+        }
+    },
+
+    _triggerResultImageShare() {
+        const info = this._renderedResultImage;
+        if (!info || !info.file) return;
+
+        if (!this._canShareResultFile(info.file)) {
+            this._triggerResultImageDownload();
+            return;
+        }
+
+        try {
+            const sharePromise = navigator.share({
+                files: [info.file],
+                title: info.shareTitle,
+                text: info.shareText
+            });
+            if (sharePromise && typeof sharePromise.catch === 'function') {
+                sharePromise.catch((err) => {
+                    if (err && err.name === 'AbortError') {
+                        return;
+                    }
+                    console.warn("[DEBUG] Web Share failed, falling back to download:", err);
+                    this._triggerResultImageDownload();
+                });
+            }
+        } catch (err) {
+            if (!err || err.name !== 'AbortError') {
+                console.warn("[DEBUG] Synchronous Web Share error, falling back to download:", err);
+                this._triggerResultImageDownload();
+            }
+        }
+    },
+
+    _renderResultImagePreview(dataUrl, filename) {
+        if (this._renderedResultImage?.blobUrl) {
+            URL.revokeObjectURL(this._renderedResultImage.blobUrl);
+        }
+
+        const blob = this._dataUrlToBlob(dataUrl);
+        const blobUrl = URL.createObjectURL(blob);
+        let file = null;
+        try {
+            file = new File([blob], filename, { type: 'image/png' });
+        } catch (_) {
+            file = null;
+        }
+
+        const assignmentTitle = formatDisplayString(cleanQuizTitle(this.currentQuizName)).replace(/<[^>]+>/g, '');
+        this._renderedResultImage = {
+            dataUrl,
+            blob,
+            blobUrl,
+            file,
+            filename,
+            shareTitle: `${assignmentTitle} - Result`,
+            shareText: `${this.finalStudentName} (${this.finalStudentClass}) - ${this.finalScore}/${this.finalTotalPossible}`
+        };
+
+        const scrollArea = this.elements.scrollArea;
+        if (!scrollArea) return;
+
+        let imageBox = scrollArea.querySelector('.quiz-result-image-box');
+        if (!imageBox) {
+            imageBox = document.createElement('div');
+            imageBox.className = 'quiz-result-image-box';
+            if (this.elements.resultBox && this.elements.resultBox.parentNode === scrollArea) {
+                this.elements.resultBox.insertAdjacentElement('afterend', imageBox);
+            } else {
+                scrollArea.appendChild(imageBox);
+            }
+        }
+
+        imageBox.innerHTML = '';
+        imageBox.classList.remove('hidden');
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'result-image-title';
+        titleEl.innerText = 'Result Picture';
+        imageBox.appendChild(titleEl);
+
+        const canShare = this._canShareResultFile(file);
+        const isIOS = this._isIOSLikeDevice();
+
+        const img = document.createElement('img');
+        img.className = 'quiz-result-preview-img';
+        img.src = dataUrl;
+        img.alt = `${this.finalStudentClass} ${this.finalStudentName} Result`;
+        img.title = (isIOS && canShare)
+            ? 'Tap to Share or Save to Photos'
+            : 'Click to Download Result Picture';
+
+        img.addEventListener('click', () => {
+            if (isIOS && canShare) {
+                this._triggerResultImageShare();
+            } else {
+                this._triggerResultImageDownload();
+            }
+        });
+        imageBox.appendChild(img);
+
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'result-image-actions';
+
+        const downloadBtn = document.createElement('button');
+        downloadBtn.type = 'button';
+        downloadBtn.className = 'btn-primary btn-result-img-action';
+        downloadBtn.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download</span>
+        `;
+        downloadBtn.addEventListener('click', () => this._triggerResultImageDownload());
+        actionsRow.appendChild(downloadBtn);
+
+        if (canShare) {
+            const shareBtn = document.createElement('button');
+            shareBtn.type = 'button';
+            shareBtn.className = 'btn-secondary btn-result-img-action';
+            shareBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span>Share / Save</span>
+            `;
+            shareBtn.addEventListener('click', () => this._triggerResultImageShare());
+            actionsRow.appendChild(shareBtn);
+        }
+
+        imageBox.appendChild(actionsRow);
+
+        const hintEl = document.createElement('p');
+        hintEl.className = 'result-image-hint';
+        hintEl.innerText = isIOS
+            ? 'Tap the picture or "Share / Save" to save to Photos or share. You can also press and hold the picture and choose "Save to Photos".'
+            : 'Click the picture or "Download" to save it, or use "Share / Save" if supported by your browser.';
+        imageBox.appendChild(hintEl);
+
+        requestAnimationFrame(() => {
+            scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' });
+        });
+    },
+
     saveResultAsImage() {
-        if (!this.finalStudentName || !this.finalStudentClass) {
+        if (!this.finalStudentName || !this.finalStudentClass || this._isRenderingResultImage) {
             return;
         }
         
@@ -443,64 +648,106 @@ export const SubmissionMixin = {
             { label: "Name", value: this.finalStudentName },
             { label: "Score", value: `${this.finalScore} / ${this.finalTotalPossible}` }
         ];
-        
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const font = "bold 22px sans-serif", rh = 50, pad = 20, bw = 2;
-        ctx.font = font;
-        
-        let lw = Math.max(...data.map(d => ctx.measureText(d.label).width));
-        let vw = Math.max(...data.map(d => ctx.measureText(d.value).width));
-        const cw1 = lw + pad * 2, cw2 = vw + pad * 2;
-        canvas.width = cw1 + cw2; 
-        canvas.height = rh * data.length;
-        
-        ctx.fillStyle = "#ffffff"; 
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        data.forEach((row, i) => {
-            const y = i * rh;
-            ctx.fillStyle = "#e1f0fa"; ctx.fillRect(0, y, cw1, rh);
-            ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillStyle = "#005a9e"; ctx.fillText(row.label, cw1 / 2, y + rh / 2);
-            ctx.fillStyle = "#2d3b45"; ctx.fillText(row.value, cw1 + cw2 / 2, y + rh / 2);
-        });
-        
-        ctx.strokeStyle = "#999"; ctx.lineWidth = bw;
-        ctx.beginPath(); ctx.moveTo(cw1, 0); ctx.lineTo(cw1, canvas.height); ctx.stroke();
-        for (let i = 1; i < data.length; i++) {
-            ctx.beginPath(); ctx.moveTo(0, i * rh); ctx.lineTo(canvas.width, i * rh); ctx.stroke();
+
+        const filename = `${this.finalStudentClass}_${this.finalStudentName.replace(/[^a-z0-9]/gi, '_')}_${this.currentQuizName.replace(/[^a-z0-9]/gi, '_')}.png`;
+
+        const buildBaseCanvas = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const font = "bold 22px sans-serif", rh = 50, pad = 20, bw = 2;
+            ctx.font = font;
+
+            const lw = Math.max(...data.map(d => ctx.measureText(d.label).width));
+            const vw = Math.max(...data.map(d => ctx.measureText(d.value).width));
+            const cw1 = lw + pad * 2, cw2 = vw + pad * 2;
+            canvas.width = cw1 + cw2;
+            canvas.height = rh * data.length;
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            data.forEach((row, i) => {
+                const y = i * rh;
+                ctx.fillStyle = "#e1f0fa";
+                ctx.fillRect(0, y, cw1, rh);
+                ctx.font = font;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = "#005a9e";
+                ctx.fillText(row.label, cw1 / 2, y + rh / 2);
+                ctx.fillStyle = "#2d3b45";
+                ctx.fillText(row.value, cw1 + cw2 / 2, y + rh / 2);
+            });
+
+            ctx.strokeStyle = "#999";
+            ctx.lineWidth = bw;
+            ctx.beginPath();
+            ctx.moveTo(cw1, 0);
+            ctx.lineTo(cw1, canvas.height);
+            ctx.stroke();
+            for (let i = 1; i < data.length; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * rh);
+                ctx.lineTo(canvas.width, i * rh);
+                ctx.stroke();
+            }
+            ctx.strokeRect(bw / 2, bw / 2, canvas.width - bw, canvas.height - bw);
+            return canvas;
+        };
+
+        const finalizeImage = (watermarkImg) => {
+            this._isRenderingResultImage = false;
+            const canvas = buildBaseCanvas();
+            if (watermarkImg && watermarkImg.naturalWidth > 0) {
+                const ctx = canvas.getContext('2d');
+                ctx.globalAlpha = 0.2;
+                const scale = Math.min(canvas.width / watermarkImg.width, canvas.height / watermarkImg.height) * 0.9;
+                const newW = watermarkImg.width * scale;
+                const newH = watermarkImg.height * scale;
+                const dx = (canvas.width - newW) / 2;
+                const dy = (canvas.height - newH) / 2;
+                ctx.drawImage(watermarkImg, dx, dy, newW, newH);
+                ctx.globalAlpha = 1.0;
+            }
+
+            let dataUrl;
+            try {
+                dataUrl = canvas.toDataURL('image/png');
+            } catch (err) {
+                console.warn("[DEBUG] Canvas export failed with watermark, retrying without watermark:", err);
+                const cleanCanvas = buildBaseCanvas();
+                dataUrl = cleanCanvas.toDataURL('image/png');
+            }
+
+            this._renderResultImagePreview(dataUrl, filename);
+            this._triggerResultImageDownload();
+        };
+
+        const watermark = this._preloadWatermarkImage();
+
+        if (watermark.complete) {
+            if (watermark.naturalWidth > 0) {
+                finalizeImage(watermark);
+            } else {
+                console.warn("[DEBUG] Watermark not found at 0_Quiz/media/coopersig.png, rendering image without it.");
+                finalizeImage(null);
+            }
+            return;
         }
-        ctx.strokeRect(bw/2, bw/2, canvas.width-bw, canvas.height-bw);
-        
-        const executeDownload = () => {
-            const link = document.createElement('a');
-            link.download = `${this.finalStudentClass}_${this.finalStudentName.replace(/[^a-z0-9]/gi, '_')}_${this.currentQuizName.replace(/[^a-z0-9]/gi, '_')}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        };
 
-        const watermark = new Image();
-        watermark.crossOrigin = "Anonymous"; 
-        watermark.src = "0_Quiz/media/coopersig.png"; 
-
-        watermark.onload = () => {
-            ctx.globalAlpha = 0.2; 
-            const scale = Math.min(canvas.width / watermark.width, canvas.height / watermark.height) * 0.9;
-            const newW = watermark.width * scale;
-            const newH = watermark.height * scale;
-            const dx = (canvas.width - newW) / 2;
-            const dy = (canvas.height - newH) / 2;
-            
-            ctx.drawImage(watermark, dx, dy, newW, newH);
-            ctx.globalAlpha = 1.0; 
-            executeDownload();
+        this._isRenderingResultImage = true;
+        const onLoaded = () => {
+            watermark.removeEventListener('load', onLoaded);
+            watermark.removeEventListener('error', onErrored);
+            finalizeImage(watermark);
         };
-
-        watermark.onerror = () => {
-            console.warn("[DEBUG] Watermark not found at 0_Quiz/media/coopersig.png, downloading image without it.");
-            executeDownload(); 
+        const onErrored = () => {
+            watermark.removeEventListener('load', onLoaded);
+            watermark.removeEventListener('error', onErrored);
+            console.warn("[DEBUG] Watermark not found at 0_Quiz/media/coopersig.png, rendering image without it.");
+            finalizeImage(null);
         };
+        watermark.addEventListener('load', onLoaded);
+        watermark.addEventListener('error', onErrored);
     }
 };
-

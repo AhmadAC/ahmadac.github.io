@@ -69,6 +69,13 @@ export const QuizRendererMixin = {
         this.elements.quizScoreLbl?.classList.add("hidden");
         
         this.elements.resultBox?.classList.add("hidden");
+        if (this._renderedResultImage?.blobUrl) {
+            URL.revokeObjectURL(this._renderedResultImage.blobUrl);
+        }
+        this._renderedResultImage = null;
+        this._isRenderingResultImage = false;
+        this.elements.scrollArea?.querySelector('.quiz-result-image-box')?.remove();
+
         this.elements.btnSubmit?.classList.remove("hidden");
         if (this.elements.btnSubmit) this.elements.btnSubmit.disabled = false;
         this.elements.btnRedo?.classList.add("hidden");
