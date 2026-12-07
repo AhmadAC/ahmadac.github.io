@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAM Room Safety Rules | STEAM 教室安全守则</title>
+    <style>
+        :root {
+            --red: #d32f2f;
+            --blue: #1976d2;
+            --green: #2e7d32;
+            --amber: #f57f17;
+            --purple: #7b1fa2;
+            --dark: #212529;
+            --gray-bg: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-bg);
+            color: var(--dark);
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            background: #fff;
+            padding: 24px 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            border-bottom: 6px solid var(--red);
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #475569;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .priority-banner {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            font-weight: 800;
+            padding: 8px 24px;
+            border-radius: 999px;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border: 2px solid var(--card-border);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        /* SVG Box Styling */
+        .svg-box {
+            flex-shrink: 0;
+            width: 130px;
+            height: 130px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+        }
+
+        .svg-box svg {
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Content Text */
+        .content {
+            flex-grow: 1;
+        }
+
+        .rule-en {
+            font-size: 1.05rem;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .rule-zh {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .rule-zh:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Color Coding Utility Classes */
+        .c-red { color: var(--red); font-weight: 800; }
+        .c-blue { color: var(--blue); font-weight: 800; }
+        .c-green { color: var(--green); font-weight: 800; }
+        .c-amber { color: var(--amber); font-weight: 800; }
+        .c-purple { color: var(--purple); font-weight: 800; }
+
+        /* Danger / Penalty Banner */
+        .warning-footer {
+            margin-top: 24px;
+            background: #fff5f5;
+            border: 2px dashed var(--red);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .warning-footer .svg-box {
+            background: #ffe3e3;
+            width: 90px;
+            height: 90px;
+        }
+
+        .warning-footer .svg-box svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .warning-text h3 {
+            color: var(--red);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .warning-text p {
+            font-size: 0.95rem;
+            color: #7f1d1d;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .warning-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+            .card { flex-direction: column; text-align: center; }
+            .warning-footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>STEAM Classroom Safety Rules</h1>
+        <div class="subtitle">STEAM 教室安全守则</div>
+        <div class="priority-banner">
+            SAFETY IS THE PRIORITY | 安全第一
+        </div>
+    </header>
+
+    <div class="grid">
+        <!-- 1. GLOVES -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Safety Glove SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#eff6ff" stroke="#3b82f6" stroke-width="4"/>
+                    <path d="M38 78 V52 C38 48 34 48 34 44 C34 40 37 38 40 42 L42 46 V30 C42 27 46 27 46 30 V46 M46 30 V26 C46 23 50 23 50 26 V46 M50 28 V24 C50 21 54 21 54 24 V46 M54 32 C54 29 58 29 58 32 V54 C58 64 68 62 68 78 Z" 
+                          fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="37" y="74" width="32" height="7" rx="3" fill="#1d4ed8"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en">Must <span class="c-blue">WEAR GLOVES</span> near or using glue guns.</p>
+                <p class="rule-zh">在使用或靠近热熔胶枪时，必须<span class="c-blue">佩戴手套</span>。</p>
+                <p class="rule-en">Keep your hands <span class="c-green">SAFE</span> from <span class="c-red">BURNS</span> or <span class="c-red">CUTS</span>.</p>
+                <p class="rule-zh">保护双手<span class="c-green">安全</span>，防止<span class="c-red">烫伤</span>或<span class="c-red">割伤</span>。</p>
+            </div>
+        </div>
+
+        <!-- 2. NO BURNS -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Burn Hazard Warning SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#fef2f2" stroke="#ef4444" stroke-width="4"/>
+                    <path d="M50 18 L82 72 H18 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M50 38 C54 45 60 48 60 55 C60 63 55 67 50 67 C45 67 40 63 40 55 C40 50 44 47 47 42 C48 47 50 48 50 48 C50 44 48 40 50 38 Z" fill="#dc2626"/>
+                    <line x1="26" y1="26" x2="74" y2="74" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-red">DO NOT BURN</span> yourself or others.</p>
+                <p class="rule-zh"><span class="c-red">严防烫伤</span>，绝不可烫到自己或他人。</p>
+                <p class="rule-en">Hot glue gun tips are <span class="c-red">EXTREMELY HOT</span>.</p>
+                <p class="rule-zh">胶枪枪头<span class="c-red">温度极高</span>，请小心操作。</p>
+            </div>
+        </div>
+
+        <!-- 3. UNPLUG ELECTRICAL -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Unplug Cable SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#fefce8" stroke="#ca8a04" stroke-width="4"/>
+                    <rect x="14" y="32" width="22" height="36" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                    <line x1="20" y1="44" x2="20" y2="56" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="27" y1="44" x2="27" y2="56" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="52" y="38" width="22" height="24" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+                    <line x1="42" y1="44" x2="52" y2="44" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="42" y1="56" x2="52" y2="56" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M74 50 C86 50 84 64 92 64" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M54 26 L66 26 M66 26 L60 21 M66 26 L60 31" stroke="#ca8a04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-amber">UNPLUG</span> cable from wall socket when not in use.</p>
+                <p class="rule-zh">不使用时，必须将插头从墙上插座<span class="c-amber">拔出断电</span>。</p>
+                <p class="rule-en">Use all electrical gear with <span class="c-blue">CARE</span>.</p>
+                <p class="rule-zh"><span class="c-blue">安全用电</span>，轻拿轻放电线与电器。</p>
+            </div>
+        </div>
+
+        <!-- 4. NO WASTE -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Glue Sticks SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#f0fdf4" stroke="#16a34a" stroke-width="4"/>
+                    <rect x="28" y="36" width="12" height="42" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <rect x="44" y="24" width="12" height="54" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                    <rect x="60" y="32" width="12" height="46" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="72" cy="30" r="14" fill="#22c55e"/>
+                    <path d="M66 30 L70 34 L78 24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-green">DO NOT PLAY</span> with glue sticks.</p>
+                <p class="rule-zh"><span class="c-green">严禁玩耍</span>胶棒，禁止折断或乱扔。</p>
+                <p class="rule-en"><span class="c-green">DO NOT WASTE</span> class resources.</p>
+                <p class="rule-zh">节约材料，<span class="c-green">严禁浪费</span>任何工具资源。</p>
+            </div>
+        </div>
+
+        <!-- 5. CUTTING SAFETY -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Direction Arrow Away from Body SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#eff6ff" stroke="#2563eb" stroke-width="4"/>
+                    <circle cx="50" cy="78" r="10" fill="#64748b"/>
+                    <path d="M50 56 V24" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M42 32 L50 22 L58 32" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M36 46 L46 40 M64 46 L54 40" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-blue">CUT AWAY</span> from yourself and others.</p>
+                <p class="rule-zh">剪刀与美工刀<span class="c-blue">朝外剪切</span>，绝对不要对向身体。</p>
+                <p class="rule-en"><span class="c-red">NEVER CUT</span> towards your body.</p>
+                <p class="rule-zh">刀口<span class="c-red">严禁朝向</span>自己或身边的同学。</p>
+            </div>
+        </div>
+
+        <!-- 6. PASSING TOOLS SAFELY -->
+        <div class="card">
+            <div class="svg-box">
+                <!-- Clean Scissor Handle Hand-over SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#fef2f2" stroke="#ef4444" stroke-width="4"/>
+                    <path d="M25 45 L54 45" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M25 55 L54 55" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="65" cy="42" r="9" fill="none" stroke="#2563eb" stroke-width="4"/>
+                    <circle cx="65" cy="58" r="9" fill="none" stroke="#2563eb" stroke-width="4"/>
+                    <path d="M65 24 L82 24 M82 24 L76 18 M82 24 L76 30" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-red">NEVER THROW</span> scissors or knives!</p>
+                <p class="rule-zh"><span class="c-red">严禁投掷</span>或抛递剪刀、刀具！</p>
+                <p class="rule-en">Pass by the <span class="c-blue">HANDLE</span> or put on desk.</p>
+                <p class="rule-zh">递交时将<span class="c-blue">刀柄朝向对方</span>，或直接平放在桌上。</p>
+            </div>
+        </div>
+
+        <!-- 7. NO VANDALISM (FULL WIDTH) -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <div class="svg-box">
+                <!-- Clean Protected Desk & Equipment SVG -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#faf5ff" stroke="#7b1fa2" stroke-width="4"/>
+                    <!-- Desk Top -->
+                    <rect x="22" y="52" width="56" height="6" rx="2" fill="#64748b"/>
+                    <!-- Desk Protective Mat/Cover Layer -->
+                    <rect x="26" y="48" width="48" height="4" rx="1" fill="#38bdf8"/>
+                    <!-- Desk Legs -->
+                    <line x1="28" y1="58" x2="28" y2="76" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="72" y1="58" x2="72" y2="76" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Shield Icon above -->
+                    <path d="M50 20 L66 26 V38 C66 48 50 54 50 54 C50 54 34 48 34 38 V26 Z" fill="#7b1fa2"/>
+                    <path d="M44 36 L48 40 L56 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="content">
+                <p class="rule-en"><span class="c-red">DO NOT VANDALISE</span> school property.</p>
+                <p class="rule-zh"><span class="c-red">严禁故意破坏</span>学校公物与实验器材。</p>
+                <p class="rule-en"><span class="c-purple">PROTECT</span> table covers (cardboard, plastic, paper), glue guns, knives, and scissors.</p>
+                <p class="rule-zh"><span class="c-purple">爱护设备</span>，严禁蓄意损坏桌面保护层（硬纸板、塑料垫、防护纸等）、热熔胶枪、剪刀与美工刀。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Violation Rule Warning -->
+    <div class="warning-footer">
+        <div class="svg-box">
+            <!-- Prohibited / Ban SVG -->
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="26" stroke="#dc2626" stroke-width="5" fill="none"/>
+                <line x1="12" y1="12" x2="48" y2="48" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="warning-text">
+            <h3>VIOLATION NOTICE | 违规处罚公告</h3>
+            <p>Students who break these rules frequently may be <strong><span class="c-red">BANNED</span></strong> from using or standing near the hot glue station <strong><span class="c-red">FOR AN EXTENDED PERIOD OF TIME</span></strong>.</p>
+            <p>凡屡次违反上述安全守则的学生，将被<strong><span class="c-red">长期禁止使用</span></strong>热熔胶枪，并<strong><span class="c-red">长期不得靠近</span></strong>热熔胶工作台区域。</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
