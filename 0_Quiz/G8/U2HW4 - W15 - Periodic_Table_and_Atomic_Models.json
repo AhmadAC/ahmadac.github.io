@@ -1,0 +1,268 @@
+[
+    {
+        "question_name": "Question 1",
+        "question number": 1,
+        "question_type": "atom_builder_question",
+        "type": "atom_builder_question",
+        "points": 1.0,
+        "points_possible": 1.0,
+        "question text": "Build a Lithium Atom (Atomic Number = 3, Mass Number = 7). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "question_text": "Build a Lithium Atom (Atomic Number = 3, Mass Number = 7). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "target_element": "Li",
+        "atomic_number": 3,
+        "mass_number": 7,
+        "protons": 3,
+        "neutrons": 4,
+        "shell1": 2,
+        "shell2": 1,
+        "config": "(2, 1)",
+        "answers": [
+            {
+                "answer_text": "b64:TGk=",
+                "text": "b64:TGk=",
+                "weight": "b64:MTAw"
+            }
+        ]
+    },
+    {
+        "question_name": "Question 2",
+        "question number": 2,
+        "question_type": "atom_builder_question",
+        "type": "atom_builder_question",
+        "points": 1.0,
+        "points_possible": 1.0,
+        "question text": "Build a Hydrogen Atom (Atomic Number = 1, Mass Number = 1). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "question_text": "Build a Hydrogen Atom (Atomic Number = 1, Mass Number = 1). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "target_element": "H",
+        "atomic_number": 1,
+        "mass_number": 1,
+        "protons": 1,
+        "neutrons": 0,
+        "shell1": 1,
+        "shell2": 0,
+        "config": "(1)",
+        "answers": [
+            {
+                "answer_text": "b64:SA==",
+                "text": "b64:SA==",
+                "weight": "b64:MTAw"
+            }
+        ]
+    },
+    {
+        "question_name": "Question 3",
+        "question number": 3,
+        "question_type": "atom_builder_question",
+        "type": "atom_builder_question",
+        "points": 1.0,
+        "points_possible": 1.0,
+        "question text": "Build a Helium Atom (Atomic Number = 2, Mass Number = 4). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "question_text": "Build a Helium Atom (Atomic Number = 2, Mass Number = 4). You must complete all parts of this atom builder correctly BEFORE you can submit the quiz!",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "target_element": "He",
+        "atomic_number": 2,
+        "mass_number": 4,
+        "protons": 2,
+        "neutrons": 2,
+        "shell1": 2,
+        "shell2": 0,
+        "config": "(2)",
+        "answers": [
+            {
+                "answer_text": "b64:SGU=",
+                "text": "b64:SGU=",
+                "weight": "b64:MTAw"
+            }
+        ]
+    },
+    {
+        "url": "",
+        "question number": "Q4",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Sodium (Na) in Group 1 with 1 valence electron?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSIxIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSIyIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSIzIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSI1Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSI3Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5hIiB2YWxlbmNlPSI4Ij48L2xld2lzLXN0cnVjdHVyZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q5",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Magnesium (Mg) in Group 2 with 2 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSIxIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSIyIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSIzIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSI0Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSI2Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik1nIiB2YWxlbmNlPSI4Ij48L2xld2lzLXN0cnVjdHVyZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q6",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Aluminum (Al) in Group 13 with 3 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSIxIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSIyIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSIzIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSI0Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSI1Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkFsIiB2YWxlbmNlPSI3Ij48L2xld2lzLXN0cnVjdHVyZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q7",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Carbon (C) in Group 14 with 4 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjEiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjIiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjMiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjQiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjUiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkMiIHZhbGVuY2U9IjYiPjwvbGV3aXMtc3RydWN0dXJlPg=="
+    },
+    {
+        "url": "",
+        "question number": "Q8",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Oxygen (O) in Group 16 with 6 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjIiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjMiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjQiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjUiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjYiPjwvbGV3aXMtc3RydWN0dXJlPg==",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik8iIHZhbGVuY2U9IjgiPjwvbGV3aXMtc3RydWN0dXJlPg=="
+    },
+    {
+        "url": "",
+        "question number": "Q9",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Chlorine (Cl) in Group 17 with 7 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSIxIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSIzIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSI1Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSI2Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSI3Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9IkNsIiB2YWxlbmNlPSI4Ij48L2xld2lzLXN0cnVjdHVyZT4="
+    },
+    {
+        "url": "",
+        "question number": "Q10",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Ni4w",
+        "question text": "Which Lewis dot diagram correctly represents neutral Neon (Ne) in Group 18 with 8 valence electrons?",
+        "a": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSIyIj48L2xld2lzLXN0cnVjdHVyZT4=",
+        "b": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSI0Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "c": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSI1Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "d": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSI2Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "e": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSI3Ij48L2xld2lzLXN0cnVjdHVyZT4=",
+        "f": "b64:PGxld2lzLXN0cnVjdHVyZSBzeW1ib2w9Ik5lIiB2YWxlbmNlPSI4Ij48L2xld2lzLXN0cnVjdHVyZT4="
+    },
+    {
+        "quiz_metadata": {
+            "randomize_questions": false,
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW4 - W15 - Periodic_Table_and_Atomic_Models_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW4 - W15 - Periodic_Table_and_Atomic_Models_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

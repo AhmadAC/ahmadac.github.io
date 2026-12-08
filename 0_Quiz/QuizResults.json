@@ -194,5 +194,19 @@
                 ]
             }
         }
+    },
+    "G8C": {
+        "test": {
+            "U2HW4 - W15 - Periodic_Table_and_Atomic_Models": {
+                "best": 10,
+                "attempts": [
+                    {
+                        "s": 10,
+                        "t": 10,
+                        "ts": "2026-12-08T10:02:04.880507"
+                    }
+                ]
+            }
+        }
     }
 }

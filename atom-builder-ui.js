@@ -25,59 +25,68 @@ export function setupAtomBuilderUI(container, q, idx) {
     ).trim();
 
     const hasShell2 = targetShell2 > 0;
-    const numLabelsExpected = 3 + (hasShell2 ? 2 : 1); // Protons, Neutrons, Electrons + Shell 1 (+ Shell 2 if present)
+    const numLabelsExpected = 3 + (hasShell2 ? 2 : 1);
 
-    // Build nucleus slot layout dynamically to fit target protons and neutrons perfectly
+    // Build nucleus slot layout: protons separated with neutrons in-between
     const totalNucleons = targetProtons + targetNeutrons;
     const nucleusSlots = [];
-    const nucleonTypes = [];
-    for (let p = 0; p < targetProtons; p++) nucleonTypes.push('proton');
-    for (let n = 0; n < targetNeutrons; n++) nucleonTypes.push('neutron');
-    // Alternate proton/neutron placement in the nucleus
-    nucleonTypes.sort((a, b) => (a === 'proton' ? -1 : 1) * (Math.random() > 0.5 ? 1 : -1));
 
     if (totalNucleons === 1) {
-        nucleusSlots.push({ accept: nucleonTypes[0] || 'proton', left: 39, top: 39 });
+        nucleusSlots.push({ accept: targetProtons > 0 ? 'proton' : 'neutron', left: 39, top: 39 });
     } else if (totalNucleons === 2) {
-        nucleusSlots.push({ accept: nucleonTypes[0], left: 26, top: 39 });
-        nucleusSlots.push({ accept: nucleonTypes[1], left: 52, top: 39 });
+        nucleusSlots.push({ accept: 'proton', left: 26, top: 39 });
+        nucleusSlots.push({ accept: targetNeutrons > 0 ? 'neutron' : 'proton', left: 52, top: 39 });
     } else if (totalNucleons === 3) {
-        nucleusSlots.push({ accept: nucleonTypes[0], left: 39, top: 24 });
-        nucleusSlots.push({ accept: nucleonTypes[1], left: 24, top: 52 });
-        nucleusSlots.push({ accept: nucleonTypes[2], left: 54, top: 52 });
+        nucleusSlots.push({ accept: 'proton', left: 39, top: 22 });
+        nucleusSlots.push({ accept: 'neutron', left: 22, top: 52 });
+        nucleusSlots.push({ accept: 'proton', left: 56, top: 52 });
     } else if (totalNucleons === 4) {
-        nucleusSlots.push({ accept: nucleonTypes[0], left: 25, top: 25 });
-        nucleusSlots.push({ accept: nucleonTypes[1], left: 53, top: 25 });
-        nucleusSlots.push({ accept: nucleonTypes[2], left: 25, top: 53 });
-        nucleusSlots.push({ accept: nucleonTypes[3], left: 53, top: 53 });
+        // Diamond configuration for Helium-4: Protons Top & Bottom, Neutrons Right & Left
+        nucleusSlots.push({ accept: 'proton',  left: 39, top: 15 }); // Top (Proton)
+        nucleusSlots.push({ accept: 'neutron', left: 63, top: 39 }); // Right (Neutron)
+        nucleusSlots.push({ accept: 'proton',  left: 39, top: 63 }); // Bottom (Proton)
+        nucleusSlots.push({ accept: 'neutron', left: 15, top: 39 }); // Left (Neutron)
+    } else if (totalNucleons === 7) {
+        // Lithium-7: 1 center neutron + 6 outer ring slots alternating P-N-P-N-P-N
+        nucleusSlots.push({ accept: 'neutron', left: 39, top: 39 }); // Center (Neutron)
+        const ringSlots = [
+            { accept: 'proton',  left: 39, top: 15 }, // Top (0 deg)
+            { accept: 'neutron', left: 60, top: 27 }, // Top-Right (60 deg)
+            { accept: 'proton',  left: 60, top: 51 }, // Bottom-Right (120 deg)
+            { accept: 'neutron', left: 39, top: 63 }, // Bottom (180 deg)
+            { accept: 'proton',  left: 18, top: 51 }, // Bottom-Left (240 deg)
+            { accept: 'neutron', left: 18, top: 27 }  // Top-Left (300 deg)
+        ];
+        ringSlots.forEach(s => nucleusSlots.push(s));
     } else {
-        // Standard central pack
+        // General fallback: alternate slots
         const positions = [
-            { left: 38, top: 38 },
-            { left: 38, top: 14 },
-            { left: 59, top: 26 },
-            { left: 59, top: 50 },
-            { left: 38, top: 62 },
-            { left: 17, top: 50 },
-            { left: 17, top: 26 },
+            { left: 39, top: 39 },
+            { left: 39, top: 15 },
+            { left: 60, top: 27 },
+            { left: 60, top: 51 },
+            { left: 39, top: 63 },
+            { left: 18, top: 51 },
+            { left: 18, top: 27 },
             { left: 22, top: 16 },
-            { left: 54, top: 16 },
-            { left: 54, top: 60 },
+            { left: 56, top: 16 },
+            { left: 56, top: 60 },
             { left: 22, top: 60 }
         ];
         for (let i = 0; i < totalNucleons; i++) {
-            const pos = positions[i] || { left: 38 + ((i % 3) - 1) * 20, top: 38 + (Math.floor(i / 3) - 1) * 20 };
-            nucleusSlots.push({ accept: nucleonTypes[i] || (i % 2 === 0 ? 'proton' : 'neutron'), left: pos.left, top: pos.top });
+            const pos = positions[i] || { left: 39 + ((i % 3) - 1) * 20, top: 39 + (Math.floor(i / 3) - 1) * 20 };
+            const acceptType = (i % 2 === 0) ? (targetProtons > 0 ? 'proton' : 'neutron') : 'neutron';
+            nucleusSlots.push({ accept: acceptType, left: pos.left, top: pos.top });
         }
     }
 
-    // Build Shell 1 slots (2 positions: North & South)
+    // Shell 1 slots (North & South)
     const shell1Slots = [
         { left: 246, top: 91 },
         { left: 246, top: 261 }
     ];
 
-    // Build Shell 2 slots (up to 8 positions)
+    // Shell 2 slots (up to 8 positions)
     const shell2Slots = [
         { left: 246, top: 26 },
         { left: 246, top: 326 },
@@ -89,7 +98,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         { left: 352, top: 282 }
     ];
 
-    // Create widget wrapper
     const widgetWrapper = document.createElement('div');
     widgetWrapper.className = 'atom-builder-widget-wrapper';
 
@@ -252,11 +260,7 @@ export function setupAtomBuilderUI(container, q, idx) {
 
     const elementsList = [
         "H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca",
-        "Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr","Rb","Sr","Y","Zr",
-        "Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd","In","Sn","Sb","Te","I","Xe","Cs","Ba","La","Ce","Pr","Nd",
-        "Pm","Sm","Eu","Gd","Tb","Dy","Ho","Er","Tm","Yb","Lu","Hf","Ta","W","Re","Os","Ir","Pt","Au","Hg",
-        "Tl","Pb","Bi","Po","At","Rn","Fr","Ra","Ac","Th","Pa","U","Np","Pu","Am","Cm","Bk","Cf","Es","Fm",
-        "Md","No","Lr","Rf","Db","Sg","Bh","Hs","Mt","Ds","Rg","Cn","Nh","Fl","Mc","Lv","Ts","Og"
+        "Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr","Rb","Sr","Y","Zr"
     ];
 
     const deselectAll = () => {
@@ -297,7 +301,6 @@ export function setupAtomBuilderUI(container, q, idx) {
         lBank.appendChild(el);
     });
 
-    // Populate Symbol Options with correct target element and random distractors
     const symContainer = widgetWrapper.querySelector('.ab-symbol-options');
     let symOpts = [{ z: atomicNumber, a: massNumber, sym: targetElement }];
 
