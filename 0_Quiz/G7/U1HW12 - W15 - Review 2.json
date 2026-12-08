@@ -1,0 +1,226 @@
+[
+    {
+        "quiz_metadata": {
+            "title": "Unit 1 Review - Scientific Method & Identifying Variables",
+            "info_content": "<b>Unit 1 Comprehensive Review Quiz:</b> Test your knowledge of scientific variables, hypotheses, experimental design, and data interpretation.<br><b>Offline Paper HW: </b><a href=\"media/U1HW12 - W15 - Review 2_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U1HW12 - W15 - Review 2_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "url": "",
+        "question number": "Q1",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "A student tests how ramp height affects how far a toy car travels across the floor. The ramp is set to heights of 8 cm, 16 cm, 24 cm, and 32 cm. What is the independent variable in this experiment?",
+        "a": "b64:UmFtcCBoZWlnaHQgKGNtKQ==",
+        "b": "b64:RGlzdGFuY2UgdHJhdmVsZWQgYnkgdGhlIHRveSBjYXIgKGNtKQ==",
+        "c": "b64:TWFzcyBvZiB0aGUgdG95IGNhcg==",
+        "d": "b64:U3VyZmFjZSB0ZXh0dXJlIG9mIHRoZSBmbG9vcg==",
+        "e": "b64:QnJhbmQgb2YgdGhlIG1vZGVsIGNhcg==",
+        "f": "b64:QW5nbGUgb2YgdGhlIHdhbGw="
+    },
+    {
+        "url": "",
+        "question number": "Q2",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "In an aerodynamics test, five parachutes with canopy areas of 150 cm², 300 cm², 450 cm², 600 cm², and 750 cm² are dropped from a height of 3.0 meters. What is the dependent variable?",
+        "a": "b64:Q2Fub3B5IHN1cmZhY2UgYXJlYSAoY23Csik=",
+        "b": "b64:RmFsbCB0aW1lIChzZWNvbmRzKQ==",
+        "c": "b64:RHJvcCBlbGV2YXRpb24gKDMuMCBtZXRlcnMp",
+        "d": "b64:TWFzcyBvZiB0aGUgYXR0YWNoZWQgd2FzaGVy",
+        "e": "b64:Q29sb3Igb2YgdGhlIHBhcmFjaHV0ZSBjYW5vcHk=",
+        "f": "b64:TGVuZ3RoIG9mIHRoZSBzdXNwZW5zaW9uIHN0cmluZ3M="
+    },
+    {
+        "url": "",
+        "question number": "Q3",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Ni4w",
+        "question text": "If a plant receives more liquid fertilizer each week, then it will produce a greater number of tomatoes:",
+        "a": "b64:ZGVwZW5kZW50OyB0aGUgZmVydGlsaXplciwgaW5kZXBlbmRlbnQ7IHRoZSBwbGFudA==",
+        "b": "b64:ZGVwZW5kZW50OyBzb2lsIHR5cGUsIGluZGVwZW5kZW50OyBhbW91bnQgb2Ygd2F0ZXI=",
+        "c": "b64:ZGVwZW5kZW50OyBhbW91bnQgb2YgbGlxdWlkIGZlcnRpbGl6ZXIgKG1ML3dlZWspLCBpbmRlcGVuZGVudDsgbnVtYmVyIG9mIHRvbWF0b2VzIHByb2R1Y2Vk",
+        "d": "b64:ZGVwZW5kZW50OyBwbGFudCBzcGVjaWVzLCBpbmRlcGVuZGVudDsgc3VubGlnaHQgZXhwb3N1cmU=",
+        "e": "b64:ZGVwZW5kZW50OyB0aGUgdG9tYXRvZXMsIGluZGVwZW5kZW50OyB0aGUgc29pbA==",
+        "f": "b64:ZGVwZW5kZW50OyBudW1iZXIgb2YgdG9tYXRvZXMgcHJvZHVjZWQsIGluZGVwZW5kZW50OyBhbW91bnQgb2YgbGlxdWlkIGZlcnRpbGl6ZXIgKG1ML3dlZWsp"
+    },
+    {
+        "url": "",
+        "question number": "Q4",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "Why must a scientist keep controlled variables (constants) the same across all experimental trials?",
+        "a": "b64:VG8gZ3VhcmFudGVlIHRoYXQgdGhlIGh5cG90aGVzaXMgaXMgYWx3YXlzIHByb3ZlbiBjb3JyZWN0Lg==",
+        "b": "b64:VG8gY2hhbmdlIHNldmVyYWwgZmFjdG9ycyBhdCBvbmNlIHNvIHRoZSB0ZXN0IGZpbmlzaGVzIGZhc3Rlci4=",
+        "c": "b64:VG8gZW5zdXJlIGEgZmFpciB0ZXN0IHNvIG9ubHkgdGhlIGluZGVwZW5kZW50IHZhcmlhYmxlIGNhdXNlcyB0aGUgb2JzZXJ2ZWQgY2hhbmdlcy4=",
+        "d": "b64:VG8gZWxpbWluYXRlIHRoZSBuZWVkIGZvciBhIGRlcGVuZGVudCB2YXJpYWJsZS4=",
+        "e": "b64:VG8gbWFrZSBzdXJlIG5vIG51bWVyaWNhbCBkYXRhIG5lZWRzIHRvIGJlIHJlY29yZGVkLg==",
+        "f": "b64:VG8gaW5jcmVhc2UgdGhlIG51bWJlciBvZiB1bnRlc3RlZCB2YXJpYWJsZXMu"
+    },
+    {
+        "url": "",
+        "question number": "Q5",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "A student drops a basketball from a fixed height of 150 cm onto hardwood, concrete, artificial turf, and a rubber mat, measuring the rebound bounce height in centimeters. What is the dependent variable?",
+        "a": "b64:VHlwZSBvZiBmbG9vciBzdXJmYWNl",
+        "b": "b64:SW5pdGlhbCBkcm9wIGhlaWdodCAoMTUwIGNtKQ==",
+        "c": "b64:QnJhbmQgb2YgdGhlIGJhc2tldGJhbGw=",
+        "d": "b64:QWlyIHByZXNzdXJlIGluc2lkZSB0aGUgYmFsbA==",
+        "e": "b64:UmVib3VuZCBib3VuY2UgaGVpZ2h0IChjbSk=",
+        "f": "b64:VGVtcGVyYXR1cmUgb2YgdGhlIGd5bW5hc2l1bQ=="
+    },
+    {
+        "url": "",
+        "question number": "Q6",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "If the temperature of an oven is set higher, then a loaf of bread will bake in fewer minutes:",
+        "a": "b64:ZGVwZW5kZW50OyBiYWtpbmcgdGltZSAobWludXRlcyksIGluZGVwZW5kZW50OyBvdmVuIHRlbXBlcmF0dXJlICjCsEMp",
+        "b": "b64:ZGVwZW5kZW50OyBvdmVuIHRlbXBlcmF0dXJlICjCsEMpLCBpbmRlcGVuZGVudDsgYmFraW5nIHRpbWUgKG1pbnV0ZXMp",
+        "c": "b64:ZGVwZW5kZW50OyB0aGUgb3ZlbiwgaW5kZXBlbmRlbnQ7IHRoZSBicmVhZA==",
+        "d": "b64:ZGVwZW5kZW50OyBicmVhZCBicmFuZCwgaW5kZXBlbmRlbnQ7IHR5cGUgb2YgZmxvdXI=",
+        "e": "b64:ZGVwZW5kZW50OyBzaXplIG9mIGJha2luZyBwYW4sIGluZGVwZW5kZW50OyBvdmVuIHNpemU=",
+        "f": "b64:ZGVwZW5kZW50OyB0aGUgYnJlYWQsIGluZGVwZW5kZW50OyB0aGUgb3Zlbg=="
+    },
+    {
+        "url": "",
+        "question number": "Q7",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "A solar panel's power output (in Watts) is recorded at tilt angles of 10°, 25°, 40°, 55°, 70°, and 85° relative to the ground under direct sunlight at noon. What is the independent variable?",
+        "a": "b64:RWxlY3RyaWNhbCBwb3dlciBvdXRwdXQgKFdhdHRzKQ==",
+        "b": "b64:VGltZSBvZiBkYXkgKHNvbGFyIG5vb24p",
+        "c": "b64:U3VubGlnaHQgaW50ZW5zaXR5IChsdXgp",
+        "d": "b64:U29sYXIgcGFuZWwgdGlsdCBhbmdsZSAoZGVncmVlcyk=",
+        "e": "b64:QnJhbmQgb2Ygc29sYXIgcGFuZWw=",
+        "f": "b64:QW1iaWVudCBhaXIgdGVtcGVyYXR1cmU="
+    },
+    {
+        "url": "",
+        "question number": "Q8",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "Why do scientists conduct multiple repeated trials (e.g., 5 trials per condition) instead of only one test?",
+        "a": "b64:VG8gY2hhbmdlIHRoZSBjb250cm9sbGVkIHZhcmlhYmxlcyBkdXJpbmcgZXZlcnkgcnVuLg==",
+        "b": "b64:VG8gbWluaW1pemUgcmFuZG9tIGVycm9ycyBhbmQgY2FsY3VsYXRlIGEgcmVsaWFibGUsIGFjY3VyYXRlIGF2ZXJhZ2Uu",
+        "c": "b64:VG8gdGVzdCBhIGRpZmZlcmVudCBpbnZlc3RpZ2F0aW9uIHF1ZXN0aW9uIGVhY2ggdGltZS4=",
+        "d": "b64:VG8gcHJvdmUgdGhhdCBubyBvdGhlciBzY2llbnRpc3QgY2FuIHJlcGVhdCB0aGUgZXhwZXJpbWVudC4=",
+        "e": "b64:VG8gZ3VhcmFudGVlIGFsbCB0cmlhbHMgaGF2ZSBjb21wbGV0ZWx5IGlkZW50aWNhbCBudW1iZXJzLg==",
+        "f": "b64:VG8gYXZvaWQgaGF2aW5nIHRvIGNyZWF0ZSBhIGRhdGEgdGFibGUu"
+    },
+    {
+        "url": "",
+        "question number": "Q9",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "If a runner drinks an electrolyte sports drink instead of plain water before a race, then their 5 km finish time will decrease:",
+        "a": "b64:ZGVwZW5kZW50OyB0aGUgcnVubmVyLCBpbmRlcGVuZGVudDsgdGhlIGRyaW5r",
+        "b": "b64:ZGVwZW5kZW50OyBkaXN0YW5jZSBvZiB0aGUgcmFjZSAoNSBrbSksIGluZGVwZW5kZW50OyBicmFuZCBvZiBydW5uaW5nIHNob2Vz",
+        "c": "b64:ZGVwZW5kZW50OyA1IGttIGZpbmlzaCB0aW1lIChtaW51dGVzKSwgaW5kZXBlbmRlbnQ7IHR5cGUgb2YgYmV2ZXJhZ2UgY29uc3VtZWQ=",
+        "d": "b64:ZGVwZW5kZW50OyB0eXBlIG9mIGJldmVyYWdlIGNvbnN1bWVkLCBpbmRlcGVuZGVudDsgNSBrbSBmaW5pc2ggdGltZSAobWludXRlcyk=",
+        "e": "b64:ZGVwZW5kZW50OyB3ZWF0aGVyIGNvbmRpdGlvbnMsIGluZGVwZW5kZW50OyB0aW1lIG9mIGRheQ==",
+        "f": "b64:ZGVwZW5kZW50OyB0aGUgZHJpbmssIGluZGVwZW5kZW50OyB0aGUgcnVubmVy"
+    },
+    {
+        "url": "",
+        "question number": "Q10",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "In an experiment testing how water temperature affects sugar dissolving time, 8 grams of sugar is stirred into 200 mL of water at 15°C, 35°C, 55°C, 75°C, and 95°C. Which of the following is a key controlled variable (constant)?",
+        "a": "b64:V2F0ZXIgdGVtcGVyYXR1cmUgKMKwQyk=",
+        "b": "b64:VGltZSBpdCB0YWtlcyBmb3Igc3VnYXIgdG8gZGlzc29sdmUgKHNlY29uZHMp",
+        "c": "b64:U3BlZWQgb2YgbW9sZWN1bGFyIG1vdGlvbg==",
+        "d": "b64:VGhlcm1hbCBlbmVyZ3kgbGV2ZWwgb2YgdGhlIGJlaW5nIHNvbHV0aW9u",
+        "e": "b64:TWFzcyBvZiBzdWdhciAoOCBncmFtcykgYW5kIHdhdGVyIHZvbHVtZSAoMjAwIG1MKQ==",
+        "f": "b64:UmF0ZSBvZiBjaGVtaWNhbCByZWFjdGlvbg=="
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]
