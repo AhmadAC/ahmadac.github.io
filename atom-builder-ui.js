@@ -1,4 +1,4 @@
-// atom-builder-ui.js - Handles rendering, Multi-Select Bulk Move, Responsive Scaling, and Auto-Checking for Atom Builder questions
+// atom-builder-ui.js - Dynamic Atom Builder Widget supporting Hydrogen, Helium, Lithium, and other elements
 
 export function setupAtomBuilderUI(container, q, idx) {
     const quizInstance = this;
@@ -10,6 +10,86 @@ export function setupAtomBuilderUI(container, q, idx) {
     let selectedItems = [];
     let selectedZone = null;
 
+    // --- Dynamic Question Configuration Resolution ---
+    const targetElement = String(q.target_element || q.symbol || (q.answers && q.answers[0] && q.answers[0].text) || "Li").trim();
+    const atomicNumber = parseInt(q.atomic_number ?? q.protons ?? 3, 10);
+    const massNumber = parseInt(q.mass_number ?? (atomicNumber + (q.neutrons !== undefined ? parseInt(q.neutrons, 10) : (atomicNumber === 1 ? 0 : atomicNumber))), 10);
+    const targetProtons = parseInt(q.protons ?? atomicNumber, 10);
+    const targetNeutrons = parseInt(q.neutrons ?? (massNumber - targetProtons), 10);
+    const targetShell1 = parseInt(q.shell1 ?? Math.min(targetProtons, 2), 10);
+    const targetShell2 = parseInt(q.shell2 ?? Math.max(0, targetProtons - targetShell1), 10);
+
+    const targetConfig = String(
+        q.config ||
+        (targetShell2 > 0 ? `(${targetShell1}, ${targetShell2})` : `(${targetShell1})`)
+    ).trim();
+
+    const hasShell2 = targetShell2 > 0;
+    const numLabelsExpected = 3 + (hasShell2 ? 2 : 1); // Protons, Neutrons, Electrons + Shell 1 (+ Shell 2 if present)
+
+    // Build nucleus slot layout dynamically to fit target protons and neutrons perfectly
+    const totalNucleons = targetProtons + targetNeutrons;
+    const nucleusSlots = [];
+    const nucleonTypes = [];
+    for (let p = 0; p < targetProtons; p++) nucleonTypes.push('proton');
+    for (let n = 0; n < targetNeutrons; n++) nucleonTypes.push('neutron');
+    // Alternate proton/neutron placement in the nucleus
+    nucleonTypes.sort((a, b) => (a === 'proton' ? -1 : 1) * (Math.random() > 0.5 ? 1 : -1));
+
+    if (totalNucleons === 1) {
+        nucleusSlots.push({ accept: nucleonTypes[0] || 'proton', left: 39, top: 39 });
+    } else if (totalNucleons === 2) {
+        nucleusSlots.push({ accept: nucleonTypes[0], left: 26, top: 39 });
+        nucleusSlots.push({ accept: nucleonTypes[1], left: 52, top: 39 });
+    } else if (totalNucleons === 3) {
+        nucleusSlots.push({ accept: nucleonTypes[0], left: 39, top: 24 });
+        nucleusSlots.push({ accept: nucleonTypes[1], left: 24, top: 52 });
+        nucleusSlots.push({ accept: nucleonTypes[2], left: 54, top: 52 });
+    } else if (totalNucleons === 4) {
+        nucleusSlots.push({ accept: nucleonTypes[0], left: 25, top: 25 });
+        nucleusSlots.push({ accept: nucleonTypes[1], left: 53, top: 25 });
+        nucleusSlots.push({ accept: nucleonTypes[2], left: 25, top: 53 });
+        nucleusSlots.push({ accept: nucleonTypes[3], left: 53, top: 53 });
+    } else {
+        // Standard central pack
+        const positions = [
+            { left: 38, top: 38 },
+            { left: 38, top: 14 },
+            { left: 59, top: 26 },
+            { left: 59, top: 50 },
+            { left: 38, top: 62 },
+            { left: 17, top: 50 },
+            { left: 17, top: 26 },
+            { left: 22, top: 16 },
+            { left: 54, top: 16 },
+            { left: 54, top: 60 },
+            { left: 22, top: 60 }
+        ];
+        for (let i = 0; i < totalNucleons; i++) {
+            const pos = positions[i] || { left: 38 + ((i % 3) - 1) * 20, top: 38 + (Math.floor(i / 3) - 1) * 20 };
+            nucleusSlots.push({ accept: nucleonTypes[i] || (i % 2 === 0 ? 'proton' : 'neutron'), left: pos.left, top: pos.top });
+        }
+    }
+
+    // Build Shell 1 slots (2 positions: North & South)
+    const shell1Slots = [
+        { left: 246, top: 91 },
+        { left: 246, top: 261 }
+    ];
+
+    // Build Shell 2 slots (up to 8 positions)
+    const shell2Slots = [
+        { left: 246, top: 26 },
+        { left: 246, top: 326 },
+        { left: 96, top: 176 },
+        { left: 396, top: 176 },
+        { left: 140, top: 70 },
+        { left: 352, top: 70 },
+        { left: 140, top: 282 },
+        { left: 352, top: 282 }
+    ];
+
+    // Create widget wrapper
     const widgetWrapper = document.createElement('div');
     widgetWrapper.className = 'atom-builder-widget-wrapper';
 
@@ -49,47 +129,36 @@ export function setupAtomBuilderUI(container, q, idx) {
 
             <div class="atom-builder-right">
                 <div class="ab-live-tracker">
-                    <div class="ab-tracker-item">Protons: <span class="ab-badge ab-proton-badge pending">0/3</span></div>
-                    <div class="ab-tracker-item">Neutrons: <span class="ab-badge ab-neutron-badge pending">0/4</span></div>
-                    <div class="ab-tracker-item">Shell 1: <span class="ab-badge ab-s1-badge pending">0/2 e⁻</span></div>
-                    <div class="ab-tracker-item">Shell 2: <span class="ab-badge ab-s2-badge pending">0/1 e⁻</span></div>
+                    <div class="ab-tracker-item">Protons: <span class="ab-badge ab-proton-badge pending">0/${targetProtons}</span></div>
+                    <div class="ab-tracker-item">Neutrons: <span class="ab-badge ab-neutron-badge pending">0/${targetNeutrons}</span></div>
+                    <div class="ab-tracker-item">Shell 1: <span class="ab-badge ab-s1-badge pending">0/${targetShell1} e⁻</span></div>
+                    ${hasShell2 ? `<div class="ab-tracker-item">Shell 2: <span class="ab-badge ab-s2-badge pending">0/${targetShell2} e⁻</span></div>` : ''}
                 </div>
 
                 <div class="ab-visual-wrapper">
                     <div class="ab-atom-visual">
                         <svg class="ab-svg-bg" width="550" height="380" viewBox="0 0 550 380">
-                            <!-- Shell 2 (Outer) -->
-                            <circle cx="260" cy="190" r="150" fill="none" stroke="#BDC3C7" stroke-width="2" stroke-dasharray="8,8" />
+                            ${hasShell2 ? `<!-- Shell 2 (Outer) --><circle cx="260" cy="190" r="150" fill="none" stroke="#BDC3C7" stroke-width="2" stroke-dasharray="8,8" />` : ''}
                             <!-- Shell 1 (Inner) -->
                             <circle cx="260" cy="190" r="85" fill="none" stroke="#BDC3C7" stroke-width="2" stroke-dasharray="8,8" />
                             
                             <!-- Pointer lines for diagram labels -->
-                            <line x1="440" y1="58" x2="330" y2="58" stroke="#95A5A6" stroke-width="2" stroke-dasharray="4,4" />
+                            ${hasShell2 ? `<line x1="440" y1="58" x2="330" y2="58" stroke="#95A5A6" stroke-width="2" stroke-dasharray="4,4" />` : ''}
                             <line x1="440" y1="138" x2="320" y2="138" stroke="#95A5A6" stroke-width="2" stroke-dasharray="4,4" />
                         </svg>
 
                         <div class="ab-drop-zone ab-nucleus" data-zone-type="nucleus">
-                            <div class="ab-nucleus-slot" data-accept="neutron" style="left:38px; top:38px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="proton" style="left:38px; top:14px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="neutron" style="left:59px; top:26px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="proton" style="left:59px; top:50px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="neutron" style="left:38px; top:62px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="proton" style="left:17px; top:50px;"></div>
-                            <div class="ab-nucleus-slot" data-accept="neutron" style="left:17px; top:26px;"></div>
+                            ${nucleusSlots.map(s => `<div class="ab-nucleus-slot" data-accept="${s.accept}" style="left:${s.left}px; top:${s.top}px;"></div>`).join('')}
                         </div>
 
                         <!-- Shell 1 Slots -->
-                        <div class="ab-drop-zone ab-shell-slot ab-shell1" data-zone-type="shell1" style="left:246px; top:91px;"></div>
-                        <div class="ab-drop-zone ab-shell-slot ab-shell1" data-zone-type="shell1" style="left:246px; top:261px;"></div>
+                        ${shell1Slots.map(s => `<div class="ab-drop-zone ab-shell-slot ab-shell1" data-zone-type="shell1" style="left:${s.left}px; top:${s.top}px;"></div>`).join('')}
 
                         <!-- Shell 2 Slots -->
-                        <div class="ab-drop-zone ab-shell-slot ab-shell2" data-zone-type="shell2" style="left:246px; top:26px;"></div>
-                        <div class="ab-drop-zone ab-shell-slot ab-shell2" data-zone-type="shell2" style="left:246px; top:326px;"></div>
-                        <div class="ab-drop-zone ab-shell-slot ab-shell2" data-zone-type="shell2" style="left:96px; top:176px;"></div>
-                        <div class="ab-drop-zone ab-shell-slot ab-shell2" data-zone-type="shell2" style="left:396px; top:176px;"></div>
+                        ${hasShell2 ? shell2Slots.slice(0, Math.max(4, targetShell2)).map(s => `<div class="ab-drop-zone ab-shell-slot ab-shell2" data-zone-type="shell2" style="left:${s.left}px; top:${s.top}px;"></div>`).join('') : ''}
 
                         <!-- Drop Zones for Shell Labels -->
-                        <div class="ab-drop-zone ab-label-zone" data-zone-type="label" data-accept="label-shell2" style="left:440px; top:42px;"></div>
+                        ${hasShell2 ? `<div class="ab-drop-zone ab-label-zone" data-zone-type="label" data-accept="label-shell2" style="left:440px; top:42px;"></div>` : ''}
                         <div class="ab-drop-zone ab-label-zone" data-zone-type="label" data-accept="label-shell1" style="left:440px; top:122px;"></div>
                     </div>
                 </div>
@@ -107,7 +176,7 @@ export function setupAtomBuilderUI(container, q, idx) {
                             <h4>2. Electron Configuration</h4>
                             <span class="ab-badge ab-config-badge pending">Pending</span>
                         </div>
-                        <input type="text" class="ab-config-input" placeholder="(2, 8, 1)">
+                        <input type="text" class="ab-config-input" placeholder="${targetConfig}">
                     </div>
                 </div>
             </div>
@@ -175,9 +244,11 @@ export function setupAtomBuilderUI(container, q, idx) {
         { id: 'label-proton', text: 'Protons' },
         { id: 'label-neutron', text: 'Neutrons' },
         { id: 'label-electron', text: 'Electrons' },
-        { id: 'label-shell1', text: 'Shell 1' },
-        { id: 'label-shell2', text: 'Shell 2' }
+        { id: 'label-shell1', text: 'Shell 1' }
     ];
+    if (hasShell2) {
+        labels.push({ id: 'label-shell2', text: 'Shell 2' });
+    }
 
     const elementsList = [
         "H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca",
@@ -209,9 +280,13 @@ export function setupAtomBuilderUI(container, q, idx) {
         return el;
     };
 
-    for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('proton'));
-    for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('neutron'));
-    for (let i = 0; i < 6; i++) pBank.appendChild(createParticleEl('electron'));
+    const bankProtonCount = Math.max(6, targetProtons + 3);
+    const bankNeutronCount = Math.max(6, targetNeutrons + 3);
+    const bankElectronCount = Math.max(6, (targetShell1 + targetShell2) + 3);
+
+    for (let i = 0; i < bankProtonCount; i++) pBank.appendChild(createParticleEl('proton'));
+    for (let i = 0; i < bankNeutronCount; i++) pBank.appendChild(createParticleEl('neutron'));
+    for (let i = 0; i < bankElectronCount; i++) pBank.appendChild(createParticleEl('electron'));
 
     labels.forEach(l => {
         const el = document.createElement('div');
@@ -222,14 +297,15 @@ export function setupAtomBuilderUI(container, q, idx) {
         lBank.appendChild(el);
     });
 
+    // Populate Symbol Options with correct target element and random distractors
     const symContainer = widgetWrapper.querySelector('.ab-symbol-options');
-    let symOpts = [{ z: 3, a: 7, sym: 'Li' }];
-    
-    while(symOpts.length < 4) {
-        let rZ = Math.floor(Math.random() * 118) + 1;
+    let symOpts = [{ z: atomicNumber, a: massNumber, sym: targetElement }];
+
+    while (symOpts.length < 4) {
+        let rZ = Math.floor(Math.random() * 20) + 1;
         if (symOpts.find(o => o.z === rZ)) continue;
-        let mass = rZ === 1 ? 1 : rZ === 2 ? 4 : Math.round(rZ * 2.1);
-        symOpts.push({ z: rZ, a: mass, sym: elementsList[rZ-1] });
+        let mass = rZ === 1 ? 1 : rZ === 2 ? 4 : (rZ === 3 ? 7 : Math.round(rZ * 2.1));
+        symOpts.push({ z: rZ, a: mass, sym: elementsList[rZ - 1] });
     }
     symOpts.sort(() => Math.random() - 0.5);
 
@@ -282,12 +358,14 @@ export function setupAtomBuilderUI(container, q, idx) {
         const protons = widgetWrapper.querySelectorAll('.ab-nucleus .ab-particle[data-type="proton"]').length;
         const neutrons = widgetWrapper.querySelectorAll('.ab-nucleus .ab-particle[data-type="neutron"]').length;
         const s1 = widgetWrapper.querySelectorAll('.ab-shell1 .ab-particle[data-type="electron"]').length;
-        const s2 = widgetWrapper.querySelectorAll('.ab-shell2 .ab-particle[data-type="electron"]').length;
+        const s2 = hasShell2 ? widgetWrapper.querySelectorAll('.ab-shell2 .ab-particle[data-type="electron"]').length : 0;
 
-        updateBadgeEl(widgetWrapper.querySelector('.ab-proton-badge'), protons, 3, `${protons}/3`);
-        updateBadgeEl(widgetWrapper.querySelector('.ab-neutron-badge'), neutrons, 4, `${neutrons}/4`);
-        updateBadgeEl(widgetWrapper.querySelector('.ab-s1-badge'), s1, 2, `${s1}/2 e⁻`);
-        updateBadgeEl(widgetWrapper.querySelector('.ab-s2-badge'), s2, 1, `${s2}/1 e⁻`);
+        updateBadgeEl(widgetWrapper.querySelector('.ab-proton-badge'), protons, targetProtons, `${protons}/${targetProtons}`);
+        updateBadgeEl(widgetWrapper.querySelector('.ab-neutron-badge'), neutrons, targetNeutrons, `${neutrons}/${targetNeutrons}`);
+        updateBadgeEl(widgetWrapper.querySelector('.ab-s1-badge'), s1, targetShell1, `${s1}/${targetShell1} e⁻`);
+        if (hasShell2) {
+            updateBadgeEl(widgetWrapper.querySelector('.ab-s2-badge'), s2, targetShell2, `${s2}/${targetShell2} e⁻`);
+        }
 
         let keyCorrect = 0;
         widgetWrapper.querySelectorAll('.ab-static-key .ab-label-zone').forEach(z => {
@@ -302,6 +380,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         updateBadgeEl(widgetWrapper.querySelector('.ab-key-badge'), keyCorrect, 3, `${keyCorrect}/3`, "Complete");
 
         let diagramLabels = 0;
+        const expectedDiagramLabels = hasShell2 ? 2 : 1;
         widgetWrapper.querySelectorAll('.ab-atom-visual > .ab-label-zone').forEach(z => {
             const child = z.children[0];
             if (child && child.dataset.type === z.dataset.accept) {
@@ -317,7 +396,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         let isSymCorrect = false;
         widgetWrapper.querySelectorAll('.ab-symbol-card').forEach(c => c.classList.remove('correct-card', 'incorrect-card'));
         if (selSym) {
-            if (selSym.dataset.z === '3') {
+            if (parseInt(selSym.dataset.z, 10) === atomicNumber) {
                 isSymCorrect = true; selSym.classList.add('correct-card');
                 symBadge.classList.remove('pending', 'incorrect');
                 symBadge.classList.add('correct');
@@ -334,11 +413,12 @@ export function setupAtomBuilderUI(container, q, idx) {
             symBadge.innerText = 'Pending';
         }
 
-        const cfgVal = cfgInput.value.trim();
+        const cfgVal = cfgInput.value.replace(/\s+/g, '');
+        const normTargetCfg = targetConfig.replace(/\s+/g, '');
         const cfgBadge = widgetWrapper.querySelector('.ab-config-badge');
         let isCfgCorrect = false;
         cfgInput.classList.remove('correct-input', 'incorrect-input');
-        if (cfgVal === '(2, 1)') {
+        if (cfgVal === normTargetCfg) {
             isCfgCorrect = true; cfgInput.classList.add('correct-input');
             cfgBadge.classList.remove('pending', 'incorrect');
             cfgBadge.classList.add('correct');
@@ -354,11 +434,19 @@ export function setupAtomBuilderUI(container, q, idx) {
             cfgBadge.innerText = 'Pending';
         }
 
-        const isAllCorrect = protons === 3 && neutrons === 4 && s1 === 2 && s2 === 1 && keyCorrect === 3 && diagramLabels === 2 && isSymCorrect && isCfgCorrect;
-        
+        const isShell2Valid = hasShell2 ? (s2 === targetShell2) : true;
+        const isAllCorrect = protons === targetProtons &&
+            neutrons === targetNeutrons &&
+            s1 === targetShell1 &&
+            isShell2Valid &&
+            keyCorrect === 3 &&
+            diagramLabels === expectedDiagramLabels &&
+            isSymCorrect &&
+            isCfgCorrect;
+
         q._isCorrect = isAllCorrect;
-        q._userAnswer = isAllCorrect ? "Completed Lithium Atom" : null;
-        
+        q._userAnswer = isAllCorrect ? `Completed ${targetElement} Atom` : null;
+
         if (quizInstance && typeof quizInstance.updateProgress === 'function') {
             quizInstance.updateProgress();
         }
@@ -379,7 +467,7 @@ export function setupAtomBuilderUI(container, q, idx) {
 
         let slot = null, ok = false;
         const zType = zone.dataset.zoneType;
-        
+
         if (zType === 'nucleus') {
             const empty = Array.from(zone.querySelectorAll(`.ab-nucleus-slot[data-accept="${type}"]`)).filter(s => s.children.length === 0);
             if (empty.length > 0) { slot = empty[0]; ok = true; }
@@ -388,7 +476,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         } else if (zType === 'label') {
             if (type === zone.dataset.accept && zone.children.length === 0) { slot = zone; ok = true; }
         } else if (zType === 'bank') {
-            ok = true; 
+            ok = true;
             slot = type.startsWith('label') ? widgetWrapper.querySelector('.l-bank') : widgetWrapper.querySelector('.p-bank');
         }
 
@@ -421,7 +509,7 @@ export function setupAtomBuilderUI(container, q, idx) {
             e.dataTransfer.setData('text/plain', item.dataset.type);
             draggedItems.forEach(i => i.style.opacity = '0.4');
         });
-        
+
         item.addEventListener('dragend', () => {
             draggedItems.forEach(i => i.style.opacity = '1');
             draggedItems = [];
@@ -470,7 +558,7 @@ export function setupAtomBuilderUI(container, q, idx) {
         zone.addEventListener('drop', (e) => {
             e.preventDefault();
             zone.classList.remove('drag-over');
-            
+
             if (draggedItems.length > 0) {
                 const itemsToDrop = [...draggedItems];
                 itemsToDrop.forEach(item => {
