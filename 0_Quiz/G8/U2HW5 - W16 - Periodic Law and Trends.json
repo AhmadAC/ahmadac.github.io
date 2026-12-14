@@ -1,0 +1,227 @@
+[
+    {
+        "url": "",
+        "question number": "Q1",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "In the modern periodic table, what are **groups** and **periods**?",
+        "a": "b64:R3JvdXBzIGFyZSB0aGUgdmVydGljYWwgY29sdW1ucywgd2hpbGUgcGVyaW9kcyBhcmUgdGhlIGhvcml6b250YWwgcm93cy4=",
+        "b": "b64:R3JvdXBzIGFyZSB0aGUgaG9yaXpvbnRhbCByb3dzLCB3aGlsZSBwZXJpb2RzIGFyZSB0aGUgdmVydGljYWwgY29sdW1ucy4=",
+        "c": "b64:Qm90aCBncm91cHMgYW5kIHBlcmlvZHMgcmVmZXIgdG8gdmVydGljYWwgY29sdW1ucyBvZiBlbGVtZW50cy4=",
+        "d": "b64:Qm90aCBncm91cHMgYW5kIHBlcmlvZHMgcmVmZXIgdG8gaG9yaXpvbnRhbCByb3dzIG9mIGVsZW1lbnRzLg==",
+        "e": "b64:R3JvdXBzIHJlcHJlc2VudCBvbmx5IG1ldGFscywgd2hpbGUgcGVyaW9kcyByZXByZXNlbnQgb25seSBub25tZXRhbHMu",
+        "f": "b64:R3JvdXBzIGFyZSBkaWFnb25hbCBzZWN0aW9ucywgd2hpbGUgcGVyaW9kcyBhcmUgY2lyY3VsYXIgYmxvY2tzLg=="
+    },
+    {
+        "url": "",
+        "question number": "Q2",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "What fundamental atomic feature is directly determined by an element's **period number ($n$)**?",
+        "a": "b64:VGhlIHRvdGFsIG51bWJlciBvZiB2YWxlbmNlIGVsZWN0cm9ucyBpbiB0aGUgb3V0ZXIgc2hlbGwu",
+        "b": "b64:VGhlIG5ldCBjaGFyZ2Ugb2YgdGhlIGlvbiBmb3JtZWQgYnkgdGhlIGVsZW1lbnQu",
+        "c": "b64:VGhlIG51bWJlciBvZiBvY2N1cGllZCBlbGVjdHJvbiBzaGVsbHMgKGVuZXJneSBsZXZlbHMpLg==",
+        "d": "b64:VGhlIG51bWJlciBvZiBuZXV0cm9ucyBpbiB0aGUgYXRvbWljIG51Y2xldXMu",
+        "e": "b64:VGhlIGVsZW1lbnQncyBwaHlzaWNhbCBzdGF0ZSBvZiBtYXR0ZXIgYXQgcm9vbSB0ZW1wZXJhdHVyZS4=",
+        "f": "b64:VGhlIGF2ZXJhZ2UgYXRvbWljIG1hc3Mgcm91bmRlZCB0byB0aGUgbmVhcmVzdCB3aG9sZSBudW1iZXIu"
+    },
+    {
+        "url": "",
+        "question number": "Q3",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "An atom of **Silicon (Si)** is located in **Period 3** of the periodic table. How many occupied electron shells ($n$) does a neutral Silicon atom have?",
+        "a": "b64:MSBlbGVjdHJvbiBzaGVsbA==",
+        "b": "b64:MyBlbGVjdHJvbiBzaGVsbHM=",
+        "c": "b64:NCBlbGVjdHJvbiBzaGVsbHM=",
+        "d": "b64:NiBlbGVjdHJvbiBzaGVsbHM=",
+        "e": "b64:MTQgZWxlY3Ryb24gc2hlbGxz",
+        "f": "b64:MjggZWxlY3Ryb24gc2hlbGxz"
+    },
+    {
+        "url": "",
+        "question number": "Q4",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "How does the **group number** of a main group element (Groups 1–2 and 13–18) relate to its number of **valence electrons**?",
+        "a": "b64:VGhlIG51bWJlciBvZiB2YWxlbmNlIGVsZWN0cm9ucyBpcyBhbHdheXMgZXF1YWwgdG8gdGhlIHBlcmlvZCBudW1iZXIgYWRkZWQgdG8gMTAu",
+        "b": "b64:VGhlIHRlbnMgZGlnaXQgb2YgdGhlIGdyb3VwIG51bWJlciBnaXZlcyB0aGUgbnVtYmVyIG9mIHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "c": "b64:QWxsIG1haW4gZ3JvdXAgZWxlbWVudHMgaGF2ZSBleGFjdGx5IDggdmFsZW5jZSBlbGVjdHJvbnMgcmVnYXJkbGVzcyBvZiBncm91cC4=",
+        "d": "b64:VGhlIG9uZXMgZGlnaXQgb2YgdGhlIGdyb3VwIG51bWJlciBnaXZlcyB0aGUgbnVtYmVyIG9mIHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "e": "b64:VGhlIGdyb3VwIG51bWJlciBkaXZpZGVkIGJ5IDIgYWx3YXlzIGVxdWFscyB0aGUgbnVtYmVyIG9mIHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "f": "b64:VGhlIGdyb3VwIG51bWJlciBpbmRpY2F0ZXMgdGhlIG51bWJlciBvZiBjb3JlIChpbm5lcikgZWxlY3Ryb25zLCBub3QgdmFsZW5jZSBlbGVjdHJvbnMu"
+    },
+    {
+        "url": "",
+        "question number": "Q5",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NS4w",
+        "question text": "**Phosphorus (P)** is located in **Group 15, Period 3**. Based on its group position, how many valence electrons does a neutral Phosphorus atom possess?",
+        "a": "b64:MSB2YWxlbmNlIGVsZWN0cm9u",
+        "b": "b64:MiB2YWxlbmNlIGVsZWN0cm9ucw==",
+        "c": "b64:MyB2YWxlbmNlIGVsZWN0cm9ucw==",
+        "d": "b64:NCB2YWxlbmNlIGVsZWN0cm9ucw==",
+        "e": "b64:NSB2YWxlbmNlIGVsZWN0cm9ucw==",
+        "f": "b64:OCB2YWxlbmNlIGVsZWN0cm9ucw=="
+    },
+    {
+        "url": "",
+        "question number": "Q6",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Mi4w",
+        "question text": "According to the **Periodic Law**, why do elements in the same **group** exhibit remarkably similar chemical properties?",
+        "a": "b64:VGhleSBoYXZlIHRoZSBleGFjdCBzYW1lIGF0b21pYyBtYXNzIGFuZCBkZW5zaXR5Lg==",
+        "b": "b64:VGhleSBoYXZlIHRoZSBzYW1lIG51bWJlciBvZiB2YWxlbmNlIGVsZWN0cm9ucyBpbiB0aGVpciBvdXRlcm1vc3Qgc2hlbGwu",
+        "c": "b64:VGhleSBjb250YWluIHRoZSBzYW1lIHRvdGFsIG51bWJlciBvZiBwcm90b25zIGluIHRoZWlyIG51Y2xlaS4=",
+        "d": "b64:VGhleSBoYXZlIHRoZSBzYW1lIG51bWJlciBvZiBvY2N1cGllZCBlbGVjdHJvbiBzaGVsbHMgKG51bWJlciBvZiBwZXJpb2RzKS4=",
+        "e": "b64:VGhleSBzaGFyZSB0aGUgZXhhY3Qgc2FtZSBudW1iZXIgb2YgY29yZSAoaW5uZXIpIGVsZWN0cm9ucy4=",
+        "f": "b64:VGhleSBoYXZlIGlkZW50aWNhbCBtZWx0aW5nIHBvaW50cyBhbmQgYm9pbGluZyBwb2ludHMu"
+    },
+    {
+        "url": "",
+        "question number": "Q7",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:Ni4w",
+        "question text": "All elements in **Group 1 (the Alkali Metals: Li, Na, K, Rb, Cs)** share similar chemical properties. Which of the following is a characteristic property of this group?",
+        "a": "b64:VGhleSBhcmUgY29tcGxldGVseSB1bnJlYWN0aXZlIGdhc2VzIGF0IHJvb20gdGVtcGVyYXR1cmUu",
+        "b": "b64:VGhleSBnYWluIDEgZWxlY3Ryb24gdG8gZm9ybSBzdGFibGUgYW5pb25zIHdpdGggYSAxLSBjaGFyZ2Uu",
+        "c": "b64:VGhleSBoYXZlIDcgdmFsZW5jZSBlbGVjdHJvbnMgYW5kIGV4aXN0IGFzIGRpYXRvbWljIG1vbGVjdWxlcy4=",
+        "d": "b64:VGhleSBmb3JtIGNhdGlvbnMgd2l0aCBhIDIrIGNoYXJnZSBieSBsb3NpbmcgMiBlbGVjdHJvbnMu",
+        "e": "b64:VGhleSBhcmUgcG9vciBjb25kdWN0b3JzIG9mIGVsZWN0cmljaXR5IGFuZCBkbyBub3QgcmVhY3Qgd2l0aCB3YXRlci4=",
+        "f": "b64:VGhleSBoYXZlIDEgdmFsZW5jZSBlbGVjdHJvbiBhbmQgcmVhY3Qgdmlnb3JvdXNseSB3aXRoIHdhdGVyIHRvIGZvcm0gMSsgY2F0aW9ucy4="
+    },
+    {
+        "url": "",
+        "question number": "Q8",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:My4w",
+        "question text": "The elements in **Group 17 (the Halogens: F, Cl, Br, I)** have 7 valence electrons. When reacting with metals, what type of ion do halogens typically form?",
+        "a": "b64:Q2F0aW9ucyB3aXRoIGEgMSsgY2hhcmdlIGJ5IGxvc2luZyAxIHZhbGVuY2UgZWxlY3Ryb24u",
+        "b": "b64:Q2F0aW9ucyB3aXRoIGEgMisgY2hhcmdlIGJ5IGxvc2luZyAyIHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "c": "b64:QW5pb25zIHdpdGggYSAxLSBjaGFyZ2UgYnkgZ2FpbmluZyAxIHZhbGVuY2UgZWxlY3Ryb24u",
+        "d": "b64:QW5pb25zIHdpdGggYSAyLSBjaGFyZ2UgYnkgZ2FpbmluZyAyIHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "e": "b64:QW5pb25zIHdpdGggYSA3LSBjaGFyZ2UgYnkgZ2FpbmluZyA3IHZhbGVuY2UgZWxlY3Ryb25zLg==",
+        "f": "b64:VGhleSBkbyBub3QgZm9ybSBpb25zIGJlY2F1c2UgdGhlaXIgb3V0ZXIgc2hlbGwgaXMgYWxyZWFkeSBmdWxsLg=="
+    },
+    {
+        "url": "",
+        "question number": "Q9",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:MS4w",
+        "question text": "Why are the elements in **Group 18 (Noble Gases: He, Ne, Ar, Kr, Xe, Rn)** all extremely unreactive (inert) colorless gases at room temperature?",
+        "a": "b64:VGhlaXIgb3V0ZXJtb3N0IHNoZWxscyBhcmUgY29tcGxldGVseSBmdWxsLCBtYWtpbmcgdGhlbSBlbmVyZ2V0aWNhbGx5IHN0YWJsZS4=",
+        "b": "b64:VGhleSBoYXZlIG9ubHkgMSB2YWxlbmNlIGVsZWN0cm9uIHRoYXQgaXMgc3Ryb25nbHkgaGVsZCBieSB0aGUgbnVjbGV1cy4=",
+        "c": "b64:VGhleSBhcmUgYWxsIGxpcXVpZHMgdGhhdCBjb2F0IG90aGVyIGF0b21zIGFuZCBwcmV2ZW50IGJvbmRpbmcu",
+        "d": "b64:VGhlaXIgbnVjbGVpIGNvbnRhaW4gdG9vIG1hbnkgbmV1dHJvbnMgdG8gZm9ybSBjaGVtaWNhbCBib25kcy4=",
+        "e": "b64:VGhleSBmb3JtIDgtIGFuaW9ucyBzbyByYXBpZGx5IHRoYXQgdGhleSBuZXZlciByZWFjdCB3aXRoIGFueXRoaW5nLg==",
+        "f": "b64:VGhleSBoYXZlIG5vIGVsZWN0cm9ucyBhdCBhbGwgaW4gdGhlaXIgb3V0ZXIgZW5lcmd5IGxldmVscy4="
+    },
+    {
+        "url": "",
+        "question number": "Q10",
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "correct ans index": "b64:NC4w",
+        "question text": "An element is located in **Group 2, Period 4** (Calcium, Ca). Which statement correctly describes its electron shells, valence electrons, and common ion charge?",
+        "a": "b64:MiBlbGVjdHJvbiBzaGVsbHMsIDQgdmFsZW5jZSBlbGVjdHJvbnMsIGZvcm1zIGEgNCsgY2F0aW9u",
+        "b": "b64:NCBlbGVjdHJvbiBzaGVsbHMsIDQgdmFsZW5jZSBlbGVjdHJvbnMsIGZvcm1zIGEgNC0gYW5pb24=",
+        "c": "b64:MiBlbGVjdHJvbiBzaGVsbHMsIDIgdmFsZW5jZSBlbGVjdHJvbnMsIGZvcm1zIGEgMi0gYW5pb24=",
+        "d": "b64:NCBlbGVjdHJvbiBzaGVsbHMsIDIgdmFsZW5jZSBlbGVjdHJvbnMsIGZvcm1zIGEgMisgY2F0aW9u",
+        "e": "b64:NiBlbGVjdHJvbiBzaGVsbHMsIDIgdmFsZW5jZSBlbGVjdHJvbnMsIGZvcm1zIGEgMi0gYW5pb24=",
+        "f": "b64:NCBlbGVjdHJvbiBzaGVsbHMsIDggdmFsZW5jZSBlbGVjdHJvbnMsIGRvZXMgbm90IGZvcm0gaW9ucw=="
+    },
+    {
+        "quiz_metadata": {
+            "randomize_questions": true,
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW5 - W16 - Periodic Law and Trends_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW5 - W16 - Periodic Law and Trends_questions.pdf</a>&nbsp;",
+            "variation on": false
+        }
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]
