@@ -1,0 +1,245 @@
+[
+    {
+        "quiz_metadata": {
+            "info_content": "Refer to the notes: <a href=\"media/Lemon Battery.html\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">Lemon Battery Lab</a>&nbsp;<br><b>Offline Paper HW: </b><a href=\"media/U2HW3 - W16 - Lemon Battery_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW3 - W16 - Lemon Battery_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "url": "",
+        "question number": 1,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "<b>Which statement correctly defines <b>Voltage (V)</b>?<br/><svg width='360' height='105' viewBox='0 0 360 105' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='16' y='18' width='155' height='70' rx='8' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='93' y='43' text-anchor='middle' font-size='13' font-weight='700' fill='#1d4ed8'>Voltage (V)</text><text x='93' y='65' text-anchor='middle' font-size='11' font-weight='600' fill='#64748b'>Unit: Volt (V)</text><path d='M182 53 L206 53' stroke='#2563eb' stroke-width='2.5'/><polygon points='204,48 214,53 204,58' fill='#2563eb'/><rect x='222' y='18' width='122' height='70' rx='8' fill='#fefce8' stroke='#ca8a04' stroke-width='1.5'/><text x='283' y='46' text-anchor='middle' font-size='12' font-weight='700' fill='#854d0e'>Definition</text><text x='283' y='68' text-anchor='middle' font-size='16' font-weight='800' fill='#b91c1c'>?</text></svg>",
+        "a": "b64:VGhlIHJhdGUgYXQgd2hpY2ggZWxlY3RyaWMgY2hhcmdlcyBmbG93IHBhc3QgYSBwb2ludCBwZXIgc2Vjb25k",
+        "b": "b64:VGhlIGVsZWN0cmljYWwgcHVzaCBvciBwb3RlbnRpYWwgZGlmZmVyZW5jZSB0aGF0IGRyaXZlcyBjaGFyZ2VzIHRocm91Z2ggYSBjaXJjdWl0",
+        "c": "b64:QSBzb2xpZCBtZXRhbCBwaWVjZSB0aGF0IGFic29yYnMgZWxlY3RyaWNhbCBjaGFyZ2U=",
+        "d": "b64:QSBjaXJjdWl0IHRoYXQgY29udGFpbnMgbXVsdGlwbGUgYnJhbmNoIHBhdGh3YXlz",
+        "e": "b64:VGhlIHBoeXNpY2FsIG1vdmVtZW50IG9mIGVsZWN0cm9ucyBmcm9tIHBvc2l0aXZlIHRvIG5lZ2F0aXZl",
+        "f": "b64:QW4gYWNpZGljIGZydWl0IHVzZWQgdG8gc3RvcmUgZHJ5IGJhdHRlcmllcw==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 2,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "Which statement correctly defines <b>Current (I)</b>?<br/><svg width='360' height='105' viewBox='0 0 360 105' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='16' y='18' width='155' height='70' rx='8' fill='#e0e7ff' stroke='#4338ca' stroke-width='1.5'/><text x='93' y='43' text-anchor='middle' font-size='13' font-weight='700' fill='#3730a3'>Current (I)</text><text x='93' y='65' text-anchor='middle' font-size='11' font-weight='600' fill='#64748b'>Unit: Ampere (A)</text><path d='M182 53 L206 53' stroke='#4338ca' stroke-width='2.5'/><polygon points='204,48 214,53 204,58' fill='#4338ca'/><rect x='222' y='18' width='122' height='70' rx='8' fill='#fefce8' stroke='#ca8a04' stroke-width='1.5'/><text x='283' y='46' text-anchor='middle' font-size='12' font-weight='700' fill='#854d0e'>Definition</text><text x='283' y='68' text-anchor='middle' font-size='16' font-weight='800' fill='#4338ca'>?</text></svg>",
+        "a": "b64:VGhlIHJhdGUgYXQgd2hpY2ggZWxlY3RyaWMgY2hhcmdlcyBmbG93IHBhc3QgYSBwb2ludCBpbiBhIGNpcmN1aXQgcGVyIHNlY29uZA==",
+        "b": "b64:VGhlIGVsZWN0cmljYWwgcHVzaCBvciBwb3RlbnRpYWwgZGlmZmVyZW5jZSB0aGF0IGRyaXZlcyBjaGFyZ2Vz",
+        "c": "b64:VGhlIG1ldGFsIHN0cmlwIHRoYXQgYWN0cyBhcyB0aGUgcG9zaXRpdmUgY2F0aG9kZQ==",
+        "d": "b64:QSBzb2x1dGlvbiBjb250YWluaW5nIGNpdHJpYyBhY2lkIHRoYXQgYmxvY2tzIGVsZWN0cmljYWwgZmxvdw==",
+        "e": "b64:QSBjaXJjdWl0IHdpdGggbm8gY29tcGxldGUgcGF0aCBmb3IgZWxlY3RyaWNpdHk=",
+        "f": "b64:VGhlIHBoeXNpY2FsIHNpemUgYW5kIHdlaWdodCBvZiBhbiBlbGVjdHJpYyBiYXR0ZXJ5",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 3,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "In the lemon battery, what is the role of an <b>Electrolyte</b>?<br/><svg width='360' height='110' viewBox='0 0 360 110' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fefce8;'><ellipse cx='180' cy='55' rx='135' ry='38' fill='#fef08a' stroke='#ca8a04' stroke-width='2'/><text x='180' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#854d0e'>Citric Acid Electrolyte</text><text x='180' y='72' text-anchor='middle' font-size='12' font-weight='600' fill='#a16207'>What is its definition &amp; purpose?</text></svg>",
+        "a": "b64:QSBkcnkgcGxhc3RpYyBjb2F0aW5nIHRoYXQgc3RvcHMgY2hhcmdlcyBmcm9tIGxlYWtpbmc=",
+        "b": "b64:QSBsaWdodC1lbWl0dGluZyBkaW9kZSB0aGF0IGNoYW5nZXMgY29sb3Igd2hlbiBoZWF0ZWQ=",
+        "c": "b64:QSBjb25kdWN0aXZlIHNvbHV0aW9uIHdpdGggbW9iaWxlIGlvbnMgdGhhdCBjb21wbGV0ZXMgdGhlIGludGVybmFsIGNpcmN1aXQ=",
+        "d": "b64:QSBtZXRhbCBjbGlwIHVzZWQgdG8gY29ubmVjdCB0d28gd2lyZXMgdG9nZXRoZXI=",
+        "e": "b64:QW4gZWxlY3RyaWNhbCBtZXRlciB0aGF0IG1lYXN1cmVzIGJhdHRlcnkgbGlmZXNwYW4gaW4gaG91cnM=",
+        "f": "b64:QSBzd2l0Y2ggdGhhdCB0dXJucyBvZmYgdGhlIGNpcmN1aXQgd2hlbiBvcGVu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 4,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "Devices such as the <b>Digital Clock and LED</b> are described as <b>polarized</b>. What does this mean?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='30' y='25' width='130' height='50' rx='6' fill='#0f172a' stroke='#334155'/><text x='95' y='55' text-anchor='middle' font-size='13' font-weight='700' fill='#22c55e'>12:00 (Clock)</text><circle cx='270' cy='50' r='25' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='270' y='55' text-anchor='middle' font-size='12' font-weight='800' fill='#dc2626'>LED</text><text x='180' y='90' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>Polarized Loads</text></svg>",
+        "a": "b64:VGhleSBjYW4gb25seSBiZSBwb3dlcmVkIGJ5IGxlbW9ucyBjdXQgaW50byBzcXVhcmVz",
+        "b": "b64:VGhleSB3b3JrIHJlZ2FyZGxlc3Mgb2Ygd2hpY2ggd2F5IHRoZSB3aXJlcyBhcmUgY29ubmVjdGVk",
+        "c": "b64:VGhleSBwcm9kdWNlIGVsZWN0cmljYWwgY3VycmVudCBpbnN0ZWFkIG9mIGNvbnN1bWluZyBpdA==",
+        "d": "b64:VGhleSByZXF1aXJlIGNvcnJlY3QgcG9zaXRpdmUgKCspIGFuZCBuZWdhdGl2ZSAoLSkgb3JpZW50YXRpb24gdG8gb3BlcmF0ZQ==",
+        "e": "b64:VGhleSBvbmx5IGNvbmR1Y3QgZWxlY3RyaWNpdHkgd2hlbiBjb21wbGV0ZWx5IHN1Ym1lcmdlZCBpbiBhY2lk",
+        "f": "b64:VGhleSBjb252ZXJ0IGRpcmVjdCBjdXJyZW50IGludG8gYWx0ZXJuYXRpbmcgY3VycmVudCBhdXRvbWF0aWNhbGx5",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 5,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "In this lemon battery experiment, which metal strip oxidizes, loses electrons, and acts as the <b>negative terminal (anode)</b>?<br/><svg width='360' height='110' viewBox='0 0 360 110' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='30' y='20' width='90' height='70' rx='6' fill='#cbd5e1' stroke='#475569' stroke-width='2'/><text x='75' y='52' text-anchor='middle' font-size='16' font-weight='800' fill='#1e293b'>Metal Strip</text><text x='75' y='72' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>Anode (-)</text><path d='M140 55 L190 55' stroke='#2563eb' stroke-width='2.5'/><polygon points='190,49 202,55 190,61' fill='#2563eb'/><text x='165' y='45' text-anchor='middle' font-size='12' font-weight='700' fill='#2563eb'>e&#8315; leaves</text><text x='265' y='60' text-anchor='middle' font-size='14' font-weight='700' fill='#0f172a'>Which metal?</text></svg>",
+        "a": "b64:Q29wcGVyIHN0cmlwIChDdSk=",
+        "b": "b64:TWFnbmVzaXVtIHN0cmlwIChNZyk=",
+        "c": "b64:UGxhc3RpYyBjYXNpbmc=",
+        "d": "b64:TGVtb24gcGVlbA==",
+        "e": "b64:QWxsaWdhdG9yIGNsaXAgcnViYmVy",
+        "f": "b64:SXJvbiBuYWls",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 6,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "In this lemon battery experiment, which metal strip acts as the <b>positive terminal (cathode)</b> toward which electrons travel?<br/><svg width='360' height='110' viewBox='0 0 360 110' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='30' y='20' width='90' height='70' rx='6' fill='#fed7aa' stroke='#c2410c' stroke-width='2'/><text x='75' y='52' text-anchor='middle' font-size='16' font-weight='800' fill='#7c2d12'>Metal Strip</text><text x='75' y='72' text-anchor='middle' font-size='11' font-weight='600' fill='#9a3412'>Cathode (+)</text><path d='M190 55 L140 55' stroke='#c2410c' stroke-width='2.5'/><polygon points='140,49 128,55 140,61' fill='#c2410c'/><text x='165' y='45' text-anchor='middle' font-size='12' font-weight='700' fill='#c2410c'>e&#8315; enters</text><text x='265' y='60' text-anchor='middle' font-size='14' font-weight='700' fill='#0f172a'>Which metal?</text></svg>",
+        "a": "b64:Q29wcGVyIHN0cmlwIChDdSk=",
+        "b": "b64:TWFnbmVzaXVtIHN0cmlwIChNZyk=",
+        "c": "b64:TGVtb24gc2VlZHM=",
+        "d": "b64:Q2l0cmljIGFjaWQganVpY2U=",
+        "e": "b64:UnViYmVyIHRhYmxlIG1hdA==",
+        "f": "b64:WmluYyBwbGF0ZQ==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 7,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NS4w",
+        "question text": "Through the external circuit wires, what is the actual physical direction of <b>Electron Flow</b>?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='20' y='25' width='100' height='50' rx='6' fill='#e2e8f0' stroke='#475569'/><text x='70' y='55' text-anchor='middle' font-size='13' font-weight='700'>Mg (-)</text><path d='M 130 50 L 220 50' fill='none' stroke='#2563eb' stroke-width='3' stroke-dasharray='6,4'/><polygon points='220,44 232,50 220,56' fill='#2563eb'/><text x='175' y='40' text-anchor='middle' font-size='11' font-weight='700' fill='#2563eb'>e&#8315; direction</text><rect x='240' y='25' width='100' height='50' rx='6' fill='#fed7aa' stroke='#c2410c'/><text x='290' y='55' text-anchor='middle' font-size='13' font-weight='700' fill='#7c2d12'>Cu (+)</text></svg>",
+        "a": "b64:RnJvbSBDb3BwZXIgKCspIHRvIE1hZ25lc2l1bSAoLSk=",
+        "b": "b64:RnJvbSB0aGUgbGVtb24ganVpY2UgdG8gdGhlIGNsb2NrIGRpc3BsYXk=",
+        "c": "b64:RWxlY3Ryb25zIGRvIG5vdCBtb3ZlIHRocm91Z2ggd2lyZXMgYXQgYWxs",
+        "d": "b64:SW4gYSByYW5kb20gYmFjay1hbmQtZm9ydGggZGlyZWN0aW9uIGNvbnRpbnVvdXNseQ==",
+        "e": "b64:RnJvbSBOZWdhdGl2ZSB0ZXJtaW5hbCAoTWcpIHRvIFBvc2l0aXZlIHRlcm1pbmFsIChDdSk=",
+        "f": "b64:RnJvbSB0aGUgcG9zaXRpdmUgdGVybWluYWwgZGlyZWN0bHkgaW50byB0aGUgYWly",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 8,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "By standard historical physics convention, what is the direction of <b>Conventional Current</b>?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fef2f2;'><rect x='20' y='25' width='100' height='50' rx='6' fill='#fed7aa' stroke='#c2410c'/><text x='70' y='55' text-anchor='middle' font-size='13' font-weight='700' fill='#7c2d12'>Cu (+)</text><path d='M 130 50 L 220 50' fill='none' stroke='#dc2626' stroke-width='3'/><polygon points='220,44 232,50 220,56' fill='#dc2626'/><text x='175' y='40' text-anchor='middle' font-size='11' font-weight='700' fill='#dc2626'>Current (I)</text><rect x='240' y='25' width='100' height='50' rx='6' fill='#e2e8f0' stroke='#475569'/><text x='290' y='55' text-anchor='middle' font-size='13' font-weight='700'>Mg (-)</text></svg>",
+        "a": "b64:RnJvbSBOZWdhdGl2ZSAoLSkgdG8gUG9zaXRpdmUgKCsp",
+        "b": "b64:RnJvbSBpbnNpZGUgdGhlIGxlbW9uIG91dCB0aHJvdWdoIHRoZSB0YWJsZQ==",
+        "c": "b64:RnJvbSBQb3NpdGl2ZSAoKykgdG8gTmVnYXRpdmUgKC0p",
+        "d": "b64:RnJvbSB0aGUgZ3JvdW5kIGludG8gdGhlIGJhdHRlcnk=",
+        "e": "b64:SW4gdGhlIGV4YWN0IHNhbWUgZGlyZWN0aW9uIGFzIGVsZWN0cm9uIG1vdmVtZW50",
+        "f": "b64:SXQgYWx0ZXJuYXRlcyBkaXJlY3Rpb24gZXZlcnkgc2Vjb25k",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 9,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "In Lab Test 2, what happens when the alligator clips to the red LED are connected with <b>reverse polarity</b> (Cu to short leg, Mg to long leg)?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fef2f2;'><circle cx='70' cy='50' r='24' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='70' y='55' text-anchor='middle' font-size='12' font-weight='800' fill='#dc2626'>LED</text><text x='130' y='42' font-size='12' font-weight='700' fill='#991b1b'>Reverse Polarity Connection</text><text x='130' y='62' font-size='11' fill='#475569'>Does the LED illuminate?</text><text x='310' y='58' text-anchor='middle' font-size='24' font-weight='800' fill='#dc2626'>&#10006;</text></svg>",
+        "a": "b64:VGhlIExFRCBnbG93cyB0d2ljZSBhcyBicmlnaHQ=",
+        "b": "b64:VGhlIExFRCB3aWxsIG5vdCBsaWdodCB1cA==",
+        "c": "b64:VGhlIGxlbW9uIGJhdHRlcnkgYmVnaW5zIHRvIGJvaWw=",
+        "d": "b64:VGhlIGRpZ2l0YWwgY2xvY2sgdHVybnMgb24gYXV0b21hdGljYWxseQ==",
+        "e": "b64:VGhlIGNvcHBlciBzdHJpcCBjaGFuZ2VzIGludG8gbWFnbmVzaXVt",
+        "f": "b64:VGhlIHdpcmVzIHBlcm1hbmVudGx5IG1lbHQ=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 10,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "What defines a <b>Series Circuit</b>?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='20' y='20' width='320' height='60' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='1.5'/><circle cx='60' cy='50' r='12' fill='#dbeafe'/><text x='60' y='54' text-anchor='middle' font-size='11' font-weight='700' fill='#1d4ed8'>1</text><line x1='72' y1='50' x2='168' y2='50' stroke='#2563eb' stroke-width='2'/><circle cx='180' cy='50' r='12' fill='#dbeafe'/><text x='180' y='54' text-anchor='middle' font-size='11' font-weight='700' fill='#1d4ed8'>2</text><line x1='192' y1='50' x2='288' y2='50' stroke='#2563eb' stroke-width='2'/><circle cx='300' cy='50' r='12' fill='#dbeafe'/><text x='300' y='54' text-anchor='middle' font-size='11' font-weight='700' fill='#1d4ed8'>3</text><text x='180' y='90' text-anchor='middle' font-size='10' font-weight='600' fill='#475569'>Single continuous path for charges</text></svg>",
+        "a": "b64:QSBjaXJjdWl0IHdpdGggYSBzaW5nbGUgY29udGludW91cyBwYXRoIGZvciBjaGFyZ2VzIHRvIGZsb3c=",
+        "b": "b64:QSBjaXJjdWl0IHRoYXQgY29udGFpbnMgbXVsdGlwbGUgaW5kZXBlbmRlbnQgYnJhbmNoIHBhdGhz",
+        "c": "b64:QSBjaXJjdWl0IHRoYXQgb25seSBmdW5jdGlvbnMgd2hlbiBzdWJtZXJnZWQgaW4gc2FsdCB3YXRlcg==",
+        "d": "b64:QSBjaXJjdWl0IHdoZXJlIGFsbCBwb3NpdGl2ZSB0ZXJtaW5hbHMgYXJlIGNvbm5lY3RlZCB0byBlYWNoIG90aGVy",
+        "e": "b64:QSBjaXJjdWl0IHRoYXQgaGFzIG5vIGNvbmR1Y3RpdmUgd2lyZXM=",
+        "f": "b64:QSBjaXJjdWl0IHRoYXQgcHJvZHVjZXMgemVybyBlbGVjdHJpY2FsIGN1cnJlbnQ=",
+        "_variation_on": true
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

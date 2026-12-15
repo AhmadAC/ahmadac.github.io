@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Power: Magnesium-Copper Lemon Battery</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --page-bg: #f8fafc;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+      padding: 24px;
+    }
+
+    .sheet-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Header */
+    .header-box {
+      border: 2px solid #e2e8f0;
+      border-left: 8px solid #ca8a04;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: #fefce8;
+    }
+
+    .header-text h1 {
+      font-size: 1.55rem;
+      color: #854d0e;
+      font-weight: 700;
+    }
+
+    .header-text h2 {
+      font-size: 1.1rem;
+      color: #a16207;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Section Headings with inline SVGs */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin: 32px 0 16px 0;
+      font-weight: 700;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Word Bank Cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Vertically stacked card header to prevent text clumping */
+    .vocab-head {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      gap: 2px;
+    }
+
+    .vocab-en {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.95rem;
+    }
+
+    .vocab-cn {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .vocab-unit {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      align-self: flex-start;
+    }
+
+    .vocab-def-en {
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .vocab-def-cn {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Materials Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    /* Diagram Panels */
+    .diagram-panel {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 8px;
+    }
+
+    /* Section 4 Circuit Comparison Cards */
+    .circuit-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .compare-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .compare-card h4 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* Section 5 Lab Table */
+    .table-container {
+      margin-top: 12px;
+      overflow-x: auto;
+      clear: both;
+    }
+
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .lab-table th, .lab-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .lab-table th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Section 6 Interactive MCQ */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--primary-light);
+      border-radius: 8px;
+    }
+
+    .score-badge {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .mcq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mcq-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .mcq-prompt {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .mcq-prompt-cn {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease-in-out;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .option-btn .btn-indicator {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Option feedback states */
+    .option-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--success) !important;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .btn-indicator {
+      border-color: var(--success);
+      background: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg) !important;
+      border-color: var(--error) !important;
+      color: var(--error) !important;
+    }
+
+    .option-btn.wrong .btn-indicator {
+      border-color: var(--error);
+      background: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      display: none;
+    }
+
+    .feedback-box.show-correct {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .feedback-box.show-wrong {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sheet-wrapper">
+
+  <!-- Header Banner -->
+  <header class="header-box">
+    <div class="header-text">
+      <h1>Fruit Power: Magnesium-Copper Lemon Battery</h1>
+      <h2>水果发电：镁-铜柠檬电池实验</h2>
+    </div>
+    <!-- Clean Lemon SVG -->
+    <svg width="68" height="68" viewBox="0 0 100 100" aria-label="Lemon graphic">
+      <ellipse cx="50" cy="50" rx="40" ry="28" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" transform="rotate(-15 50 50)"/>
+      <path d="M 12 51 Q 7 49 12 47" stroke="#ca8a04" stroke-width="2.5" fill="none"/>
+      <path d="M 88 53 Q 93 51 88 49" stroke="#ca8a04" stroke-width="2.5" fill="none"/>
+      <path d="M 66 23 Q 76 13 83 20 Q 77 31 66 23" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+    </svg>
+  </header>
+
+  <!-- SECTION 1: WORD BANK (INCLUDES VOLTAGE & CURRENT) -->
+  <section>
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>1. Word Bank & Key Definitions | 核心词汇与释义</span>
+    </div>
+
+    <div class="vocab-grid">
+      <!-- Voltage -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Voltage (V)</span>
+          <span class="vocab-cn">电压</span>
+          <span class="vocab-unit">Unit: Volt (伏特, V)</span>
+        </div>
+        <div class="vocab-def-en">The electrical "push" or potential difference that drives charges through a circuit.</div>
+        <div class="vocab-def-cn">推动电荷在电路中流动的“推力”或电势差。</div>
+      </div>
+
+      <!-- Current -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Current (I)</span>
+          <span class="vocab-cn">电流</span>
+          <span class="vocab-unit">Unit: Ampere (安培, A / mA)</span>
+        </div>
+        <div class="vocab-def-en">The rate at which electric charges flow past a point in a circuit per second.</div>
+        <div class="vocab-def-cn">单位时间内流经导线截面的电荷量（电荷流动的快慢）。</div>
+      </div>
+
+      <!-- Magnesium -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Magnesium Strip (Mg)</span>
+          <span class="vocab-cn">镁条 (负极 Anode)</span>
+        </div>
+        <div class="vocab-def-en">Reactive metal. It oxidizes, loses electrons, and acts as the negative terminal (-).</div>
+        <div class="vocab-def-cn">活泼金属，容易失去电子，在电池中充当负极 (-)。</div>
+      </div>
+
+      <!-- Copper -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Copper Strip (Cu)</span>
+          <span class="vocab-cn">铜片 (正极 Cathode)</span>
+        </div>
+        <div class="vocab-def-en">Less reactive metal. Electrons travel toward it; acts as the positive terminal (+).</div>
+        <div class="vocab-def-cn">较不活泼金属，接收外部传来的电子，充当正极 (+)。</div>
+      </div>
+
+      <!-- Electrolyte -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Electrolyte</span>
+          <span class="vocab-cn">电解质</span>
+        </div>
+        <div class="vocab-def-en">Conductive solution with mobile ions (citric acid in lemon) that completes internal circuit.</div>
+        <div class="vocab-def-cn">含有自由移动离子的导电溶液（柠檬中的柠檬酸），连通内部回路。</div>
+      </div>
+
+      <!-- Electron Flow -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Electron Flow</span>
+          <span class="vocab-cn">电子流 (从 - 到 +)</span>
+        </div>
+        <div class="vocab-def-en">The actual physical movement of electrons from <b>Negative (-) to Positive (+)</b>.</div>
+        <div class="vocab-def-cn">电子实际物理移动路径：从<b>负极 (-) 流向 正极 (+)</b>。</div>
+      </div>
+
+      <!-- Conventional Current -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Conventional Current</span>
+          <span class="vocab-cn">习惯电流 (从 + 到 -)</span>
+        </div>
+        <div class="vocab-def-en">Standard circuit convention: assumed direction of positive charge from <b>Positive (+) to Negative (-)</b>.</div>
+        <div class="vocab-def-cn">传统物理规定方向：正电荷从<b>正极 (+) 流向 负极 (-)</b>。</div>
+      </div>
+
+      <!-- Series Circuit -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Series Circuit</span>
+          <span class="vocab-cn">串联电路</span>
+        </div>
+        <div class="vocab-def-en">Single path for charges. <b>Voltages add together (V_total = V₁ + V₂)</b>.</div>
+        <div class="vocab-def-cn">电荷沿单一路线流动。<b>总电压相加</b>，提供更高电压驱动负载。</div>
+      </div>
+
+      <!-- Parallel Circuit -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Parallel Circuit</span>
+          <span class="vocab-cn">并联电路</span>
+        </div>
+        <div class="vocab-def-en">Multiple branch paths. Voltage across each branch stays identical.</div>
+        <div class="vocab-def-cn">电路有多条分支回路。各分支两端电压相等。</div>
+      </div>
+
+      <!-- Digital Clock & LED -->
+      <div class="vocab-card">
+        <div class="vocab-head">
+          <span class="vocab-en">Digital Clock & LED</span>
+          <span class="vocab-cn">数字时钟与LED</span>
+        </div>
+        <div class="vocab-def-en">Polarized electrical loads requiring correct (+ / -) orientation to operate.</div>
+        <div class="vocab-def-cn">具有极性要求的用电器，只有正负极接对时才能工作。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MATERIALS -->
+  <section>
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>2. Materials Checklist | 实验器材准备</span>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>1 Fresh Lemon (新鲜柠檬 1只)</span>
+      </div>
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>1 Magnesium Strip (镁条, -)</span>
+      </div>
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>1 Copper Strip (铜片, +)</span>
+      </div>
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>2 Alligator Clip Wires (鳄鱼夹导线)</span>
+      </div>
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>1 Low-Voltage Red LED (低压红光LED)</span>
+      </div>
+      <div class="check-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>1 Low-Power Digital Clock (低功耗数字时钟)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FIXED MAIN DIAGRAM SVG -->
+  <section>
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      <span>3. Circuit Diagram & Current Comparison | 实验电路与电流方向对比图</span>
+    </div>
+
+    <div class="diagram-panel">
+      <!-- Generous viewBox 860 x 500 to guarantee NO text collision -->
+      <svg viewBox="0 0 860 500" width="100%" height="auto" style="font-family: system-ui, -apple-system, sans-serif;">
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb" />
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626" />
+          </marker>
+        </defs>
+
+        <!-- TOP FLOW DIRECTION BANNERS (Y: 20 to 75) -->
+        <!-- Blue Electron Flow Indicator (Left side) -->
+        <g id="electron-indicator">
+          <rect x="70" y="22" width="280" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+          <text x="210" y="42" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="middle">
+            e⁻ Flow / 电子流 ( - ➔ + )
+          </text>
+          <path d="M 120 62 L 290 62" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+        </g>
+
+        <!-- Red Conventional Current Indicator (Right side) -->
+        <g id="conventional-indicator">
+          <rect x="510" y="22" width="280" height="30" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+          <text x="650" y="42" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">
+            Conventional Current / 习惯电流 ( + ➔ - )
+          </text>
+          <path d="M 740 62 L 570 62" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+        </g>
+
+        <!-- CENTER LOAD: DIGITAL CLOCK (Y: 85 to 145) -->
+        <g id="clock-load" transform="translate(430, 115)">
+          <rect x="-55" y="-30" width="110" height="56" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+          <rect x="-45" y="-22" width="90" height="40" rx="4" fill="#22c55e" opacity="0.9"/>
+          <text x="0" y="4" font-size="20" font-family="monospace" font-weight="bold" fill="#022c22" text-anchor="middle">12:00</text>
+          <text x="0" y="42" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Digital Clock (数字时钟)</text>
+          <text x="0" y="56" font-size="10" fill="#64748b" text-anchor="middle">or Red LED (或红光二极管)</text>
+        </g>
+
+        <!-- WIRES CONNECTING LOAD TO STRIPS -->
+        <!-- Negative wire (Dark slate) from Mg (X:240, Y:220) to Clock left (X:375, Y:115) -->
+        <path d="M 240 220 L 240 115 L 375 115" fill="none" stroke="#334155" stroke-width="3.5"/>
+        <!-- Positive wire (Red) from Cu (X:620, Y:220) to Clock right (X:485, Y:115) -->
+        <path d="M 620 220 L 620 115 L 485 115" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+
+        <!-- TERMINAL LABELS ABOVE STRIPS (Y: 155 to 200) -->
+        <g id="mg-label">
+          <text x="240" y="165" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Magnesium (Mg)</text>
+          <text x="240" y="185" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Anode / 负极 (-)</text>
+          <!-- Negative badge -->
+          <circle cx="240" cy="210" r="13" fill="#475569"/>
+          <text x="240" y="217" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">-</text>
+        </g>
+
+        <g id="cu-label">
+          <text x="620" y="165" font-size="14" font-weight="bold" fill="#7c2d12" text-anchor="middle">Copper (Cu)</text>
+          <text x="620" y="185" font-size="12" font-weight="600" fill="#9a3412" text-anchor="middle">Cathode / 正极 (+)</text>
+          <!-- Positive badge -->
+          <circle cx="620" cy="210" r="13" fill="#c2410c"/>
+          <text x="620" y="216" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">+</text>
+        </g>
+
+        <!-- LEMON BASE (Y: 260 to 470) -->
+        <g id="lemon-body">
+          <ellipse cx="430" cy="365" rx="280" ry="105" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+          <ellipse cx="430" cy="365" rx="245" ry="85" fill="#fef9c3" stroke="#facc15" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="430" y="380" font-size="15" font-weight="bold" fill="#854d0e" text-anchor="middle">Citric Acid Electrolyte / 柠檬酸电解质溶液</text>
+          <text x="430" y="405" font-size="12" fill="#a16207" text-anchor="middle">Hydrogen ions (H⁺) take electrons at the copper surface / 氢离子在铜极获得电子释放微量氢气泡</text>
+        </g>
+
+        <!-- ELECTRODE METAL STRIPS INSERTED INTO LEMON -->
+        <!-- Magnesium Strip -->
+        <g id="mg-strip">
+          <rect x="210" y="235" width="60" height="140" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+          <text x="240" y="275" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">Mg</text>
+          <text x="240" y="295" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Strip</text>
+          <text x="240" y="315" font-size="11" fill="#475569" text-anchor="middle">镁条</text>
+        </g>
+
+        <!-- Copper Strip -->
+        <g id="cu-strip">
+          <rect x="590" y="235" width="60" height="140" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
+          <text x="620" y="275" font-size="16" font-weight="bold" fill="#7c2d12" text-anchor="middle">Cu</text>
+          <text x="620" y="295" font-size="11" font-weight="600" fill="#9a3412" text-anchor="middle">Strip</text>
+          <text x="620" y="315" font-size="11" fill="#c2410c" text-anchor="middle">铜片</text>
+        </g>
+      </svg>
+
+      <div class="diagram-caption">
+        <b>Key Takeaway / 关键概念:</b> Physical <b>electrons</b> travel from <b>Mg (-) to Cu (+)</b> through the external circuit. <b>Conventional Current</b> is standardly defined from <b>Cu (+) to Mg (-)</b>.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CIRCUITS (SERIES VS PARALLEL WITH NO OVERLAP) -->
+  <section>
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="8" rx="2"/>
+        <rect x="2" y="14" width="20" height="8" rx="2"/>
+        <line x1="6" y1="6" x2="6.01" y2="6"/>
+        <line x1="6" y1="18" x2="6.01" y2="18"/>
+      </svg>
+      <span>4. Understanding Circuits: Series vs. Parallel | 串联与并联电路对比</span>
+    </div>
+
+    <div class="circuit-compare">
+      <!-- Series Card (Clean bridge wire routed below to avoid load) -->
+      <div class="compare-card">
+        <h4>Series Circuit (串联回路) — Cut 1 Lemon in Half</h4>
+        <svg viewBox="0 0 380 200" width="100%" height="auto" style="font-family: system-ui, sans-serif;">
+          <!-- Lemon 1 (Left) -->
+          <ellipse cx="95" cy="140" rx="55" ry="32" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+          <rect x="65" y="90" width="16" height="45" fill="#cbd5e1" stroke="#475569"/>
+          <text x="73" y="82" font-size="10" font-weight="bold" text-anchor="middle">Mg(-)</text>
+
+          <rect x="110" y="90" width="16" height="45" fill="#fed7aa" stroke="#c2410c"/>
+          <text x="118" y="82" font-size="10" font-weight="bold" fill="#7c2d12" text-anchor="middle">Cu(+)</text>
+
+          <!-- Lemon 2 (Right) -->
+          <ellipse cx="285" cy="140" rx="55" ry="32" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+          <rect x="255" y="90" width="16" height="45" fill="#cbd5e1" stroke="#475569"/>
+          <text x="263" y="82" font-size="10" font-weight="bold" text-anchor="middle">Mg(-)</text>
+
+          <rect x="300" y="90" width="16" height="45" fill="#fed7aa" stroke="#c2410c"/>
+          <text x="308" y="82" font-size="10" font-weight="bold" fill="#7c2d12" text-anchor="middle">Cu(+)</text>
+
+          <!-- BRIDGE WIRE: cleanly dips between strips, well below the load -->
+          <path d="M 126 125 C 160 170 220 170 255 125" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="190" y="180" font-size="10" font-weight="bold" fill="#1e40af" text-anchor="middle">Bridge Wire (中间串联线)</text>
+
+          <!-- LOAD at top with dedicated clearance -->
+          <g transform="translate(190, 30)">
+            <circle cx="0" cy="0" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="0" y="4" font-size="9" font-weight="bold" fill="#b91c1c" text-anchor="middle">LOAD</text>
+          </g>
+
+          <!-- Wires to Load -->
+          <path d="M 73 90 L 73 30 L 174 30" fill="none" stroke="#334155" stroke-width="2"/>
+          <path d="M 308 90 L 308 30 L 206 30" fill="none" stroke="#dc2626" stroke-width="2"/>
+        </svg>
+        <p style="font-size: 0.82rem; color: #334155; margin-top: 6px;">
+          <b>Single Loop:</b> Cu(+) of cell 1 connects to Mg(-) of cell 2.<br>
+          <b>Result:</b> Voltages add together (1.6V + 1.6V ≈ 3.2V)! Powers the clock or LED brightly.
+          <br><span style="color: #64748b;">单回路相连：总电压翻倍相加，提供强劲推力驱动用电器。</span>
+        </p>
+      </div>
+
+      <!-- Parallel Card -->
+      <div class="compare-card">
+        <h4>Parallel Circuit (并联回路)</h4>
+        <svg viewBox="0 0 380 200" width="100%" height="auto" style="font-family: system-ui, sans-serif;">
+          <!-- Branch 1 -->
+          <rect x="90" y="45" width="200" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,4"/>
+          <text x="190" y="70" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Branch 1 / 支路一 (Cell 1)</text>
+
+          <!-- Branch 2 -->
+          <rect x="90" y="115" width="200" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,4"/>
+          <text x="190" y="140" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Branch 2 / 支路二 (Cell 2)</text>
+
+          <!-- Left Busbar (-) -->
+          <line x1="50" y1="65" x2="90" y2="65" stroke="#334155" stroke-width="2.5"/>
+          <line x1="50" y1="135" x2="90" y2="135" stroke="#334155" stroke-width="2.5"/>
+          <line x1="50" y1="65" x2="50" y2="135" stroke="#334155" stroke-width="2.5"/>
+          <line x1="50" y1="100" x2="20" y2="100" stroke="#334155" stroke-width="2.5"/>
+          <text x="20" y="90" font-size="11" font-weight="bold" fill="#334155">(-)</text>
+
+          <!-- Right Busbar (+) -->
+          <line x1="290" y1="65" x2="330" y2="65" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="290" y1="135" x2="330" y2="135" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="330" y1="65" x2="330" y2="135" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="330" y1="100" x2="360" y2="100" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="350" y="90" font-size="11" font-weight="bold" fill="#dc2626">(+)</text>
+
+          <text x="190" y="180" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Independent Multiple Paths (多支路独立)</text>
+        </svg>
+        <p style="font-size: 0.82rem; color: #334155; margin-top: 6px;">
+          <b>Separate Branches:</b> All (+) terminals join; all (-) join.<br>
+          <b>Result:</b> Voltage stays the same (1.6V), but battery capacity lasts longer.
+          <br><span style="color: #64748b;">各支路独立：电压保持不变，但供电持久度增加。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: LAB TABLE (1 LEMON ONLY) -->
+  <section style="clear: both; margin-top: 30px;">
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <path d="M9 11l3 3L22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      <span>5. Hands-on Lab: 1-Lemon Circuit Tests | 单只柠檬实验记录表</span>
+    </div>
+
+    <div class="table-container">
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th style="width: 32%;">Test Setup (实验配置)</th>
+            <th style="width: 22%;">Device (测试负载)</th>
+            <th style="width: 23%;">Prediction (实验预测)</th>
+            <th style="width: 23%;">Observation (实际观察)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <b>Test 1: Whole Lemon (Forward Polarity)</b><br>
+              <span style="font-size:0.8rem; color:#64748b;">整只柠檬：Cu接LED长引脚(+)，Mg接短引脚(-)</span>
+            </td>
+            <td>Red LED (红色LED小灯)</td>
+            <td>Will light / Won't light<br><span style="color:#64748b;">亮 / 不亮</span></td>
+            <td>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Test 2: Whole Lemon (Reverse Polarity)</b><br>
+              <span style="font-size:0.8rem; color:#64748b;">反接测试：Cu接LED短引脚(-)，Mg接长引脚(+)</span>
+            </td>
+            <td>Red LED (红色LED小灯)</td>
+            <td>Will light / Won't light<br><span style="color:#64748b;">亮 / 不亮</span></td>
+            <td>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Test 3: Whole Lemon with Clock</b><br>
+              <span style="font-size:0.8rem; color:#64748b;">整只柠檬驱动：按正确正负极连接数字时钟</span>
+            </td>
+            <td>Digital Clock (数字时钟)</td>
+            <td>Screen turns on? (Yes / No)<br><span style="color:#64748b;">屏幕是否显示?</span></td>
+            <td>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Test 4: Cut Lemon in Half in SERIES</b><br>
+              <span style="font-size:0.8rem; color:#64748b;">单颗柠檬切半：两半块串联 (Cu₁连Mg₂)</span>
+            </td>
+            <td>LED or Clock (LED或时钟)</td>
+            <td>Brighter / Dimmer?<br><span style="color:#64748b;">更亮 / 更暗?</span></td>
+            <td>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE MCQ (WITH REAL-TIME FEEDBACK) -->
+  <section style="margin-top: 30px;">
+    <div class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>6. Interactive Multiple Choice Assessment | 互动选择题评估</span>
+    </div>
+
+    <!-- Live Score Tracker -->
+    <div class="quiz-header">
+      <span style="font-size: 0.9rem; color: #1e3a8a; font-weight: 600;">
+        Click an option to test your understanding / 点击选项获取即时反馈：
+      </span>
+      <span class="score-badge" id="quiz-score">Score: 0 / 5</span>
+    </div>
+
+    <div class="mcq-container">
+      <!-- Q1 -->
+      <div class="mcq-card" data-qid="1" data-correct="B">
+        <div class="mcq-prompt">1. In this lemon battery, why does the Magnesium (Mg) strip act as the negative terminal (-)?</div>
+        <div class="mcq-prompt-cn">在柠檬电池中，为什么镁条 (Mg) 充当电池的负极 (-)？</div>
+        <div class="mcq-options">
+          <button class="option-btn" data-opt="A"><span class="btn-indicator"></span><span>A. It attracts positive protons from copper / 吸引铜的正离子</span></button>
+          <button class="option-btn" data-opt="B"><span class="btn-indicator"></span><span>B. It is more reactive and easily loses electrons / 镁更活泼且容易失去电子</span></button>
+          <button class="option-btn" data-opt="C"><span class="btn-indicator"></span><span>C. It contains acidic juice inside its metal / 镁金属内部含有酸</span></button>
+          <button class="option-btn" data-opt="D"><span class="btn-indicator"></span><span>D. It stops electrical current from moving / 镁阻止电流流动</span></button>
+        </div>
+        <div class="feedback-box" id="fb-1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="mcq-card" data-qid="2" data-correct="A">
+        <div class="mcq-prompt">2. What is the fundamental difference between electron flow and conventional current?</div>
+        <div class="mcq-prompt-cn">电子流 (Electron Flow) 与习惯电流 (Conventional Current) 的根本区别是什么？</div>
+        <div class="mcq-options">
+          <button class="option-btn" data-opt="A"><span class="btn-indicator"></span><span>A. Electron flow is (- to +); Conventional current is (+ to -)</span></button>
+          <button class="option-btn" data-opt="B"><span class="btn-indicator"></span><span>B. Conventional current is (- to +); Electron flow is (+ to -)</span></button>
+          <button class="option-btn" data-opt="C"><span class="btn-indicator"></span><span>C. Both flow in the exact same direction / 两者方向完全相同</span></button>
+          <button class="option-btn" data-opt="D"><span class="btn-indicator"></span><span>D. Electrons only move in parallel circuits / 电子仅在并联中流动</span></button>
+        </div>
+        <div class="feedback-box" id="fb-2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="mcq-card" data-qid="3" data-correct="C">
+        <div class="mcq-prompt">3. Which scientific units are used to measure Voltage and Current?</div>
+        <div class="mcq-prompt-cn">用于测量电压 (Voltage) 和电流 (Current) 的法定科学单位分别是什么？</div>
+        <div class="mcq-options">
+          <button class="option-btn" data-opt="A"><span class="btn-indicator"></span><span>A. Kilograms (kg) and Meters (m) / 千克与米</span></button>
+          <button class="option-btn" data-opt="B"><span class="btn-indicator"></span><span>B. Degrees Celsius (°C) and Newtons (N) / 摄氏度与牛顿</span></button>
+          <button class="option-btn" data-opt="C"><span class="btn-indicator"></span><span>C. Volts (V) for voltage, and Amperes (A) for current / 伏特 (V) 与安培 (A)</span></button>
+          <button class="option-btn" data-opt="D"><span class="btn-indicator"></span><span>D. Watts (W) and Liters (L) / 瓦特与升</span></button>
+        </div>
+        <div class="feedback-box" id="fb-3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="mcq-card" data-qid="4" data-correct="A">
+        <div class="mcq-prompt">4. You cut your single lemon in half and connect the two halves in SERIES. What happens?</div>
+        <div class="mcq-prompt-cn">若将唯一的一只柠檬切成两半并在电路中串联 (Series)，会产生什么结果？</div>
+        <div class="mcq-options">
+          <button class="option-btn" data-opt="A"><span class="btn-indicator"></span><span>A. Total voltage adds up (V₁ + V₂ ≈ 3.2V) to easily power the clock / 总电压相加翻倍</span></button>
+          <button class="option-btn" data-opt="B"><span class="btn-indicator"></span><span>B. Voltage drops immediately to zero / 电压瞬间降为零</span></button>
+          <button class="option-btn" data-opt="C"><span class="btn-indicator"></span><span>C. Current reverses direction every second / 电流方向每秒逆转</span></button>
+          <button class="option-btn" data-opt="D"><span class="btn-indicator"></span><span>D. The lemon stops conducting completely / 柠檬完全丧失导电能力</span></button>
+        </div>
+        <div class="feedback-box" id="fb-4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="mcq-card" data-qid="5" data-correct="B">
+        <div class="mcq-prompt">5. Why does the LED fail to light up when the alligator clips are reversed?</div>
+        <div class="mcq-prompt-cn">当鳄鱼夹正负极接反时，为什么发光二极管 (LED) 无法被点亮？</div>
+        <div class="mcq-options">
+          <button class="option-btn" data-opt="A"><span class="btn-indicator"></span><span>A. The lemon stops producing acid / 柠檬立刻停止产生酸液</span></button>
+          <button class="option-btn" data-opt="B"><span class="btn-indicator"></span><span>B. The LED is a diode with polarity; current only flows one way / 二极管具单向导电性</span></button>
+          <button class="option-btn" data-opt="C"><span class="btn-indicator"></span><span>C. The copper strip turns into magnesium / 铜片变成了镁片</span></button>
+          <button class="option-btn" data-opt="D"><span class="btn-indicator"></span><span>D. The connecting wires instantly melt / 导线瞬间发生熔断</span></button>
+        </div>
+        <div class="feedback-box" id="fb-5"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Vanilla Interactive JS Engine -->
+<script>
+  (function() {
+    const explanations = {
+      1: "Correct! Magnesium has a higher oxidation potential than copper, so it loses electrons readily and serves as the anode (-). / 正确！镁活泼性强于铜，极易失去电子充当负极。",
+      2: "Correct! Electrons carry negative charge so they physically travel from (-) to (+). By historical convention, current is designated (+ to -). / 正确！带负电的电子实际从负极流向正极，而科学传统规定电流从正极流向负极。",
+      3: "Correct! Voltage is measured in Volts (V), representing potential difference; Current is measured in Amperes (A), representing charge flow rate. / 正确！电压单位是伏特(V)，电流单位是安培(A)。",
+      4: "Correct! In a series circuit, cell potentials sum together (V_total = V1 + V2), boosting the voltage high enough to run digital clocks reliably. / 正确！串联电路总电压相加，能够提供充足电势差驱动时钟正常工作。",
+      5: "Correct! An LED (Light-Emitting Diode) is a polarized semiconductor device that only conducts when forward-biased. / 正确！LED是具有单向导电特性的半导体器件，极性反接时截止不导电。"
+    };
+
+    let answered = {};
+
+    document.querySelectorAll('.mcq-card').forEach(card => {
+      const qid = card.getAttribute('data-qid');
+      const correctOpt = card.getAttribute('data-correct');
+      const buttons = card.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('fb-' + qid);
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosenOpt = btn.getAttribute('data-opt');
+          const isCorrect = (chosenOpt === correctOpt);
+
+          // Update answered tracker
+          answered[qid] = isCorrect;
+
+          // Style options
+          buttons.forEach(b => {
+            b.disabled = true;
+            b.classList.remove('correct', 'wrong');
+            if (b.getAttribute('data-opt') === correctOpt) {
+              b.classList.add('correct');
+            } else if (b === btn && !isCorrect) {
+              b.classList.add('wrong');
+            }
+          });
+
+          // Show feedback
+          feedback.className = 'feedback-box ' + (isCorrect ? 'show-correct' : 'show-wrong');
+          feedback.innerHTML = (isCorrect ? '<b>Correct! / 回答正确！</b> ' : '<b>Incorrect. / 回答错误。</b> ') + explanations[qid];
+
+          // Update Score
+          const score = Object.values(answered).filter(Boolean).length;
+          document.getElementById('quiz-score').textContent = 'Score: ' + score + ' / 5';
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
