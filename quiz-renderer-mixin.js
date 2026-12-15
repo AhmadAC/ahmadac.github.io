@@ -1,4 +1,3 @@
-
 // quiz-renderer-mixin.js - Main Quiz Renderer Mixin Orchestrator
 
 import { normalizeQuizData, quizIndex } from './quiz-data.js?v=2.2';
@@ -13,7 +12,8 @@ import {
     createElementTileSVG, 
     createBohrModelSVG, 
     createLewisStructureSVG, 
-    expandDiagramShortcodesAndTags 
+    expandDiagramShortcodesAndTags,
+    normalizeSvgSuperscripts
 } from './utils.js?v=2.2';
 import { setupAtomBuilderUI } from './atom-builder-ui.js?v=2.2';
 import { setupMultipleChoiceUI, setupClassSelectionUI, setupComplexMatchingUI } from './question-renderers.js?v=2.2';
@@ -542,6 +542,7 @@ export const QuizRendererMixin = {
             }
 
             if (svgMarkup) {
+                svgMarkup = normalizeSvgSuperscripts(svgMarkup);
                 const isTileSvg = /viewBox=["']0 0 120 140["']/i.test(svgMarkup) || /class=["'][^"']*element-tile-svg/i.test(svgMarkup);
                 if (isTileSvg) {
                     header += `<div class="question-tile-wrapper">${svgMarkup}</div>`;

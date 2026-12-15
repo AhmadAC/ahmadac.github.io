@@ -85,7 +85,7 @@ export function renderStickyBank(qIdx) {
         let btn = document.createElement('button');
         btn.className = 'word-bank-btn';
         if (this.selectedBankWord === word) btn.classList.add('selected');
-        btn.innerHTML = word; 
+        btn.innerHTML = `<span class="rich-text-inline">${word}</span>`;
 
         btn.onclick = () => {
             if (this.selectedSlot) {
@@ -120,7 +120,7 @@ export function fillSlotWithWord(qIdx, slotIdx, word, providedSlotEl = null) {
     const targetSlotEl = providedSlotEl || this.selectedSlot?.element || this.root.querySelector(`[data-question-index="${qIdx}"] [data-slot-index="${slotIdx}"]`);
 
     if (targetSlotEl) {
-        targetSlotEl.innerHTML = word; 
+        targetSlotEl.innerHTML = `<span class="rich-text-inline">${word}</span>`;
         targetSlotEl.className = "answer-slot filled";
     }
 

@@ -1,6 +1,6 @@
 // submission-mixin.js
 
-import { triggerConfetti, formatDisplayString, cleanQuizTitle, hideFloatingTextPopup } from './utils.js?v=2.2';
+import { triggerConfetti, formatPlainTextString, cleanQuizTitle, hideFloatingTextPopup } from './utils.js?v=2.2';
 
 const getQuestionText = (q) => {
     if (!q || typeof q !== 'object') return "";
@@ -180,7 +180,7 @@ export const SubmissionMixin = {
                                 slotEl.className = "answer-slot correct";
                             } else {
                                 slotEl.className = "answer-slot incorrect";
-                                slotEl.innerHTML = `${s.current || 'Empty'} (Req: ${actualCorrect})`;
+                                slotEl.innerHTML = `<span class="rich-text-inline">${s.current || 'Empty'} (Req: ${actualCorrect})</span>`;
                             }
                         }
                     });
@@ -263,7 +263,7 @@ export const SubmissionMixin = {
         
         this.saveResult(this.currentQuizName, nameAns, classAns, totalScore, totalPossible);
 
-        const assignmentNameStr = formatDisplayString(cleanQuizTitle(this.currentQuizName)).replace(/<[^>]+>/g, '');
+        const assignmentNameStr = formatPlainTextString(cleanQuizTitle(this.currentQuizName));
         const summaryMsg = `Assignment: ${assignmentNameStr}\nStudent: ${nameAns} | Class: ${classAns}\nScore: ${totalScore}/${totalPossible} (${perc}%)`;
         const isZeroScore = (totalScore === 0 && totalPossible > 0);
 
@@ -589,7 +589,7 @@ export const SubmissionMixin = {
             file = null;
         }
 
-        const assignmentTitle = formatDisplayString(cleanQuizTitle(this.currentQuizName)).replace(/<[^>]+>/g, '');
+        const assignmentTitle = formatPlainTextString(cleanQuizTitle(this.currentQuizName));
         this._renderedResultImage = {
             dataUrl,
             blob,
@@ -666,7 +666,7 @@ export const SubmissionMixin = {
         
         const data = [
             { label: "Class", value: this.finalStudentClass },
-            { label: "HW", value: formatDisplayString(cleanQuizTitle(this.currentQuizName)).replace(/<[^>]+>/g, '') },
+            { label: "HW", value: formatPlainTextString(cleanQuizTitle(this.currentQuizName)) },
             { label: "Name", value: this.finalStudentName },
             { label: "Score", value: `${this.finalScore} / ${this.finalTotalPossible}` }
         ];

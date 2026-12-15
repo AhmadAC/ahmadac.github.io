@@ -1,9 +1,114 @@
-
-// chemistry-svg.js - Pure SVG generators for Periodic Table tiles, Bohr models, and Lewis structures
+// chemistry-svg.js - Pure SVG generators for Periodic Table tiles, Bohr models, Lewis structures, and SVG superscript normalization
 
 import { createMolecularLewisSVG } from './molecular-lewis-svg.js?v=2.2';
 
 export { createMolecularLewisSVG };
+
+export function normalizeSvgSuperscripts(svgStr) {
+    if (!svgStr || typeof svgStr !== 'string') return svgStr;
+    if (!/baseline-shift/i.test(svgStr)) return svgStr;
+    if (typeof DOMParser === 'undefined') return svgStr;
+
+    try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgStr, 'text/html');
+        const svgEl = doc.body && doc.body.querySelector('svg');
+        if (!svgEl) return svgStr;
+
+        const parseFontSize = (el, fallback) => {
+            if (!el) return fallback;
+            const attrSize = el.getAttribute('font-size');
+            if (attrSize) {
+                const parsed = parseFloat(attrSize);
+                if (!isNaN(parsed) && parsed > 0) return parsed;
+            }
+            const styleAttr = el.getAttribute('style') || '';
+            const styleMatch = styleAttr.match(/font-size\s*:\s*([0-9.]+)/i);
+            if (styleMatch) {
+                const parsed = parseFloat(styleMatch[1]);
+                if (!isNaN(parsed) && parsed > 0) return parsed;
+            }
+            return fallback;
+        };
+
+        const getBaselineShiftKind = (el) => {
+            if (!el || el.nodeType !== 1) return null;
+            const attr = (el.getAttribute('baseline-shift') || '').trim().toLowerCase();
+            if (attr === 'super' || attr === 'sub') return attr;
+            const styleAttr = el.getAttribute('style') || '';
+            const styleMatch = styleAttr.match(/baseline-shift\s*:\s*(super|sub)\b/i);
+            return styleMatch ? styleMatch[1].toLowerCase() : null;
+        };
+
+        const stripBaselineShift = (el) => {
+            el.removeAttribute('baseline-shift');
+            const styleAttr = el.getAttribute('style');
+            if (styleAttr && /baseline-shift/i.test(styleAttr)) {
+                const cleaned = styleAttr
+                    .replace(/baseline-shift\s*:\s*[^;]+;?/gi, '')
+                    .trim();
+                if (cleaned) el.setAttribute('style', cleaned);
+                else el.removeAttribute('style');
+            }
+        };
+
+        const addDy = (el, delta) => {
+            if (!delta) return;
+            const existing = parseFloat(el.getAttribute('dy') || '0');
+            const base = isNaN(existing) ? 0 : existing;
+            const next = Math.round((base + delta) * 100) / 100;
+            el.setAttribute('dy', String(next));
+        };
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const textElements = svgEl.querySelectorAll('text');
+
+        textElements.forEach((textEl) => {
+            const parentFontSize = parseFontSize(textEl, 14);
+            let pendingShift = 0;
+            const children = Array.from(textEl.childNodes);
+
+            children.forEach((node) => {
+                if (node.nodeType === 1 && node.tagName.toLowerCase() === 'tspan') {
+                    const kind = getBaselineShiftKind(node);
+                    if (kind) {
+                        stripBaselineShift(node);
+                        const shift = kind === 'super'
+                            ? -Math.round(parentFontSize * 0.36 * 10) / 10
+                            : Math.round(parentFontSize * 0.22 * 10) / 10;
+
+                        if (node.hasAttribute('y')) {
+                            addDy(node, shift);
+                        } else {
+                            addDy(node, shift + pendingShift);
+                        }
+                        pendingShift = -shift;
+                    } else {
+                        if (node.hasAttribute('y')) {
+                            pendingShift = 0;
+                        } else if (pendingShift !== 0) {
+                            addDy(node, pendingShift);
+                            pendingShift = 0;
+                        }
+                    }
+                } else if (node.nodeType === 3) {
+                    if (pendingShift !== 0 && node.nodeValue && node.nodeValue.length > 0) {
+                        const wrapper = doc.createElementNS(svgNS, 'tspan');
+                        wrapper.setAttribute('dy', String(Math.round(pendingShift * 100) / 100));
+                        wrapper.textContent = node.nodeValue;
+                        textEl.replaceChild(wrapper, node);
+                        pendingShift = 0;
+                    }
+                }
+            });
+        });
+
+        return svgEl.outerHTML;
+    } catch (e) {
+        console.error('normalizeSvgSuperscripts error:', e);
+        return svgStr;
+    }
+}
 
 export function createElementTileSVG(opts = {}) {
     const symbol = String(opts.symbol || "X");

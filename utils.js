@@ -9,6 +9,7 @@ export {
 } from './text-utils.js?v=2.2';
 
 export {
+    normalizeSvgSuperscripts,
     createElementTileSVG,
     createBohrModelSVG,
     createLewisStructureSVG,
@@ -17,7 +18,8 @@ export {
 
 export {
     renderMathToHtml,
-    formatDisplayString
+    formatDisplayString,
+    formatPlainTextString
 } from './math-formatter.js?v=2.2';
 
 export {

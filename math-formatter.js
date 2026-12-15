@@ -1,32 +1,31 @@
-// math-formatter.js - LaTeX math rendering, stacked fraction formatting, and SVG-safe display formatting
+// math-formatter.js - LaTeX math rendering, stacked fraction formatting, caret superscripts, and SVG-safe display formatting
 
-import { expandDiagramShortcodesAndTags } from './chemistry-svg.js?v=2.2';
+import { expandDiagramShortcodesAndTags, normalizeSvgSuperscripts } from './chemistry-svg.js?v=2.2';
 
 export function renderMathToHtml(text) {
     if (!text || typeof text !== 'string') return "";
 
-    const supMap = {
-        '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
-        '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
-        '+': '⁺', '-': '⁻'
-    };
+    const protectedBlocks = [];
+    text = text.replace(/(<svg[\s\S]*?<\/svg>|<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>)/gi, (match) => {
+        const idx = protectedBlocks.length;
+        const normalized = /^<svg\b/i.test(match) ? normalizeSvgSuperscripts(match) : match;
+        protectedBlocks.push(normalized);
+        return `@@PROTECTEDBLK${idx}@@`;
+    });
 
     function convertSup(expStr) {
-        let clean = expStr.trim();
-        if (clean && clean.split('').every(c => supMap[c])) {
-            return clean.split('').map(c => supMap[c]).join('');
-        }
-        return `<sup>${clean}</sup>`;
+        const clean = expStr.trim();
+        return clean ? `<sup>${clean}</sup>` : '';
     }
 
-    function formatMathExpr(expr, isBlock = false) {
+    function formatMathExpr(expr) {
         let s = expr.trim();
         let placeholders = {};
 
         let lastS = "";
         while (s.includes('\\frac{') && s !== lastS) {
             lastS = s;
-            s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (match, num, den) => {
+            s = s.replace(/\\frac\{((?:[^{}]|\{[^{}]*\})+)\}\{((?:[^{}]|\{[^{}]*\})+)\}/g, (match, num, den) => {
                 num = num.trim();
                 den = den.trim();
                 if (num === '1' && den === '2') return '&frac12;';
@@ -44,7 +43,7 @@ export function renderMathToHtml(text) {
             return key;
         });
 
-        s = s.replace(/\\(?:text|mathrm|mathbf|textbf)\{([^}]+)\}\^([0-9+\-]+)/g, (m, txt, exp) => {
+        s = s.replace(/\\(?:text|mathrm|mathbf|textbf)\{([^}]+)\}\^((?:[+-]?\d+(?:\.\d+)?(?:[+-](?![a-zA-Z0-9]))?)|(?:[+-]?[a-zA-Z])|[+-])/g, (m, txt, exp) => {
             let idx = Object.keys(placeholders).length;
             let key = `@@MATHTXT${idx}@@`;
             let prefix = (m.startsWith('\\text{ ') || txt.startsWith(' ')) ? "&nbsp;" : "";
@@ -106,11 +105,11 @@ export function renderMathToHtml(text) {
         });
 
         s = s.replace(/\^\{([^}]+)\}/g, (match, exp) => convertSup(exp));
-        s = s.replace(/\^([0-9+\-]+)/g, (match, exp) => convertSup(exp));
+        s = s.replace(/\^((?:[+-]?\d+(?:\.\d+)?(?:[+-](?![a-zA-Z0-9]))?)|(?:[+-]?[a-zA-Z])|[+-])/g, (match, exp) => convertSup(exp));
         s = s.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
         s = s.replace(/_([0-9a-zA-Z+\-]+)/g, '<sub>$1</sub>');
 
-        let parts = s.split(/(<[^>]+>|&[a-zA-Z0-9#]+;|@@MATHTXT\d+@@)/);
+        let parts = s.split(/(<\/?[a-zA-Z!][^>]*>|&[a-zA-Z0-9#]+;|@@MATHTXT\d+@@)/);
         for (let i = 0; i < parts.length; i++) {
             if (!parts[i].startsWith('<') && !parts[i].startsWith('&') && !parts[i].startsWith('@@MATHTXT')) {
                 parts[i] = parts[i].replace(/(?<![a-zA-Z/])([a-zA-Z])(?![a-zA-Z/²³⁴¹⁰⁺⁻])/g, '<i>$1</i>');
@@ -130,7 +129,7 @@ export function renderMathToHtml(text) {
     text = text.replace(blockMathRegex, (match, g1, g2) => {
         let expr = g1 || g2;
         if (!expr) return "";
-        let formatted = formatMathExpr(expr, true);
+        let formatted = formatMathExpr(expr);
         return `<div style="margin: 6px 0; padding: 6px 14px; background-color: rgba(0, 142, 226, 0.08); border-left: 3px solid #008ee2; border-radius: 4px; font-size: 15px; color: #1a365d;">${formatted}</div>`;
     });
 
@@ -141,66 +140,93 @@ export function renderMathToHtml(text) {
         if (/^\s*\d+(\.\d+)?\s*$/.test(expr)) {
             return `$${expr}`;
         }
-        let formatted = formatMathExpr(expr, false);
+        let formatted = formatMathExpr(expr);
         return `<span style="font-family: inherit;">${formatted}</span>`;
     });
 
-    let unitRegex = /\b([a-zA-Z]+)\^([0-9+\-]+)\b/g;
-    text = text.replace(unitRegex, (match, base, exp) => {
-        let sup = supMap[exp] ? supMap[exp] : `<sup>${exp}</sup>`;
-        return `${base}${sup}`;
+    // Apply bold formatting across inline tags (like <sup>, <sub>, <i>) while skipping URLs and HTML tags containing '*'
+    const boldMasks = [];
+    text = text.replace(/(https?:\/\/[^\s<>"']+|<\/?[a-zA-Z!][^>]*\*[^>]*>)/gi, (match) => {
+        const idx = boldMasks.length;
+        boldMasks.push(match);
+        return `@@BOLDMASK${idx}@@`;
     });
 
-    let boldRegex = /\*\*(.*?)\*\*/g;
-    text = text.replace(boldRegex, '<b>$1</b>');
+    text = text.replace(/\*\*((?:(?!<\/?(?:div|p|table|tr|td|th|li|ul|ol|h[1-6])\b|@@PROTECTEDBLK\d+@@)[^\n])+?)\*\*/gi, '<b>$1</b>');
+
+    boldMasks.forEach((masked, idx) => {
+        text = text.replace(`@@BOLDMASK${idx}@@`, () => masked);
+    });
+
+    // Convert plain-text caret superscripts (e.g. 10^4, 10^-15, 10^n, 10^{-3}, m/s^2, Ca^2+) outside HTML tags and URLs
+    const plainCaretRegex = /([a-zA-Z0-9.)\]])\^(?:\{([^{}]+)\}|((?:[+-]?\d+(?:\.\d+)?(?:[+-](?![a-zA-Z0-9]))?)|(?:[+-]?[a-zA-Z]+)|[+-]))/g;
+    const supSegments = text.split(/(<\/?[a-zA-Z!][^>]*>|https?:\/\/[^\s<]+|@@PROTECTEDBLK\d+@@)/);
+    for (let i = 0; i < supSegments.length; i++) {
+        if (!/^<\/?[a-zA-Z!]/.test(supSegments[i]) && !/^https?:\/\//i.test(supSegments[i]) && !supSegments[i].startsWith('@@PROTECTEDBLK')) {
+            supSegments[i] = supSegments[i].replace(plainCaretRegex, (match, base, bracedExp, plainExp) => {
+                const exp = bracedExp !== undefined ? bracedExp : plainExp;
+                return `${base}${convertSup(exp)}`;
+            });
+        }
+    }
+    text = supSegments.join('');
+
+    protectedBlocks.forEach((blk, idx) => {
+        text = text.replace(`@@PROTECTEDBLK${idx}@@`, () => blk);
+    });
 
     return text;
 }
 
 export function formatDisplayString(str) {
     if (typeof str !== 'string') return str;
-    
+
     try {
         let expanded = expandDiagramShortcodesAndTags(str);
 
         const trimmed = expanded.trim();
         if (trimmed.startsWith('<svg') && trimmed.endsWith('</svg>')) {
-            return trimmed;
+            return normalizeSvgSuperscripts(trimmed);
         }
 
         const svgTokens = [];
         expanded = expanded.replace(/<svg[\s\S]*?<\/svg>/gi, (m) => {
             const token = `<svg-token data-idx="${svgTokens.length}"></svg-token>`;
-            svgTokens.push(m);
+            svgTokens.push(normalizeSvgSuperscripts(m));
             return token;
         });
 
         let formatted = renderMathToHtml(expanded);
-        
-        formatted = formatted.replace(/(<[^>]+>)|_/g, (match, p1) => p1 ? p1 : ' ');
-        
-        const fractionRegex = /(<[^>]+>)|(?:(?:\(([^)<>]+)\)|([-a-zA-Z0-9.⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+))\/(?:\(([^)<>]+)\)|([-a-zA-Z0-9.⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)))/g;
-        
-        formatted = formatted.replace(fractionRegex, (match, tag, numP, numNP, denP, denNP) => {
-            if (tag) return tag;
-            
+
+        formatted = formatted.replace(/(<\/?[a-zA-Z!][^>]*>)|_/g, (match, p1) => p1 ? p1 : ' ');
+
+        const fracAtom = `(?:[-a-zA-Z0-9.⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]|<(?:sup|sub|i|b)>(?:[^<>]|<(?:sup|sub|i|b)>[^<>]*<\\/(?:sup|sub|i|b)>)*<\\/(?:sup|sub|i|b)>)`;
+        const fractionRegex = new RegExp(
+            `(<\\/?[a-zA-Z!][^>]*>|https?:\\/\\/[^\\s<]+)|(?:(?:\\(([^)()]+)\\)|(${fracAtom}+))\\/(?:\\(([^)()]+)\\)|(${fracAtom}+)))`,
+            'g'
+        );
+
+        formatted = formatted.replace(fractionRegex, (match, skip, numP, numNP, denP, denNP) => {
+            if (skip) return skip;
+
             const num = String(numP !== undefined ? numP : (numNP !== undefined ? numNP : ""));
             const den = String(denP !== undefined ? denP : (denNP !== undefined ? denNP : ""));
-            
+
             if (numP === undefined && denP === undefined) {
-                const cleanNum = num.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, '');
-                const cleanDen = den.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, '');
+                const stripInlineTags = (val) => val.replace(/<[^>]+>/g, '');
+                const cleanNum = stripInlineTags(num).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, '');
+                const cleanDen = stripInlineTags(den).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, '');
                 const isNumWord = /[a-zA-Z]/.test(cleanNum) && cleanNum.length >= 2 && !/[0-9]/.test(cleanNum);
                 const isDenWord = /[a-zA-Z]/.test(cleanDen) && cleanDen.length >= 2 && !/[0-9]/.test(cleanDen);
-                
+
                 if (isNumWord || isDenWord) {
                     return match;
                 }
             }
-            
+
             return `<span class="fraction"><span class="numerator">${num}</span><span class="denominator">${den}</span></span>`;
         });
-        
+
         svgTokens.forEach((svgMarkup, i) => {
             formatted = formatted.replaceAll(`<svg-token data-idx="${i}"></svg-token>`, () => svgMarkup);
         });
@@ -208,6 +234,50 @@ export function formatDisplayString(str) {
         return formatted;
     } catch (e) {
         console.error("formatDisplayString error:", e);
-        return str; 
+        return str;
     }
+}
+
+export function formatPlainTextString(str) {
+    if (typeof str !== 'string') return str;
+
+    const supMap = {
+        '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+        '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+        '+': '⁺', '-': '⁻', 'n': 'ⁿ', 'i': 'ⁱ'
+    };
+    const subMap = {
+        '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+        '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+        '+': '₊', '-': '₋'
+    };
+
+    let html = formatDisplayString(str);
+
+    html = html.replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, inner) => {
+        const plain = inner.replace(/<[^>]+>/g, '').trim();
+        if (plain && plain.split('').every(c => supMap[c])) {
+            return plain.split('').map(c => supMap[c]).join('');
+        }
+        return plain ? `^${plain}` : '';
+    });
+
+    html = html.replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, inner) => {
+        const plain = inner.replace(/<[^>]+>/g, '').trim();
+        if (plain && plain.split('').every(c => subMap[c])) {
+            return plain.split('').map(c => subMap[c]).join('');
+        }
+        return plain ? `_${plain}` : '';
+    });
+
+    html = html
+        .replace(/&times;/gi, '×')
+        .replace(/&divide;/gi, '÷')
+        .replace(/&plusmn;/gi, '±')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&amp;/gi, '&');
+
+    return html.replace(/<[^>]+>/g, '');
 }
