@@ -1,0 +1,245 @@
+[
+    {
+        "quiz_metadata": {
+            "info_content": "<b>Offline Paper HW: </b><a href=\"media/U2HW3 - W16 - Electromagnet_questions.pdf\" target=\"_blank\" style=\"color: #008ee2; font-weight: bold; text-decoration: underline;\">U2HW3 - W16 - Electromagnet_questions.pdf</a>&nbsp;"
+        }
+    },
+    {
+        "url": "",
+        "question number": 1,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "What is the difference between <b>Voltage (V)</b> and <b>Current (I)</b> in an electrical circuit?<br/><svg width='360' height='105' viewBox='0 0 360 105' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='16' y='18' width='150' height='70' rx='8' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='91' y='43' text-anchor='middle' font-size='13' font-weight='700' fill='#1d4ed8'>Voltage (V)</text><text x='91' y='65' text-anchor='middle' font-size='11' font-weight='600' fill='#64748b'>Electrical Push</text><path d='M176 53 L200 53' stroke='#2563eb' stroke-width='2.5'/><polygon points='198,48 208,53 198,58' fill='#2563eb'/><rect x='214' y='18' width='130' height='70' rx='8' fill='#fefce8' stroke='#ca8a04' stroke-width='1.5'/><text x='279' y='43' text-anchor='middle' font-size='13' font-weight='700' fill='#854d0e'>Current (I)</text><text x='279' y='65' text-anchor='middle' font-size='11' font-weight='600' fill='#64748b'>Flow of Charge</text></svg>",
+        "a": "b64:Q3VycmVudCBpcyB0aGUgZWxlY3RyaWNhbCBwdXNoLCB3aGlsZSB2b2x0YWdlIGlzIHRoZSBwaHlzaWNhbCBkaWFtZXRlciBvZiB0aGUgd2lyZS4=",
+        "b": "b64:Vm9sdGFnZSBpcyB0aGUgZWxlY3RyaWNhbCBwdXNoIG9yIHBvdGVudGlhbCBkaWZmZXJlbmNlIGRyaXZpbmcgY2hhcmdlcywgd2hpbGUgQ3VycmVudCBpcyB0aGUgcmF0ZSBvZiBmbG93IG9mIGVsZWN0cmljIGNoYXJnZXMu",
+        "c": "b64:Vm9sdGFnZSBvbmx5IGZsb3dzIHRocm91Z2ggbWFnbmV0cywgd2hpbGUgY3VycmVudCBpcyBzdG9yZWQgZXhjbHVzaXZlbHkgaW4gcGxhc3RpYy4=",
+        "d": "b64:Vm9sdGFnZSBhbmQgY3VycmVudCBhcmUgdGhlIGV4YWN0IHNhbWUgcHJvcGVydHkgbWVhc3VyZWQgaW4gZ3JhbXMu",
+        "e": "b64:Q3VycmVudCBzdG9wcyB0aGUgbW92ZW1lbnQgb2YgZWxlY3Ryb25zLCB3aGlsZSB2b2x0YWdlIGNyZWF0ZXMgcGVybWFuZW50IHN0YXRpYyBjaGFyZ2Uu",
+        "f": "b64:Vm9sdGFnZSBjYW4gb25seSBiZSBnZW5lcmF0ZWQgYnkgc29sYXIgcGFuZWxzLCB3aGlsZSBjdXJyZW50IG9ubHkgY29tZXMgZnJvbSB3YWxsIHBsdWdzLg==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 2,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:NC4w",
+        "question text": "When you turn a <b>hand-cranked DC motor</b> connected to an <b>LED</b>, the LED only lights up when cranked in <b>one direction</b>. Why does this happen?<br/><svg width='360' height='105' viewBox='0 0 360 105' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><circle cx='60' cy='52' r='26' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='60' y='57' text-anchor='middle' font-size='12' font-weight='800' fill='#0369a1'>Crank &#8635;</text><path d='M98 42 L170 42' stroke='#16a34a' stroke-width='2'/><text x='134' y='36' text-anchor='middle' font-size='10' font-weight='700' fill='#16a34a'>Forward: Light ON</text><path d='M98 62 L170 62' stroke='#dc2626' stroke-width='2' stroke-dasharray='4,3'/><text x='134' y='76' text-anchor='middle' font-size='10' font-weight='700' fill='#dc2626'>Reverse: Light OFF</text><circle cx='230' cy='52' r='22' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='230' y='57' text-anchor='middle' font-size='11' font-weight='800' fill='#dc2626'>LED</text><text x='300' y='57' text-anchor='middle' font-size='11' font-weight='700' fill='#475569'>Polarized</text></svg>",
+        "a": "b64:Q3JhbmtpbmcgYmFja3dhcmRzIGJyZWFrcyB0aGUgY29wcGVyIHdpcmUgaW5zdGFudGx5Lg==",
+        "b": "b64:VGhlIG1vdG9yIGdlYXJzIG9ubHkgc3BpbiBpbiBvbmUgZGlyZWN0aW9uIHBoeXNpY2FsbHku",
+        "c": "b64:VGhlIExFRCBwcm9kdWNlcyBpdHMgb3duIGN1cnJlbnQgd2hlbiBzcHVuIGJhY2t3YXJkcy4=",
+        "d": "b64:QW4gTEVEIG9ubHkgYWxsb3dzIGN1cnJlbnQgaW4gb25lIGRpcmVjdGlvbjsgY3JhbmtpbmcgdGhlIG1vdG9yIHRoZSBvdGhlciB3YXkgcmV2ZXJzZXMgdGhlIHZvbHRhZ2UgcG9sYXJpdHksIGJsb2NraW5nIGN1cnJlbnQgZmxvdy4=",
+        "e": "b64:Q3JhbmtpbmcgaW4gcmV2ZXJzZSByZW1vdmVzIGFsbCBtYWduZXRpc20gZnJvbSB0aGUgaXJvbiBuYWlsLg==",
+        "f": "b64:RWxlY3RyaWNpdHkgY2FuIG5ldmVyIGZsb3cgd2hlbiBtb3ZpbmcgcGFydHMgYXJlIHVzZWQu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 3,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "An <b>LED</b> has two leads (legs) of different lengths. To connect it correctly into a circuit so that it illuminates, which connection is required?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><circle cx='65' cy='50' r='24' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='65' y='55' text-anchor='middle' font-size='12' font-weight='800' fill='#dc2626'>LED</text><line x1='89' y1='38' x2='180' y2='38' stroke='#16a34a' stroke-width='3' stroke-linecap='round'/><text x='192' y='42' font-size='11' font-weight='700' fill='#16a34a'>Long Leg (+ Anode)</text><line x1='89' y1='62' x2='135' y2='62' stroke='#2563eb' stroke-width='3' stroke-linecap='round'/><text x='192' y='66' font-size='11' font-weight='700' fill='#2563eb'>Short Leg (- Cathode)</text></svg>",
+        "a": "b64:VGhlIGxvbmdlciBsZWcgKGFub2RlLCArKSBtdXN0IGNvbm5lY3QgdG93YXJkIHRoZSBwb3NpdGl2ZSBzdXBwbHksIGFuZCB0aGUgc2hvcnRlciBsZWcgKGNhdGhvZGUsIC0pIHRvd2FyZCB0aGUgbmVnYXRpdmUgc3VwcGx5Lg==",
+        "b": "b64:Qm90aCBsZWdzIG11c3QgYmUgdHdpc3RlZCB0b2dldGhlciBhbmQgY29ubmVjdGVkIHRvIHRoZSBwb3NpdGl2ZSB0ZXJtaW5hbCBvbmx5Lg==",
+        "c": "b64:VGhlIHNob3J0ZXIgbGVnIG11c3QgY29ubmVjdCB0byBwb3NpdGl2ZSBhbmQgdGhlIGxvbmdlciBsZWcgdG8gbmVnYXRpdmUu",
+        "d": "b64:SXQgZG9lcyBub3QgbWF0dGVyIGJlY2F1c2UgTEVEcyBhcmUgY29tcGxldGVseSBub24tcG9sYXJpemVkLg==",
+        "e": "b64:VGhlIGxlZ3MgbXVzdCBiZSBpbnNlcnRlZCBkaXJlY3RseSBpbnRvIGRyeSBzb2lsIHRvIGNvbXBsZXRlIHRoZSBsb29wLg==",
+        "f": "b64:Qm90aCBsZWdzIG11c3QgYmUgY29ubmVjdGVkIHRvIHRoZSBuZWdhdGl2ZSB0ZXJtaW5hbCBvZiB0aGUgYmF0dGVyeS4=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 4,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "Why must copper wire ends be <b>sanded with sandpaper</b> before building an electromagnet or connecting to a circuit?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fffbeb;'><rect x='25' y='42' width='130' height='16' rx='3' fill='#451a03'/><text x='90' y='35' text-anchor='middle' font-size='10' font-weight='700' fill='#78350f'>Copper Oxide Layer</text><path d='M168 50 L198 50' stroke='#d97706' stroke-width='2'/><polygon points='196,46 204,50 196,54' fill='#d97706'/><rect x='210' y='42' width='125' height='16' rx='3' fill='#f97316'/><text x='272' y='35' text-anchor='middle' font-size='10' font-weight='700' fill='#c2410c'>Pure Bare Copper</text><text x='180' y='82' text-anchor='middle' font-size='11' font-weight='700' fill='#b45309'>Sandpaper removes non-conductive surface</text></svg>",
+        "a": "b64:VG8gbWFrZSB0aGUgY29wcGVyIG1hZ25ldGljIGJlZm9yZSBjb25uZWN0aW5nIGl0Lg==",
+        "b": "b64:VG8gc2hhcnBlbiB0aGUgd2lyZSBpbnRvIGEgbmVlZGxlIHBvaW50Lg==",
+        "c": "b64:QmVjYXVzZSBjb3BwZXIgb3hpZGUgZG9lcyBub3QgY29uZHVjdCBlbGVjdHJpY2l0eSwgd2hlcmVhcyBwdXJlIGNvcHBlciBkb2VzOyBzYW5kaW5nIHJlbW92ZXMgdGhlIGluc3VsYXRpbmcgb3hpZGUgbGF5ZXIu",
+        "d": "b64:VG8gdHVybiB0aGUgY29wcGVyIHdpcmUgaW50byBhbiBpcm9uIHdpcmUu",
+        "e": "b64:VG8gcHJldmVudCB0aGUgd2lyZSBmcm9tIGV2ZXIgY2FycnlpbmcgYW4gZWxlY3RyaWMgY3VycmVudC4=",
+        "f": "b64:VG8gaGVhdCB1cCB0aGUgd2lyZSBzbyB0aGF0IGl0IG1lbHRzIHRvIHRoZSBiYXR0ZXJ5Lg==",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 5,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "How can you visually distinguish between <b>clean, conductive copper</b> and non-conductive <b>copper oxide</b>?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='30' y='25' width='130' height='40' rx='6' fill='#fb923c' stroke='#ea580c'/><text x='95' y='50' text-anchor='middle' font-size='12' font-weight='800' fill='#7c2d12'>Clean Copper</text><rect x='200' y='25' width='130' height='40' rx='6' fill='#292524' stroke='#1c1917'/><text x='265' y='50' text-anchor='middle' font-size='12' font-weight='800' fill='#f5f5f4'>Copper Oxide</text><text x='95' y='80' text-anchor='middle' font-size='11' font-weight='600' fill='#c2410c'>Conductive (Shiny)</text><text x='265' y='80' text-anchor='middle' font-size='11' font-weight='600' fill='#57534e'>Insulating (Dull/Dark)</text></svg>",
+        "a": "b64:Q2xlYW4gY29wcGVyIGlzIHBpdGNoIGJsYWNrLCB3aGlsZSBjb3BwZXIgb3hpZGUgaXMgYnJpZ2h0IHNoaW55IGdvbGQu",
+        "b": "b64:Q2xlYW4gY29wcGVyIGlzIHNoaW55IHJlZGRpc2gtb3JhbmdlL2Jyb3duLCB3aGlsZSBjb3BwZXIgb3hpZGUgaGFzIGEgZHVsbCwgZGFyayBicm93biBvciBibGFjayBhcHBlYXJhbmNlLg==",
+        "c": "b64:Q2xlYW4gY29wcGVyIGlzIHRyYW5zcGFyZW50IGdsYXNzLCB3aGlsZSBjb3BwZXIgb3hpZGUgaXMgbWV0YWxsaWMgc2lsdmVyLg==",
+        "d": "b64:Q2xlYW4gY29wcGVyIGlzIG5lb24gZ3JlZW4sIHdoaWxlIGNvcHBlciBveGlkZSBpcyBwdXJlIHdoaXRlLg==",
+        "e": "b64:UW05MGFDQnNiMjlySUdOdmJYQnNaWFJsYkhrZ2FXUmxiblJwWTJGc0lHRnVaQ0JqWVc0Z2IyNXNlU0JpWlNCMFpYTjBaV1FnZDJsMGFDQmhJSFJvWlhKdGIyMWxkR1Z5TGc9PQ==",
+        "f": "b64:Q2xlYW4gY29wcGVyIGlzIGRlZXAgcHVycGxlLCB3aGlsZSBjb3BwZXIgb3hpZGUgZ2xvd3MgaW4gdGhlIGRhcmsu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 6,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "What happens when electric current from a battery flows through <b>copper wire coiled around an iron nail</b>?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='40' y='44' width='280' height='14' rx='3' fill='#94a3b8' stroke='#475569'/><path d='M 70 34 L 75 66 M 100 34 L 105 66 M 130 34 L 135 66 M 160 34 L 165 66 M 190 34 L 195 66 M 220 34 L 225 66 M 250 34 L 255 66 M 280 34 L 285 66' stroke='#d97706' stroke-width='3.5' stroke-linecap='round'/><text x='180' y='85' text-anchor='middle' font-size='11' font-weight='700' fill='#0f172a'>Current in coil generates an electromagnet</text></svg>",
+        "a": "b64:VGhlIG5haWwgaW1tZWRpYXRlbHkgdHVybnMgaW50byBwbGFzdGljLg==",
+        "b": "b64:VGhlIGVsZWN0cmljIGN1cnJlbnQgY3JlYXRlcyBhIG1hZ25ldGljIGZpZWxkLCB0dXJuaW5nIHRoZSBpcm9uIG5haWwgaW50byBhIHRlbXBvcmFyeSBtYWduZXQgKGVsZWN0cm9tYWduZXQpLg==",
+        "c": "b64:VGhlIG5haWwgcGVybWFuZW50bHkgbG9zZXMgaXRzIG1hc3MgYW5kIGZsb2F0cyBpbiB0aGUgYWlyLg==",
+        "d": "b64:VGhlIGNvcHBlciB3aXJlIGZyZWV6ZXMgaW50byBzb2xpZCBpY2Uu",
+        "e": "b64:VGhlIGNpcmN1aXQgY3JlYXRlcyBzdGF0aWMgZWxlY3RyaWNpdHkgdGhhdCBvbmx5IHJlcGVscyBkcnkgcGFwZXIu",
+        "f": "b64:VGhlIGJhdHRlcnkgYmVnaW5zIHNwaW5uaW5nIHJhcGlkbHkgbGlrZSBhIHByb3BlbGxlci4=",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 7,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:MS4w",
+        "question text": "Why is an <b>iron nail</b> used as the core of an electromagnet instead of a wooden stick or plastic straw?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='30' y='25' width='130' height='45' rx='6' fill='#e2e8f0' stroke='#475569'/><text x='95' y='52' text-anchor='middle' font-size='12' font-weight='700' fill='#1e293b'>Iron Nail Core</text><rect x='200' y='25' width='130' height='45' rx='6' fill='#fef3c7' stroke='#d97706'/><text x='265' y='52' text-anchor='middle' font-size='12' font-weight='700' fill='#92400e'>Wood / Plastic</text><text x='95' y='85' text-anchor='middle' font-size='11' font-weight='700' fill='#16a34a'>Ferromagnetic (&#10004;)</text><text x='265' y='85' text-anchor='middle' font-size='11' font-weight='700' fill='#dc2626'>Non-magnetic (&#10006;)</text></svg>",
+        "a": "b64:SXJvbiBpcyBhIGZlcnJvbWFnbmV0aWMgbWF0ZXJpYWwgd2hvc2UgbWFnbmV0aWMgZG9tYWlucyBhbGlnbiB3aXRoIHRoZSBjb2lsJ3MgZmllbGQsIGRyYW1hdGljYWxseSBhbXBsaWZ5aW5nIG1hZ25ldGljIHN0cmVuZ3RoLg==",
+        "b": "b64:V29vZCBhYnNvcmJzIHRvbyBtYW55IHByb3RvbnMgYW5kIGV4cGxvZGVzIHdoZW4gY3VycmVudCBmbG93cy4=",
+        "c": "b64:UGxhc3RpYyBkaXNzb2x2ZXMgd2hlbiBleHBvc2VkIHRvIGVsZWN0cmljIGN1cnJlbnQu",
+        "d": "b64:V29vZCBhbmQgcGxhc3RpYyBjb25kdWN0IHRvbyBtdWNoIGVsZWN0cmljaXR5IGludG8gdGhlIGFpci4=",
+        "e": "b64:SXJvbiBuYWlscyBwcmV2ZW50IHRoZSBiYXR0ZXJ5IGZyb20gZXZlciBydW5uaW5nIG91dCBvZiBlbmVyZ3ku",
+        "f": "b64:QW4gaXJvbiBuYWlsIG1ha2VzIHRoZSB3aXJlIHR1cm4gaW50byBzaWx2ZXIu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 8,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "What happens to an electromagnet when you <b>reverse the battery connections</b> (swap positive and negative)?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;'><rect x='40' y='25' width='100' height='50' rx='6' fill='#fee2e2' stroke='#ef4444'/><text x='90' y='46' text-anchor='middle' font-size='12' font-weight='700' fill='#b91c1c'>North (N)</text><text x='90' y='64' text-anchor='middle' font-size='10' fill='#7f1d1d'>Original</text><path d='M 160 50 L 200 50' stroke='#64748b' stroke-width='2' stroke-dasharray='4,4'/><polygon points='198,46 206,50 198,54' fill='#64748b'/><rect x='220' y='25' width='100' height='50' rx='6' fill='#dbeafe' stroke='#3b82f6'/><text x='270' y='46' text-anchor='middle' font-size='12' font-weight='700' fill='#1d4ed8'>South (S)</text><text x='270' y='64' text-anchor='middle' font-size='10' fill='#1e40af'>After Swap</text></svg>",
+        "a": "b64:VGhlIGVsZWN0cm9tYWduZXQgc3RvcHMgd29ya2luZyBmb3JldmVyIGFuZCBjYW5ub3QgYmUgZml4ZWQu",
+        "b": "b64:VGhlIG5haWwgc3RhcnRzIHJlcGVsbGluZyBhbGwgbWV0YWxzIGFuZCBhdHRyYWN0cyBvbmx5IHBsYXN0aWMu",
+        "c": "b64:VGhlIGRpcmVjdGlvbiBvZiB0aGUgZWxlY3RyaWMgY3VycmVudCByZXZlcnNlcywgd2hpY2ggY2F1c2VzIHRoZSBOb3J0aCBhbmQgU291dGggbWFnbmV0aWMgcG9sZXMgb2YgdGhlIGVsZWN0cm9tYWduZXQgdG8gc3dhcC4=",
+        "d": "b64:VGhlIGNvcHBlciB3aXJlIGF1dG9tYXRpY2FsbHkgdW53cmFwcyBpdHNlbGYgZnJvbSB0aGUgbmFpbC4=",
+        "e": "b64:VGhlIGJhdHRlcnkgdm9sdGFnZSBkb3VibGVzIGluc3RhbnRseS4=",
+        "f": "b64:VGhlIGlyb24gbmFpbCBwZXJtYW5lbnRseSBsb3NlcyBpdHMgYWJpbGl0eSB0byBjb25kdWN0IGhlYXQu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 9,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:My4w",
+        "question text": "Which adjustments will make an electromagnet <b>stronger</b> so that it can pick up more steel paperclips?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#ecfdf5;'><text x='180' y='35' text-anchor='middle' font-size='13' font-weight='700' fill='#065f46'>Stronger Electromagnet</text><rect x='40' y='50' width='130' height='35' rx='6' fill='#d1fae5' stroke='#059669'/><text x='105' y='72' text-anchor='middle' font-size='11' font-weight='700' fill='#047857'>+ More Coil Turns</text><rect x='190' y='50' width='130' height='35' rx='6' fill='#d1fae5' stroke='#059669'/><text x='255' y='72' text-anchor='middle' font-size='11' font-weight='700' fill='#047857'>+ More Battery Cells</text></svg>",
+        "a": "b64:VW53cmFwcGluZyBoYWxmIHRoZSB3aXJlIHR1cm5zIGFuZCByZWR1Y2luZyB0aGUgdm9sdGFnZS4=",
+        "b": "b64:UmVtb3ZpbmcgdGhlIGlyb24gbmFpbCBhbmQgcmVwbGFjaW5nIGl0IHdpdGggYSBwbGFzdGljIHN0cmF3Lg==",
+        "c": "b64:SW5jcmVhc2luZyB0aGUgbnVtYmVyIG9mIHdpcmUgY29pbHMgYXJvdW5kIHRoZSBuYWlsIGFuZCBhZGRpbmcgYmF0dGVyeSBjZWxscyB0byBpbmNyZWFzZSBjdXJyZW50Lg==",
+        "d": "b64:U2FuZGluZyB0aGUgbWlkZGxlIG9mIHRoZSBuYWlsIHdpdGggc2FuZHBhcGVyIGFuZCB0dXJuaW5nIHRoZSBiYXR0ZXJ5IG9mZi4=",
+        "e": "b64:VXNpbmcgYSBkZWFkIGJhdHRlcnkgYW5kIGZld2VyIGNvaWxzIG9mIHdpcmUu",
+        "f": "b64:V3JhcHBpbmcgcnViYmVyIGJhbmRzIG92ZXIgdGhlIHBhcGVyY2xpcHMu",
+        "_variation_on": true
+    },
+    {
+        "url": "",
+        "question number": 10,
+        "type": "multiple_choice_question",
+        "points": 1.0,
+        "max_options": 6,
+        "correct ans index": "b64:Mi4w",
+        "question text": "<b>Troubleshooting:</b> Student A built an electromagnet by coiling copper wire around an iron nail and connecting it to a battery, but the nail <b>will not pick up any paperclips</b>. Which of the following describes the most likely reasons for this failure?<br/><svg width='360' height='100' viewBox='0 0 360 100' style='display:block;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fef2f2;'><circle cx='55' cy='50' r='20' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='55' y='57' text-anchor='middle' font-size='20' font-weight='800' fill='#dc2626'>&#9888;</text><text x='195' y='42' font-size='12' font-weight='700' fill='#991b1b'>Why did the electromagnet fail?</text><text x='195' y='64' font-size='11' fill='#475569'>Unsanded wire tips, dead battery, or loose wire</text></svg>",
+        "a": "b64:VGhlIG5haWwgd2FzIHdyYXBwZWQgY2xvY2t3aXNlIGluc3RlYWQgb2YgY291bnRlci1jbG9ja3dpc2UsIGFuZCB0aGUgcm9vbSB3YXMgdG9vIGNvbGQu",
+        "b": "b64:VGhlIGNvcHBlciB3aXJlIHdhcyB1bnNhbmRlZCAobGVhdmluZyBpbnN1bGF0aW5nIGNvcHBlciBveGlkZSBvbiB0aGUgdGlwcyksIHRoZSBiYXR0ZXJ5IHdhcyBkZWFkLCBvciB0aGVyZSB3YXMgYSBsb29zZSBjb25uZWN0aW9uIGNyZWF0aW5nIGFuIG9wZW4gY2lyY3VpdC4=",
+        "c": "b64:VGhlIHBhcGVyY2xpcHMgd2VyZSBtYWRlIG9mIHN0ZWVsIGluc3RlYWQgb2Ygd29vZCwgYW5kIHRoZSBiYXR0ZXJ5IGhhZCB0b28gbXVjaCBjaGFyZ2Uu",
+        "d": "b64:VGhlIHN0dWRlbnQgdXNlZCBhbiBpcm9uIG5haWwgaW5zdGVhZCBvZiBhIGdsYXNzIHJvZC4=",
+        "e": "b64:RGlyZWN0IGN1cnJlbnQgd2FzIHVzZWQgaW5zdGVhZCBvZiBhbHRlcm5hdGluZyBjdXJyZW50Lg==",
+        "f": "b64:VGhlIHdpcmUgd2FzIG1hZGUgb2YgY29wcGVyIGluc3RlYWQgb2Ygc3RyaW5nLg==",
+        "_variation_on": true
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]
