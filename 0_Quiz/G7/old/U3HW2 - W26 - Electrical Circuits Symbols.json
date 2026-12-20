@@ -1,0 +1,143 @@
+[
+    {
+        "question_name": "Question",
+        "question_type": "matching_question",
+        "question_text": "Match the following terms to the correct example:",
+        "points_possible": 15,
+        "matching_answer_incorrect_matches": [],
+        "answers": [
+            {
+                "text": "b64:QQ==",
+                "answer_text": "b64:V2lyZQ=="
+            },
+            {
+                "text": "b64:Qg==",
+                "answer_text": "b64:Q2VsbA=="
+            },
+            {
+                "text": "b64:Qw==",
+                "answer_text": "b64:TGlnaHQgQnVsYg=="
+            },
+            {
+                "text": "b64:RA==",
+                "answer_text": "b64:UmVzaXN0b3I="
+            },
+            {
+                "text": "b64:RQ==",
+                "answer_text": "b64:U3dpdGNo"
+            },
+            {
+                "text": "b64:Rg==",
+                "answer_text": "b64:RnVzZQ=="
+            },
+            {
+                "text": "b64:Rw==",
+                "answer_text": "b64:UmVzaXN0b3I="
+            },
+            {
+                "text": "b64:SA==",
+                "answer_text": "b64:U3dpdGNo"
+            },
+            {
+                "text": "b64:SQ==",
+                "answer_text": "b64:RnVzZQ=="
+            },
+            {
+                "text": "b64:Sg==",
+                "answer_text": "b64:V2lyZQ=="
+            },
+            {
+                "text": "b64:Sw==",
+                "answer_text": "b64:Q2VsbA=="
+            },
+            {
+                "text": "b64:TA==",
+                "answer_text": "b64:Vm9sdG1ldGVy"
+            },
+            {
+                "text": "b64:TQ==",
+                "answer_text": "b64:QW1tZXRlcg=="
+            },
+            {
+                "text": "b64:Tg==",
+                "answer_text": "b64:TGlnaHQgQnVsYg=="
+            }
+        ],
+        "distractors": [],
+        "question_url": "cds_matching_symbols_diagram"
+    },
+    {
+        "question_name": "Question 2",
+        "question number": "Q2",
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 3",
+        "question number": "Q3",
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    }
+]

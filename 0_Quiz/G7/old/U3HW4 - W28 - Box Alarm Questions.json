@@ -1,0 +1,1054 @@
+[
+    {
+        "question_name": "Question 1",
+        "question number": 1,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What is the testable goal when creating a protective alarm for a box?",
+        "question_text": "What is the testable goal when creating a protective alarm for a box?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NQ==",
+        "answers": [
+            {
+                "answer_text": "b64:VGhlIGJveCBjaGFuZ2VzIGNvbG9yIHdoZW4gaGFuZGxlZA==",
+                "text": "b64:VGhlIGJveCBjaGFuZ2VzIGNvbG9yIHdoZW4gaGFuZGxlZA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGJveCBhdXRvbWF0aWNhbGx5IGxvY2tzIGl0c2VsZiBwZXJtYW5lbnRseQ==",
+                "text": "b64:VGhlIGJveCBhdXRvbWF0aWNhbGx5IGxvY2tzIGl0c2VsZiBwZXJtYW5lbnRseQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGJhdHRlcnkgcmVjaGFyZ2VzIHdoZW4gdGhlIGxpZCBpcyBzaHV0",
+                "text": "b64:VGhlIGJhdHRlcnkgcmVjaGFyZ2VzIHdoZW4gdGhlIGxpZCBpcyBzaHV0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGFsYXJtIHByb2R1Y2VzIGEgYnJpZ2h0IGZsYXNoIG9mIGxpZ2h0",
+                "text": "b64:VGhlIGFsYXJtIHByb2R1Y2VzIGEgYnJpZ2h0IGZsYXNoIG9mIGxpZ2h0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGFsYXJtIGJ1enplcyB3aGVuIHNvbWVvbmUgb3BlbnMgdGhlIGJveA==",
+                "text": "b64:VGhlIGFsYXJtIGJ1enplcyB3aGVuIHNvbWVvbmUgb3BlbnMgdGhlIGJveA==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGhlIHdpcmVzIGJyZWFrIG9mZiBvbmNlIHRoZSBib3ggaXMgbGlmdGVk",
+                "text": "b64:VGhlIHdpcmVzIGJyZWFrIG9mZiBvbmNlIHRoZSBib3ggaXMgbGlmdGVk",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:VGhlIGJveCBjaGFuZ2VzIGNvbG9yIHdoZW4gaGFuZGxlZA==",
+        "b": "b64:VGhlIGJveCBhdXRvbWF0aWNhbGx5IGxvY2tzIGl0c2VsZiBwZXJtYW5lbnRseQ==",
+        "c": "b64:VGhlIGJhdHRlcnkgcmVjaGFyZ2VzIHdoZW4gdGhlIGxpZCBpcyBzaHV0",
+        "d": "b64:VGhlIGFsYXJtIHByb2R1Y2VzIGEgYnJpZ2h0IGZsYXNoIG9mIGxpZ2h0",
+        "e": "b64:VGhlIGFsYXJtIGJ1enplcyB3aGVuIHNvbWVvbmUgb3BlbnMgdGhlIGJveA==",
+        "f": "b64:VGhlIHdpcmVzIGJyZWFrIG9mZiBvbmNlIHRoZSBib3ggaXMgbGlmdGVk"
+    },
+    {
+        "question_name": "Question 2",
+        "question number": 2,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "Which component is typically built in by engineers to easily connect or separate two wires?",
+        "question_text": "Which component is typically built in by engineers to easily connect or separate two wires?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NA==",
+        "answers": [
+            {
+                "answer_text": "b64:QSBwbGFzdGljIHR1YmU=",
+                "text": "b64:QSBwbGFzdGljIHR1YmU=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBnbGFzcyBwYW5l",
+                "text": "b64:QSBnbGFzcyBwYW5l",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBydWJiZXIgYmFuZA==",
+                "text": "b64:QSBydWJiZXIgYmFuZA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBzd2l0Y2g=",
+                "text": "b64:QSBzd2l0Y2g=",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:QSBtZXRhbCBicmFk",
+                "text": "b64:QSBtZXRhbCBicmFk",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBwaWVjZSBvZiBzdHJpbmc=",
+                "text": "b64:QSBwaWVjZSBvZiBzdHJpbmc=",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:QSBwbGFzdGljIHR1YmU=",
+        "b": "b64:QSBnbGFzcyBwYW5l",
+        "c": "b64:QSBydWJiZXIgYmFuZA==",
+        "d": "b64:QSBzd2l0Y2g=",
+        "e": "b64:QSBtZXRhbCBicmFk",
+        "f": "b64:QSBwaWVjZSBvZiBzdHJpbmc="
+    },
+    {
+        "question_name": "Question 3",
+        "question number": 3,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What is an electrical circuit?",
+        "question_text": "What is an electrical circuit?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "answers": [
+            {
+                "answer_text": "b64:QSBjb25uZWN0ZWQgbG9vcCB0aGF0IGFsbG93cyBwb3dlciB0byBmbG93",
+                "text": "b64:QSBjb25uZWN0ZWQgbG9vcCB0aGF0IGFsbG93cyBwb3dlciB0byBmbG93",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:QSBkZXZpY2UgdXNlZCBzdHJpY3RseSBmb3Igc291bmRpbmcgZW1lcmdlbmNpZXM=",
+                "text": "b64:QSBkZXZpY2UgdXNlZCBzdHJpY3RseSBmb3Igc291bmRpbmcgZW1lcmdlbmNpZXM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBzd2l0Y2ggdGhhdCBhdXRvbWF0aWNhbGx5IGNvbnRyb2xzIGxpZ2h0cw==",
+                "text": "b64:QSBzd2l0Y2ggdGhhdCBhdXRvbWF0aWNhbGx5IGNvbnRyb2xzIGxpZ2h0cw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSB0eXBlIG9mIGJhdHRlcnkgdXNlZCBpbiBob3VzZWhvbGRz",
+                "text": "b64:QSB0eXBlIG9mIGJhdHRlcnkgdXNlZCBpbiBob3VzZWhvbGRz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBwaWVjZSBvZiBydWJiZXIgdXNlZCB0byBibG9jayBlbGVjdHJpY2l0eQ==",
+                "text": "b64:QSBwaWVjZSBvZiBydWJiZXIgdXNlZCB0byBibG9jayBlbGVjdHJpY2l0eQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QW4gdW5jb25uZWN0ZWQgd2lyZSBkYW5nbGluZyBmcm9tIGEgY2VpbGluZw==",
+                "text": "b64:QW4gdW5jb25uZWN0ZWQgd2lyZSBkYW5nbGluZyBmcm9tIGEgY2VpbGluZw==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:QSBjb25uZWN0ZWQgbG9vcCB0aGF0IGFsbG93cyBwb3dlciB0byBmbG93",
+        "b": "b64:QSBkZXZpY2UgdXNlZCBzdHJpY3RseSBmb3Igc291bmRpbmcgZW1lcmdlbmNpZXM=",
+        "c": "b64:QSBzd2l0Y2ggdGhhdCBhdXRvbWF0aWNhbGx5IGNvbnRyb2xzIGxpZ2h0cw==",
+        "d": "b64:QSB0eXBlIG9mIGJhdHRlcnkgdXNlZCBpbiBob3VzZWhvbGRz",
+        "e": "b64:QSBwaWVjZSBvZiBydWJiZXIgdXNlZCB0byBibG9jayBlbGVjdHJpY2l0eQ==",
+        "f": "b64:QW4gdW5jb25uZWN0ZWQgd2lyZSBkYW5nbGluZyBmcm9tIGEgY2VpbGluZw=="
+    },
+    {
+        "question_name": "Question 4",
+        "question number": 4,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What term describes materials that do not allow electricity to flow?",
+        "question_text": "What term describes materials that do not allow electricity to flow?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Ng==",
+        "answers": [
+            {
+                "answer_text": "b64:Q29uZHVjdG9ycw==",
+                "text": "b64:Q29uZHVjdG9ycw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UG93ZXIgc291cmNlcw==",
+                "text": "b64:UG93ZXIgc291cmNlcw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:Q29ubmVjdG9ycw==",
+                "text": "b64:Q29ubmVjdG9ycw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:Q2lyY3VpdHM=",
+                "text": "b64:Q2lyY3VpdHM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QnV6emVycw==",
+                "text": "b64:QnV6emVycw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:SW5zdWxhdG9ycw==",
+                "text": "b64:SW5zdWxhdG9ycw==",
+                "weight": "b64:MTAw"
+            }
+        ],
+        "a": "b64:Q29uZHVjdG9ycw==",
+        "b": "b64:UG93ZXIgc291cmNlcw==",
+        "c": "b64:Q29ubmVjdG9ycw==",
+        "d": "b64:Q2lyY3VpdHM=",
+        "e": "b64:QnV6emVycw==",
+        "f": "b64:SW5zdWxhdG9ycw=="
+    },
+    {
+        "question_name": "Question 5",
+        "question number": 5,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What is the primary function of a power source in a circuit?",
+        "question_text": "What is the primary function of a power source in a circuit?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mg==",
+        "answers": [
+            {
+                "answer_text": "b64:VG8gYnJlYWsgdGhlIGxvb3Agb2YgZWxlY3RyaWNpdHk=",
+                "text": "b64:VG8gYnJlYWsgdGhlIGxvb3Agb2YgZWxlY3RyaWNpdHk=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gcHJvdmlkZSB0aGUgZW5lcmd5IG5lZWRlZCBmb3IgZGV2aWNlcyB0byB3b3Jr",
+                "text": "b64:VG8gcHJvdmlkZSB0aGUgZW5lcmd5IG5lZWRlZCBmb3IgZGV2aWNlcyB0byB3b3Jr",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VG8gc291bmQgYSBsb3VkIGJ1enplciBkdXJpbmcgYW4gZW1lcmdlbmN5",
+                "text": "b64:VG8gc291bmQgYSBsb3VkIGJ1enplciBkdXJpbmcgYW4gZW1lcmdlbmN5",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gYWN0IGFzIGEgcHJvdGVjdGl2ZSBsYXllciBvdmVyIHdpcmVz",
+                "text": "b64:VG8gYWN0IGFzIGEgcHJvdGVjdGl2ZSBsYXllciBvdmVyIHdpcmVz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8ga2VlcCB2YWx1YWJsZSBpdGVtcyBzYWZlIGZyb20gaW50cnVkZXJz",
+                "text": "b64:VG8ga2VlcCB2YWx1YWJsZSBpdGVtcyBzYWZlIGZyb20gaW50cnVkZXJz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gc2VwYXJhdGUgdHdvIGVsZWN0cmljYWwgY29tcG9uZW50cyBzZWN1cmVseQ==",
+                "text": "b64:VG8gc2VwYXJhdGUgdHdvIGVsZWN0cmljYWwgY29tcG9uZW50cyBzZWN1cmVseQ==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:VG8gYnJlYWsgdGhlIGxvb3Agb2YgZWxlY3RyaWNpdHk=",
+        "b": "b64:VG8gcHJvdmlkZSB0aGUgZW5lcmd5IG5lZWRlZCBmb3IgZGV2aWNlcyB0byB3b3Jr",
+        "c": "b64:VG8gc291bmQgYSBsb3VkIGJ1enplciBkdXJpbmcgYW4gZW1lcmdlbmN5",
+        "d": "b64:VG8gYWN0IGFzIGEgcHJvdGVjdGl2ZSBsYXllciBvdmVyIHdpcmVz",
+        "e": "b64:VG8ga2VlcCB2YWx1YWJsZSBpdGVtcyBzYWZlIGZyb20gaW50cnVkZXJz",
+        "f": "b64:VG8gc2VwYXJhdGUgdHdvIGVsZWN0cmljYWwgY29tcG9uZW50cyBzZWN1cmVseQ=="
+    },
+    {
+        "question_name": "Question 6",
+        "question number": 6,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What happens when a circuit is interrupted?",
+        "question_text": "What happens when a circuit is interrupted?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mw==",
+        "answers": [
+            {
+                "answer_text": "b64:VGhlIHBvd2VyIHNvdXJjZSBkb3VibGVzIGl0cyBvdXRwdXQ=",
+                "text": "b64:VGhlIHBvd2VyIHNvdXJjZSBkb3VibGVzIGl0cyBvdXRwdXQ=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIHdpcmVzIGJlY29tZSBwZXJtYW5lbnRseSBkYW1hZ2Vk",
+                "text": "b64:VGhlIHdpcmVzIGJlY29tZSBwZXJtYW5lbnRseSBkYW1hZ2Vk",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIHBvd2VyIHN0b3BzIGZsb3dpbmcgYW5kIHRoZSBkZXZpY2UgdHVybnMgb2Zm",
+                "text": "b64:VGhlIHBvd2VyIHN0b3BzIGZsb3dpbmcgYW5kIHRoZSBkZXZpY2UgdHVybnMgb2Zm",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGhlIGNpcmN1aXQgYXV0b21hdGljYWxseSByZWRlc2lnbnMgaXRzZWxm",
+                "text": "b64:VGhlIGNpcmN1aXQgYXV0b21hdGljYWxseSByZWRlc2lnbnMgaXRzZWxm",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBzd2l0Y2ggaW1tZWRpYXRlbHkgY2hhbmdlcyB0aGUgZGlyZWN0aW9uIG9mIGZsb3c=",
+                "text": "b64:QSBzd2l0Y2ggaW1tZWRpYXRlbHkgY2hhbmdlcyB0aGUgZGlyZWN0aW9uIG9mIGZsb3c=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGFsYXJtIGJ1enplciBnZXRzIHNpZ25pZmljYW50bHkgbG91ZGVy",
+                "text": "b64:VGhlIGFsYXJtIGJ1enplciBnZXRzIHNpZ25pZmljYW50bHkgbG91ZGVy",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:VGhlIHBvd2VyIHNvdXJjZSBkb3VibGVzIGl0cyBvdXRwdXQ=",
+        "b": "b64:VGhlIHdpcmVzIGJlY29tZSBwZXJtYW5lbnRseSBkYW1hZ2Vk",
+        "c": "b64:VGhlIHBvd2VyIHN0b3BzIGZsb3dpbmcgYW5kIHRoZSBkZXZpY2UgdHVybnMgb2Zm",
+        "d": "b64:VGhlIGNpcmN1aXQgYXV0b21hdGljYWxseSByZWRlc2lnbnMgaXRzZWxm",
+        "e": "b64:QSBzd2l0Y2ggaW1tZWRpYXRlbHkgY2hhbmdlcyB0aGUgZGlyZWN0aW9uIG9mIGZsb3c=",
+        "f": "b64:VGhlIGFsYXJtIGJ1enplciBnZXRzIHNpZ25pZmljYW50bHkgbG91ZGVy"
+    },
+    {
+        "question_name": "Question 7",
+        "question number": 7,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "During the redesign process, what is typically done immediately after deciding what changes to make and drawing the new design?",
+        "question_text": "During the redesign process, what is typically done immediately after deciding what changes to make and drawing the new design?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NQ==",
+        "answers": [
+            {
+                "answer_text": "b64:RXZhbHVhdGluZyB0aGUgaW5pdGlhbCByZXN1bHRz",
+                "text": "b64:RXZhbHVhdGluZyB0aGUgaW5pdGlhbCByZXN1bHRz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UHVyY2hhc2luZyBuZXcgdHJlYXN1cmVz",
+                "text": "b64:UHVyY2hhc2luZyBuZXcgdHJlYXN1cmVz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:SGlkaW5nIHRoZSBhbGFybSBtYXRlcmlhbHM=",
+                "text": "b64:SGlkaW5nIHRoZSBhbGFybSBtYXRlcmlhbHM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QnJhaW5zdG9ybWluZyBpbml0aWFsIGNvbmNlcHRz",
+                "text": "b64:QnJhaW5zdG9ybWluZyBpbml0aWFsIGNvbmNlcHRz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UmV2aXNpbmcgb3IgcmXigbtjcmVhdGluZyB0aGUgbW9kZWw=",
+                "text": "b64:UmV2aXNpbmcgb3IgcmXigbtjcmVhdGluZyB0aGUgbW9kZWw=",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:U2hvd2luZyBpdCB0byB0aGUgZW50aXJlIGNsYXNz",
+                "text": "b64:U2hvd2luZyBpdCB0byB0aGUgZW50aXJlIGNsYXNz",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RXZhbHVhdGluZyB0aGUgaW5pdGlhbCByZXN1bHRz",
+        "b": "b64:UHVyY2hhc2luZyBuZXcgdHJlYXN1cmVz",
+        "c": "b64:SGlkaW5nIHRoZSBhbGFybSBtYXRlcmlhbHM=",
+        "d": "b64:QnJhaW5zdG9ybWluZyBpbml0aWFsIGNvbmNlcHRz",
+        "e": "b64:UmV2aXNpbmcgb3IgcmXigbtjcmVhdGluZyB0aGUgbW9kZWw=",
+        "f": "b64:U2hvd2luZyBpdCB0byB0aGUgZW50aXJlIGNsYXNz"
+    },
+    {
+        "question_name": "Question 8",
+        "question number": 8,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "Which object acts as the power source in a simple battery⁻operated circuit?",
+        "question_text": "Which object acts as the power source in a simple battery⁻operated circuit?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NA==",
+        "answers": [
+            {
+                "answer_text": "b64:QSBsaWdodCBidWxi",
+                "text": "b64:QSBsaWdodCBidWxi",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBwaWVjZSBvZiBzdHJpbmc=",
+                "text": "b64:QSBwaWVjZSBvZiBzdHJpbmc=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QW4gYWxhcm0gYnV6emVy",
+                "text": "b64:QW4gYWxhcm0gYnV6emVy",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBiYXR0ZXJ5",
+                "text": "b64:QSBiYXR0ZXJ5",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:QSBzd2l0Y2g=",
+                "text": "b64:QSBzd2l0Y2g=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBjbG90aGVzcGlu",
+                "text": "b64:QSBjbG90aGVzcGlu",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:QSBsaWdodCBidWxi",
+        "b": "b64:QSBwaWVjZSBvZiBzdHJpbmc=",
+        "c": "b64:QW4gYWxhcm0gYnV6emVy",
+        "d": "b64:QSBiYXR0ZXJ5",
+        "e": "b64:QSBzd2l0Y2g=",
+        "f": "b64:QSBjbG90aGVzcGlu"
+    },
+    {
+        "question_name": "Question 9",
+        "question number": 9,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What is the primary purpose of an alarm?",
+        "question_text": "What is the primary purpose of an alarm?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mg==",
+        "answers": [
+            {
+                "answer_text": "b64:VG8gY3JlYXRlIG5ldyBsb29wcyBpbiBlbGVjdHJpY2FsIGNpcmN1aXRz",
+                "text": "b64:VG8gY3JlYXRlIG5ldyBsb29wcyBpbiBlbGVjdHJpY2FsIGNpcmN1aXRz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8ga2VlcCBwZW9wbGUgb3IgdmFsdWFibGUgaXRlbXMgc2FmZQ==",
+                "text": "b64:VG8ga2VlcCBwZW9wbGUgb3IgdmFsdWFibGUgaXRlbXMgc2FmZQ==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VG8gcHJvdmlkZSBlbmVyZ3kgdG8gYSBiYXR0ZXJ5",
+                "text": "b64:VG8gcHJvdmlkZSBlbmVyZ3kgdG8gYSBiYXR0ZXJ5",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gdGVhY2ggdmlzdWFsIGxpdGVyYWN5IGluIGNsYXNzcm9vbXM=",
+                "text": "b64:VG8gdGVhY2ggdmlzdWFsIGxpdGVyYWN5IGluIGNsYXNzcm9vbXM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gYmxvY2sgdGhlIGZsb3cgb2YgZWxlY3RyaWNpdHkgaW5kZWZpbml0ZWx5",
+                "text": "b64:VG8gYmxvY2sgdGhlIGZsb3cgb2YgZWxlY3RyaWNpdHkgaW5kZWZpbml0ZWx5",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gcmVwbGFjZSBzdGFuZGFyZCBsaWdodCBidWxicw==",
+                "text": "b64:VG8gcmVwbGFjZSBzdGFuZGFyZCBsaWdodCBidWxicw==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:VG8gY3JlYXRlIG5ldyBsb29wcyBpbiBlbGVjdHJpY2FsIGNpcmN1aXRz",
+        "b": "b64:VG8ga2VlcCBwZW9wbGUgb3IgdmFsdWFibGUgaXRlbXMgc2FmZQ==",
+        "c": "b64:VG8gcHJvdmlkZSBlbmVyZ3kgdG8gYSBiYXR0ZXJ5",
+        "d": "b64:VG8gdGVhY2ggdmlzdWFsIGxpdGVyYWN5IGluIGNsYXNzcm9vbXM=",
+        "e": "b64:VG8gYmxvY2sgdGhlIGZsb3cgb2YgZWxlY3RyaWNpdHkgaW5kZWZpbml0ZWx5",
+        "f": "b64:VG8gcmVwbGFjZSBzdGFuZGFyZCBsaWdodCBidWxicw=="
+    },
+    {
+        "question_name": "Question 10",
+        "question number": 10,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "Which of the following is a common daily use for an alarm?",
+        "question_text": "Which of the following is a common daily use for an alarm?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Ng==",
+        "answers": [
+            {
+                "answer_text": "b64:Q2hhbmdpbmcgdGhlIGJhdHRlcnkgaW4gYSBmbGFzaGxpZ2h0",
+                "text": "b64:Q2hhbmdpbmcgdGhlIGJhdHRlcnkgaW4gYSBmbGFzaGxpZ2h0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:SW5zdWxhdGluZyBydWJiZXIgZnJvbSBhIHBvd2VyIHNvdXJjZQ==",
+                "text": "b64:SW5zdWxhdGluZyBydWJiZXIgZnJvbSBhIHBvd2VyIHNvdXJjZQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VHVybmluZyBvZmYgYSBiZWRyb29tIGxpZ2h0",
+                "text": "b64:VHVybmluZyBvZmYgYSBiZWRyb29tIGxpZ2h0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:SGVhdGluZyB1cCB0b2FzdCBmb3IgYnJlYWtmYXN0",
+                "text": "b64:SGVhdGluZyB1cCB0b2FzdCBmb3IgYnJlYWtmYXN0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:S2VlcGluZyBhIGNpcmN1aXQgcGVyZmVjdGx5IHNlcGFyYXRlZA==",
+                "text": "b64:S2VlcGluZyBhIGNpcmN1aXQgcGVyZmVjdGx5IHNlcGFyYXRlZA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UmVtaW5kaW5nIHlvdSB0byB0YWtlIGRpbm5lciBvdXQgb2YgdGhlIG92ZW4=",
+                "text": "b64:UmVtaW5kaW5nIHlvdSB0byB0YWtlIGRpbm5lciBvdXQgb2YgdGhlIG92ZW4=",
+                "weight": "b64:MTAw"
+            }
+        ],
+        "a": "b64:Q2hhbmdpbmcgdGhlIGJhdHRlcnkgaW4gYSBmbGFzaGxpZ2h0",
+        "b": "b64:SW5zdWxhdGluZyBydWJiZXIgZnJvbSBhIHBvd2VyIHNvdXJjZQ==",
+        "c": "b64:VHVybmluZyBvZmYgYSBiZWRyb29tIGxpZ2h0",
+        "d": "b64:SGVhdGluZyB1cCB0b2FzdCBmb3IgYnJlYWtmYXN0",
+        "e": "b64:S2VlcGluZyBhIGNpcmN1aXQgcGVyZmVjdGx5IHNlcGFyYXRlZA==",
+        "f": "b64:UmVtaW5kaW5nIHlvdSB0byB0YWtlIGRpbm5lciBvdXQgb2YgdGhlIG92ZW4="
+    },
+    {
+        "question_name": "Question 11",
+        "question number": 11,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "How does a simple door alarm circuit function when the door opens?",
+        "question_text": "How does a simple door alarm circuit function when the door opens?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mw==",
+        "answers": [
+            {
+                "answer_text": "b64:T3BlbmluZyB0aGUgZG9vciBmbGlwcyBhIGdsYXNzIHN3aXRjaA==",
+                "text": "b64:T3BlbmluZyB0aGUgZG9vciBmbGlwcyBhIGdsYXNzIHN3aXRjaA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGRvb3IgY3V0cyB0aGUgd2lyZXMgd2l0aCBhIGhpZGRlbiBibGFkZQ==",
+                "text": "b64:VGhlIGRvb3IgY3V0cyB0aGUgd2lyZXMgd2l0aCBhIGhpZGRlbiBibGFkZQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBtb3Zpbmcgd2lyZSB0b3VjaGVzIGFub3RoZXIgd2lyZSB0byBjb21wbGV0ZSB0aGUgY2lyY3VpdA==",
+                "text": "b64:QSBtb3Zpbmcgd2lyZSB0b3VjaGVzIGFub3RoZXIgd2lyZSB0byBjb21wbGV0ZSB0aGUgY2lyY3VpdA==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGhlIGJhdHRlcnkgZHJvcHMgb250byB0aGUgZmxvb3IgdG8gYnJlYWsgdGhlIGNpcmN1aXQ=",
+                "text": "b64:VGhlIGJhdHRlcnkgZHJvcHMgb250byB0aGUgZmxvb3IgdG8gYnJlYWsgdGhlIGNpcmN1aXQ=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGJ1enplciBkaXNjb25uZWN0cyBmcm9tIHRoZSB3YWxs",
+                "text": "b64:VGhlIGJ1enplciBkaXNjb25uZWN0cyBmcm9tIHRoZSB3YWxs",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGFsYXJtIGdldHMgYmxvY2tlZCBieSBhbiBpbnN1bGF0b3I=",
+                "text": "b64:VGhlIGFsYXJtIGdldHMgYmxvY2tlZCBieSBhbiBpbnN1bGF0b3I=",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:T3BlbmluZyB0aGUgZG9vciBmbGlwcyBhIGdsYXNzIHN3aXRjaA==",
+        "b": "b64:VGhlIGRvb3IgY3V0cyB0aGUgd2lyZXMgd2l0aCBhIGhpZGRlbiBibGFkZQ==",
+        "c": "b64:QSBtb3Zpbmcgd2lyZSB0b3VjaGVzIGFub3RoZXIgd2lyZSB0byBjb21wbGV0ZSB0aGUgY2lyY3VpdA==",
+        "d": "b64:VGhlIGJhdHRlcnkgZHJvcHMgb250byB0aGUgZmxvb3IgdG8gYnJlYWsgdGhlIGNpcmN1aXQ=",
+        "e": "b64:VGhlIGJ1enplciBkaXNjb25uZWN0cyBmcm9tIHRoZSB3YWxs",
+        "f": "b64:VGhlIGFsYXJtIGdldHMgYmxvY2tlZCBieSBhbiBpbnN1bGF0b3I="
+    },
+    {
+        "question_name": "Question 12",
+        "question number": 12,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "In the analogy of children holding hands in a circle, what do the hands and arms represent in an electrical circuit?",
+        "question_text": "In the analogy of children holding hands in a circle, what do the hands and arms represent in an electrical circuit?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "answers": [
+            {
+                "answer_text": "b64:V2lyZXMgY29ubmVjdGluZyB0aGUgcGFydHM=",
+                "text": "b64:V2lyZXMgY29ubmVjdGluZyB0aGUgcGFydHM=",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGhlIHBvd2VyIHNvdXJjZQ==",
+                "text": "b64:VGhlIHBvd2VyIHNvdXJjZQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGRldmljZSBuZWVkaW5nIHBvd2Vy",
+                "text": "b64:VGhlIGRldmljZSBuZWVkaW5nIHBvd2Vy",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGluc3VsYXRvcnM=",
+                "text": "b64:VGhlIGluc3VsYXRvcnM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGVtZXJnZW5jeSBzaWduYWw=",
+                "text": "b64:VGhlIGVtZXJnZW5jeSBzaWduYWw=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIHN3aXRjaA==",
+                "text": "b64:VGhlIHN3aXRjaA==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:V2lyZXMgY29ubmVjdGluZyB0aGUgcGFydHM=",
+        "b": "b64:VGhlIHBvd2VyIHNvdXJjZQ==",
+        "c": "b64:VGhlIGRldmljZSBuZWVkaW5nIHBvd2Vy",
+        "d": "b64:VGhlIGluc3VsYXRvcnM=",
+        "e": "b64:VGhlIGVtZXJnZW5jeSBzaWduYWw=",
+        "f": "b64:VGhlIHN3aXRjaA=="
+    },
+    {
+        "question_name": "Question 13",
+        "question number": 13,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What are the standard sequential steps in the basic design process?",
+        "question_text": "What are the standard sequential steps in the basic design process?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mg==",
+        "answers": [
+            {
+                "answer_text": "b64:Q3JlYXRlLCBSZWRlc2lnbiwgUmV2aXNlLCBUZXN0",
+                "text": "b64:Q3JlYXRlLCBSZWRlc2lnbiwgUmV2aXNlLCBUZXN0",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UGxhbiwgQ3JlYXRlLCBUZXN0LCBFdmFsdWF0ZQ==",
+                "text": "b64:UGxhbiwgQ3JlYXRlLCBUZXN0LCBFdmFsdWF0ZQ==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGVzdCwgUGxhbiwgRXZhbHVhdGUsIFJlZGVzaWdu",
+                "text": "b64:VGVzdCwgUGxhbiwgRXZhbHVhdGUsIFJlZGVzaWdu",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RXZhbHVhdGUsIENyZWF0ZSwgUGxhbiwgVGVzdA==",
+                "text": "b64:RXZhbHVhdGUsIENyZWF0ZSwgUGxhbiwgVGVzdA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UGxhbiwgRXZhbHVhdGUsIENyZWF0ZSwgVGVzdA==",
+                "text": "b64:UGxhbiwgRXZhbHVhdGUsIENyZWF0ZSwgVGVzdA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:Q3JlYXRlLCBUZXN0LCBQbGFuLCBFdmFsdWF0ZQ==",
+                "text": "b64:Q3JlYXRlLCBUZXN0LCBQbGFuLCBFdmFsdWF0ZQ==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:Q3JlYXRlLCBSZWRlc2lnbiwgUmV2aXNlLCBUZXN0",
+        "b": "b64:UGxhbiwgQ3JlYXRlLCBUZXN0LCBFdmFsdWF0ZQ==",
+        "c": "b64:VGVzdCwgUGxhbiwgRXZhbHVhdGUsIFJlZGVzaWdu",
+        "d": "b64:RXZhbHVhdGUsIENyZWF0ZSwgUGxhbiwgVGVzdA==",
+        "e": "b64:UGxhbiwgRXZhbHVhdGUsIENyZWF0ZSwgVGVzdA==",
+        "f": "b64:Q3JlYXRlLCBUZXN0LCBQbGFuLCBFdmFsdWF0ZQ=="
+    },
+    {
+        "question_name": "Question 14",
+        "question number": 14,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "When an alarm is triggered by smoke inside a building, what is its main function?",
+        "question_text": "When an alarm is triggered by smoke inside a building, what is its main function?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NA==",
+        "answers": [
+            {
+                "answer_text": "b64:VG8gaW50ZXJydXB0IHRoZSBtYWluIHBvd2VyIGdyaWQ=",
+                "text": "b64:VG8gaW50ZXJydXB0IHRoZSBtYWluIHBvd2VyIGdyaWQ=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gcmVsZWFzZSBpbnN1bGF0b3JzIGludG8gdGhlIGFpcg==",
+                "text": "b64:VG8gcmVsZWFzZSBpbnN1bGF0b3JzIGludG8gdGhlIGFpcg==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gc2h1dCBvZmYgdGhlIGNpcmN1aXQgaW5zdGFudGx5",
+                "text": "b64:VG8gc2h1dCBvZmYgdGhlIGNpcmN1aXQgaW5zdGFudGx5",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gc2lnbmFsIGFuIGVtZXJnZW5jeQ==",
+                "text": "b64:VG8gc2lnbmFsIGFuIGVtZXJnZW5jeQ==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VG8gYWN0IGFzIGEgcG93ZXIgc291cmNl",
+                "text": "b64:VG8gYWN0IGFzIGEgcG93ZXIgc291cmNl",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VG8gdGVzdCB0aGUgd2lyZSBjdXR0ZXJz",
+                "text": "b64:VG8gdGVzdCB0aGUgd2lyZSBjdXR0ZXJz",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:VG8gaW50ZXJydXB0IHRoZSBtYWluIHBvd2VyIGdyaWQ=",
+        "b": "b64:VG8gcmVsZWFzZSBpbnN1bGF0b3JzIGludG8gdGhlIGFpcg==",
+        "c": "b64:VG8gc2h1dCBvZmYgdGhlIGNpcmN1aXQgaW5zdGFudGx5",
+        "d": "b64:VG8gc2lnbmFsIGFuIGVtZXJnZW5jeQ==",
+        "e": "b64:VG8gYWN0IGFzIGEgcG93ZXIgc291cmNl",
+        "f": "b64:VG8gdGVzdCB0aGUgd2lyZSBjdXR0ZXJz"
+    },
+    {
+        "question_name": "Question 15",
+        "question number": 15,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "Which of the following is considered a good insulator?",
+        "question_text": "Which of the following is considered a good insulator?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NQ==",
+        "answers": [
+            {
+                "answer_text": "b64:Q29wcGVyIHdpcmU=",
+                "text": "b64:Q29wcGVyIHdpcmU=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QWx1bWludW0gZm9pbA==",
+                "text": "b64:QWx1bWludW0gZm9pbA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBtZXRhbCBicmFk",
+                "text": "b64:QSBtZXRhbCBicmFk",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBtZXRhbCBwYXBlcmNsaXA=",
+                "text": "b64:QSBtZXRhbCBwYXBlcmNsaXA=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:R2xhc3M=",
+                "text": "b64:R2xhc3M=",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:QSBzaWx2ZXIgY29pbg==",
+                "text": "b64:QSBzaWx2ZXIgY29pbg==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:Q29wcGVyIHdpcmU=",
+        "b": "b64:QWx1bWludW0gZm9pbA==",
+        "c": "b64:QSBtZXRhbCBicmFk",
+        "d": "b64:QSBtZXRhbCBwYXBlcmNsaXA=",
+        "e": "b64:R2xhc3M=",
+        "f": "b64:QSBzaWx2ZXIgY29pbg=="
+    },
+    {
+        "question_name": "Question 16",
+        "question number": 16,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What must happen to a circuit for a connected light bulb to turn on?",
+        "question_text": "What must happen to a circuit for a connected light bulb to turn on?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:MQ==",
+        "answers": [
+            {
+                "answer_text": "b64:QWxsIHBhcnRzIG11c3QgYmUgd2lyZWQgdG9nZXRoZXIgaW4gYSBjb250aW51b3VzLCBjb25uZWN0ZWQgbG9vcA==",
+                "text": "b64:QWxsIHBhcnRzIG11c3QgYmUgd2lyZWQgdG9nZXRoZXIgaW4gYSBjb250aW51b3VzLCBjb25uZWN0ZWQgbG9vcA==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:VGhlIHdpcmVzIG11c3QgYmUgc2VwYXJhdGVkIGJ5IGFuIGluc3VsYXRvcg==",
+                "text": "b64:VGhlIHdpcmVzIG11c3QgYmUgc2VwYXJhdGVkIGJ5IGFuIGluc3VsYXRvcg==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIHBvd2VyIHNvdXJjZSBtdXN0IGJlIGRpc2Nvbm5lY3RlZA==",
+                "text": "b64:VGhlIHBvd2VyIHNvdXJjZSBtdXN0IGJlIGRpc2Nvbm5lY3RlZA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBzd2l0Y2ggbXVzdCBzZXBhcmF0ZSB0aGUgdHdvIG1haW4gd2lyZXM=",
+                "text": "b64:QSBzd2l0Y2ggbXVzdCBzZXBhcmF0ZSB0aGUgdHdvIG1haW4gd2lyZXM=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGhlIGJhdHRlcnkgbXVzdCBiZSBwbGFjZWQgb3V0c2lkZSB0aGUgbG9vcA==",
+                "text": "b64:VGhlIGJhdHRlcnkgbXVzdCBiZSBwbGFjZWQgb3V0c2lkZSB0aGUgbG9vcA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:QSBidXp6ZXIgbXVzdCBiZSBhZGRlZCB0byB0aGUgd2lyaW5n",
+                "text": "b64:QSBidXp6ZXIgbXVzdCBiZSBhZGRlZCB0byB0aGUgd2lyaW5n",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:QWxsIHBhcnRzIG11c3QgYmUgd2lyZWQgdG9nZXRoZXIgaW4gYSBjb250aW51b3VzLCBjb25uZWN0ZWQgbG9vcA==",
+        "b": "b64:VGhlIHdpcmVzIG11c3QgYmUgc2VwYXJhdGVkIGJ5IGFuIGluc3VsYXRvcg==",
+        "c": "b64:VGhlIHBvd2VyIHNvdXJjZSBtdXN0IGJlIGRpc2Nvbm5lY3RlZA==",
+        "d": "b64:QSBzd2l0Y2ggbXVzdCBzZXBhcmF0ZSB0aGUgdHdvIG1haW4gd2lyZXM=",
+        "e": "b64:VGhlIGJhdHRlcnkgbXVzdCBiZSBwbGFjZWQgb3V0c2lkZSB0aGUgbG9vcA==",
+        "f": "b64:QSBidXp6ZXIgbXVzdCBiZSBhZGRlZCB0byB0aGUgd2lyaW5n"
+    },
+    {
+        "question_name": "Question 17",
+        "question number": 17,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What is the first step in the formal design process?",
+        "question_text": "What is the first step in the formal design process?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Mw==",
+        "answers": [
+            {
+                "answer_text": "b64:QnVpbGRpbmcgdGhlIGZpbmFsIG1vZGVs",
+                "text": "b64:QnVpbGRpbmcgdGhlIGZpbmFsIG1vZGVs",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VGVzdGluZyB0aGUgcHJvdG90eXBl",
+                "text": "b64:VGVzdGluZyB0aGUgcHJvdG90eXBl",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RGVzY3JpYmluZywgZHJhd2luZyB0aGUgZGVzaWduLCBhbmQgbGlzdGluZyBtYXRlcmlhbHM=",
+                "text": "b64:RGVzY3JpYmluZywgZHJhd2luZyB0aGUgZGVzaWduLCBhbmQgbGlzdGluZyBtYXRlcmlhbHM=",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:RXZhbHVhdGluZyB0aGUgZmxhd3M=",
+                "text": "b64:RXZhbHVhdGluZyB0aGUgZmxhd3M=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UmV2aXNpbmcgdGhlIGJyb2tlbiBjb21wb25lbnRz",
+                "text": "b64:UmV2aXNpbmcgdGhlIGJyb2tlbiBjb21wb25lbnRz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VHJpZ2dlcmluZyB0aGUgYWxhcm0gYnV6emVy",
+                "text": "b64:VHJpZ2dlcmluZyB0aGUgYWxhcm0gYnV6emVy",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:QnVpbGRpbmcgdGhlIGZpbmFsIG1vZGVs",
+        "b": "b64:VGVzdGluZyB0aGUgcHJvdG90eXBl",
+        "c": "b64:RGVzY3JpYmluZywgZHJhd2luZyB0aGUgZGVzaWduLCBhbmQgbGlzdGluZyBtYXRlcmlhbHM=",
+        "d": "b64:RXZhbHVhdGluZyB0aGUgZmxhd3M=",
+        "e": "b64:UmV2aXNpbmcgdGhlIGJyb2tlbiBjb21wb25lbnRz",
+        "f": "b64:VHJpZ2dlcmluZyB0aGUgYWxhcm0gYnV6emVy"
+    },
+    {
+        "question_name": "Question 18",
+        "question number": 18,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What can trigger a safety alarm in certain vehicles?",
+        "question_text": "What can trigger a safety alarm in certain vehicles?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:Ng==",
+        "answers": [
+            {
+                "answer_text": "b64:VHVybmluZyBvbiB0aGUgcmFkaW8=",
+                "text": "b64:VHVybmluZyBvbiB0aGUgcmFkaW8=",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RGlzY29ubmVjdGluZyB0aGUgYmF0dGVyeQ==",
+                "text": "b64:RGlzY29ubmVjdGluZyB0aGUgYmF0dGVyeQ==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VXNpbmcgdGhlIHdpbmRzaGllbGQgd2lwZXJz",
+                "text": "b64:VXNpbmcgdGhlIHdpbmRzaGllbGQgd2lwZXJz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:VHVybmluZyBvbiB0aGUgYmVkcm9vbSBsaWdodA==",
+                "text": "b64:VHVybmluZyBvbiB0aGUgYmVkcm9vbSBsaWdodA==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:S2VlcGluZyB2YWx1YWJsZSBpdGVtcyBzYWZl",
+                "text": "b64:S2VlcGluZyB2YWx1YWJsZSBpdGVtcyBzYWZl",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RHJpZnRpbmcgaW50byBhbm90aGVyIGxhbmUgYnkgYWNjaWRlbnQ=",
+                "text": "b64:RHJpZnRpbmcgaW50byBhbm90aGVyIGxhbmUgYnkgYWNjaWRlbnQ=",
+                "weight": "b64:MTAw"
+            }
+        ],
+        "a": "b64:VHVybmluZyBvbiB0aGUgcmFkaW8=",
+        "b": "b64:RGlzY29ubmVjdGluZyB0aGUgYmF0dGVyeQ==",
+        "c": "b64:VXNpbmcgdGhlIHdpbmRzaGllbGQgd2lwZXJz",
+        "d": "b64:VHVybmluZyBvbiB0aGUgYmVkcm9vbSBsaWdodA==",
+        "e": "b64:S2VlcGluZyB2YWx1YWJsZSBpdGVtcyBzYWZl",
+        "f": "b64:RHJpZnRpbmcgaW50byBhbm90aGVyIGxhbmUgYnkgYWNjaWRlbnQ="
+    },
+    {
+        "question_name": "Question 19",
+        "question number": 19,
+        "question_type": "multiple_choice_question",
+        "type": "multiple_choice_question",
+        "points": 1,
+        "points_possible": 1,
+        "question text": "What do some switches insert between two wires to stop the flow of electricity?",
+        "question_text": "What do some switches insert between two wires to stop the flow of electricity?",
+        "url": "",
+        "question_url": "",
+        "correct ans index": "b64:NQ==",
+        "answers": [
+            {
+                "answer_text": "b64:Q29uZHVjdG9ycw==",
+                "text": "b64:Q29uZHVjdG9ycw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RXh0cmEgYmF0dGVyaWVz",
+                "text": "b64:RXh0cmEgYmF0dGVyaWVz",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:Q29ubmVjdGluZyB3aXJlcw==",
+                "text": "b64:Q29ubmVjdGluZyB3aXJlcw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:UG93ZXIgc291cmNlcw==",
+                "text": "b64:UG93ZXIgc291cmNlcw==",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:SW5zdWxhdG9ycw==",
+                "text": "b64:SW5zdWxhdG9ycw==",
+                "weight": "b64:MTAw"
+            },
+            {
+                "answer_text": "b64:TWV0YWwgY29tcG9uZW50cw==",
+                "text": "b64:TWV0YWwgY29tcG9uZW50cw==",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:Q29uZHVjdG9ycw==",
+        "b": "b64:RXh0cmEgYmF0dGVyaWVz",
+        "c": "b64:Q29ubmVjdGluZyB3aXJlcw==",
+        "d": "b64:UG93ZXIgc291cmNlcw==",
+        "e": "b64:SW5zdWxhdG9ycw==",
+        "f": "b64:TWV0YWwgY29tcG9uZW50cw=="
+    },
+    {
+        "question_name": "Question 20",
+        "question number": "Q20",
+        "question_type": "essay_question",
+        "type": "essay_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please write your English name used in class:",
+        "question_text": "Please write your English name used in class:",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "answers": []
+    },
+    {
+        "question_name": "Question 21",
+        "question number": "Q21",
+        "question_type": "matching_question",
+        "type": "matching_question",
+        "points": 0,
+        "points_possible": 0,
+        "question text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "question_text": "Please select your class:<br>G6A = Grade 6 Class A<br>G6B = Grade 6 Class B<br>G6C = Grade 6 Class C<br>G7A = Grade 7 Class A<br>G7B = Grade 7 Class B<br>G7C = Grade 7 Class C<br>G8A = Grade 8 Class A<br>G8B = Grade 8 Class B<br>G8C = Grade 8 Class C",
+        "url": "",
+        "question_url": "",
+        "correct ans index": " ",
+        "reusable": true,
+        "matches_reusable": true,
+        "allow_answers_to_be_used_more_than_once": true,
+        "consume_choices": false,
+        "answers": [
+            {
+                "answer_text": "b64:RzZB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzZD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzdD",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhB",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhC",
+                "weight": "b64:MA=="
+            },
+            {
+                "answer_text": "b64:RzhD",
+                "weight": "b64:MA=="
+            }
+        ],
+        "a": "b64:RzZB",
+        "b": "b64:RzZC",
+        "c": "b64:RzZD",
+        "d": "b64:RzdB",
+        "e": "b64:RzdC",
+        "f": "b64:RzdD",
+        "g": "b64:RzhB",
+        "h": "b64:RzhC",
+        "i": "b64:RzhD"
+    },
+    {
+        "quiz_metadata": {
+            "randomize_questions": true
+        }
+    }
+]
