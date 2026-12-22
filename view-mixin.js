@@ -2,6 +2,7 @@
 
 import { CLASSES, getCurrentTeachingWeekInfo, getSubjectsForClass, appSettings, getClassColor, hexToRgba } from './config.js?v=2.2';
 import { canvasData, checkQuizExists, ignoreData } from './quiz-data.js?v=2.2';
+import { renderPdfPage } from './page-viewer.js';
 import { recursiveDecode, formatDisplayString, cleanQuizTitle, safeJsonParse, isHeaderAssignment } from './utils.js?v=2.2';
 
 export const ViewMixin = {
@@ -708,6 +709,11 @@ export const ViewMixin = {
         if (this.elements.documentTitle) this.elements.documentTitle.innerHTML = formatDisplayString(cleanQuizTitle(docName));
         
         const container = this.elements.documentContent;
+        if (rawData.metadata?.kind === 'pdf_page' && container) {
+            this.switchView("view-document");
+            renderPdfPage(container, rawData);
+            return;
+        }
         if (container) {
             container.innerHTML = "";
             const iframe = document.createElement('iframe');

@@ -1,0 +1,13 @@
+/* page-viewer.css */
+.pdf-page { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; color: var(--text-dark); }
+.page-text { line-height: 1.55; margin-bottom: 18px; overflow-wrap: anywhere; }
+.page-text p, .page-text ul, .page-text ol { margin: 0 0 10px; }
+.page-text h3, .page-text h4, .page-text h5 { margin: 14px 0 8px; }
+.page-text a { color: var(--primary); }
+.pdf-block { margin-bottom: 26px; }
+.pdf-block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.pdf-block-head h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.pdf-download { flex: none; padding: 8px 14px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; }
+.pdf-download:hover { background: var(--primary-hover); }
+.pdf-sheet { width: 100%; margin-bottom: 10px; background: #fff; border: 1px solid var(--border-color); }
+.pdf-sheet canvas { display: block; width: 100%; height: 100%; }

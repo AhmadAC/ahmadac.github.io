@@ -39,6 +39,7 @@ jobs:
           cp -r index.html *.js *.css dist/MrCooperServer/ 2>/dev/null || true
           if [ -f "icon.ico" ]; then cp icon.ico dist/MrCooperServer/; fi
           if [ -d "sounds" ]; then cp -r sounds dist/MrCooperServer/; fi
+          if [ -d "vendor" ]; then cp -r vendor dist/MrCooperServer/; fi
           if [ -d "0_Quiz" ]; then cp -r 0_Quiz dist/MrCooperServer/; fi
         shell: bash
 

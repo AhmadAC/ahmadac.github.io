@@ -900,3 +900,14 @@ body.rearrange-active .assignment-status-lbl { display: none; }
         right: 125px !important;
     }
 }
+
+
+/* Assignment manager fills the whole window */
+#mapping-modal {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+}

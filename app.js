@@ -3,6 +3,7 @@
 import { loadSettings, updateAppSettings, getCurrentMondayDateStr, getCurrentTeachingWeekInfo, appSettings, getSubjectsForGrade } from './config.js?v=2.2';
 import { initDevTools, applyFeatureToggles, generateQRCodeSVG, isHeaderAssignment, cleanQuizTitle } from './utils.js?v=2.2';
 import { loadCanvasData, loadQuizIndex, loadIgnoreData, setCanvasData, setIgnoreData, canvasData } from './quiz-data.js?v=2.2';
+import { initPageEditor, openPageEditor, openSyncDialog, isPdfPage } from './page-editor.js';
 import { QuizInstance } from './QuizInstance.js?v=2.2';
 
 let viewMode = 1;
@@ -124,6 +125,9 @@ async function initApp() {
             } else if (key === '0' || key === 'm') {
                 e.preventDefault();
                 window.openMappingManager();
+            } else if (key === '6') {
+                e.preventDefault();
+                openEditorForCurrentView();
             } else if (key === '7') {
                 e.preventDefault();
                 window.openFolderConfigDialog();
@@ -148,6 +152,10 @@ async function initApp() {
 
             // Apply pinch-to-zoom block ONLY for the offline executable mode
             applyOfflineZoomRestrictions();
+            initPageEditor({
+                getTargets: name => getQuizMapping(name, window.appConfig.canvas),
+                onSaved: refreshAfterPageSave
+            });
 
             if (data.settings) updateAppSettings(data.settings);
             if (data.canvas) setCanvasData(data.canvas);
@@ -225,6 +233,52 @@ function setViewMode(numScreens) {
     }
     applyFeatureToggles();
     updateToggleScreensVisibility();
+}
+
+// --- PDF PAGE EDITOR HOOKS ---
+
+// Ctrl+6 edits the PDF page on screen, otherwise starts a new one
+function openEditorForCurrentView() {
+    const open = quizInstances.find(inst =>
+        inst.views.document?.classList.contains('active') && inst.documentBackTarget === 'view-assignments');
+    const name = open?.currentQuizName;
+    openPageEditor(name && isPdfPage(name) ? name : null);
+}
+
+// Closes the manager first so its older copy of the data cannot overwrite the editor's save
+function leaveManager(next) {
+    if (!confirm("Any unsaved changes in this manager will be discarded. Continue?")) return;
+    window.closeModals();
+    next();
+}
+window.managerNewPage = () => leaveManager(() => openPageEditor());
+window.managerSync = () => leaveManager(() => openSyncDialog());
+
+async function refreshAfterPageSave(oldName, newName) {
+    const res = await fetch('/api/config');
+    if (!res.ok) return;
+    window.appConfig = await res.json();
+    setCanvasData(window.appConfig.canvas);
+    setIgnoreData(window.appConfig.ignore);
+    await loadQuizIndex();
+
+    quizInstances.forEach(inst => {
+        const onDocument = inst.views.document?.classList.contains('active');
+        const showingPage = onDocument && inst.documentBackTarget === 'view-assignments'
+            && (inst.currentQuizName === oldName || inst.currentQuizName === newName);
+        const onList = inst.views.assignments.classList.contains('active');
+
+        if (showingPage) {
+            inst.startQuiz(newName);
+        } else if (onList && inst.selectedClass && !inst.isBonus) {
+            const subjects = getSubjectsForGrade(inst.selectedClass[1]);
+            if (!inst.selectedSubject && subjects.length > 1) {
+                inst.loadAssignmentsSplit(inst.selectedClass, subjects);
+            } else {
+                inst.loadAssignments(inst.selectedClass, inst.selectedSubject);
+            }
+        }
+    });
 }
 
 // --- GLOBAL UPDATE CHECK & INSTALLER LOGIC ---
@@ -990,6 +1044,13 @@ function renderMappingList() {
                 renderMappingList();
             }
         };
+        if (isPdfPage(quiz.name)) {
+            const editBtn = document.createElement('button');
+            editBtn.className = 'btn-secondary';
+            editBtn.innerText = 'Edit page';
+            editBtn.onclick = () => leaveManager(() => openPageEditor(quiz.name));
+            actionContainer.appendChild(editBtn);
+        }
         actionContainer.appendChild(delBtn);
         
         row.appendChild(nameEl);

@@ -1,0 +1,11 @@
+#ignore folder: /folder/
+#ignore file: /FILE.FILE
+
+#Folders
+/Test image/
+/Ignore/
+/.git/
+.vscode
+0 Paper Hw/
+0 HW/
+*.docx

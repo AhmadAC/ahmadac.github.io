@@ -16,6 +16,8 @@ from quiz_store import (
     _QUIZ_CACHE
 )
 from updater import _UPDATE_LOCK, _UPDATE_STATUS, download_and_install_update
+import page_store
+import github_sync
 
 
 class QuizAPIHandler(SimpleHTTPRequestHandler):
@@ -83,6 +85,43 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
+    def send_json(self, data, status=200):
+        payload = json.dumps(data).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-type', 'application/json')
+        self.send_header('Content-Length', str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def is_local_request(self):
+        """Blocks other websites open in a browser from driving this local server."""
+        host = self.headers.get('Host', '')
+        origin = self.headers.get('Origin')
+        if host.rsplit(':', 1)[0] not in ('127.0.0.1', 'localhost'):
+            return False
+        return origin is None or origin == f"http://{host}"
+
+    def read_body(self, limit):
+        length = int(self.headers.get('Content-Length', 0))
+        if length > limit:
+            # Drain the upload so the browser receives the error instead of a reset connection
+            while length > 0:
+                chunk = self.rfile.read(min(length, 65536))
+                if not chunk:
+                    break
+                length -= len(chunk)
+            raise page_store.PageError("That file is too large (50 MB maximum).", 413)
+        return self.rfile.read(length)
+
+    def handle_api(self, action):
+        try:
+            self.send_json(action())
+        except page_store.PageError as e:
+            self.send_json({"error": str(e)}, e.status)
+        except Exception as e:
+            print(f"[ERROR] {self.path}: {e}")
+            self.send_json({"error": str(e)}, 500)
+
     def do_GET(self):
         clean_path = urllib.parse.unquote(self.path).replace('\\', '/')
         if '?' in clean_path:
@@ -108,6 +147,23 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                     except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                         pass
                     return
+
+        if clean_path.startswith('/api/') and not self.is_local_request():
+            self.send_error(403, "Access denied")
+            return
+
+        if clean_path == '/api/page':
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            self.handle_api(lambda: page_store.load_page(query.get('name', [''])[0]))
+            return
+
+        if clean_path == '/api/sync/settings':
+            self.handle_api(github_sync.get_settings)
+            return
+
+        if clean_path == '/api/sync/preview':
+            self.handle_api(github_sync.preview)
+            return
 
         if clean_path == '/api/results':
             results_file = os.path.join(DATA_DIR, 'QuizResults.json')
@@ -238,6 +294,35 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
         if '?' in clean_path:
             clean_path = clean_path.split('?')[0]
 
+        if not self.is_local_request():
+            self.send_error(403, "Access denied")
+            return
+
+        if clean_path == '/api/upload_pdf':
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            filename = query.get('name', ['document.pdf'])[0]
+            self.handle_api(lambda: {"file": page_store.save_pdf(filename, self.read_body(page_store.MAX_PDF_BYTES))})
+            return
+
+        def json_body():
+            return json.loads(self.read_body(2 * 1024 * 1024).decode('utf-8'), strict=False)
+
+        if clean_path == '/api/page':
+            def save():
+                result = page_store.save_page(json_body())
+                github_sync.record_removed(result.pop('removed_paths'))
+                return result
+            self.handle_api(save)
+            return
+
+        if clean_path == '/api/sync/settings':
+            self.handle_api(lambda: github_sync.save_settings(json_body()))
+            return
+
+        if clean_path == '/api/sync/publish':
+            self.handle_api(lambda: github_sync.publish(json_body().get('paths')))
+            return
+
         if clean_path == '/api/apply_update':
             try:
                 download_and_install_update()
@@ -295,6 +380,7 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                             if os.path.exists(new_path) and os.path.normpath(old_path).lower() != os.path.normpath(new_path).lower():
                                 os.remove(new_path)
                             os.rename(old_path, new_path)
+                            github_sync.record_removed([os.path.relpath(old_path, DATA_DIR)])
                             if old_path in _QUIZ_CACHE:
                                 _QUIZ_CACHE[new_path] = _QUIZ_CACHE.pop(old_path)
                             print(f"[SUCCESS] Renamed quiz file from '{old_path}' to '{new_path}'")
@@ -328,9 +414,15 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
                     fp = os.path.join(DATA_DIR, idx[dq]) if dq in idx else os.path.join(DATA_DIR, f"{dq}.json")
                     if os.path.exists(fp):
                         try:
+                            doc = robust_json_load_file(fp)
                             os.remove(fp)
-                        except Exception:
-                            pass
+                            removed = [os.path.relpath(fp, DATA_DIR)]
+                            if page_store.is_page(doc):
+                                removed += page_store.remove_unused_pdfs(
+                                    [p.get('file') for p in doc['page'].get('pdfs', [])])
+                            github_sync.record_removed(removed)
+                        except Exception as e:
+                            print(f"[ERROR] Failed to delete '{fp}': {e}")
 
             update_quiz_index()
 
