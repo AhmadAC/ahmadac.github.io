@@ -17,6 +17,7 @@ from quiz_store import (
 )
 from updater import _UPDATE_LOCK, _UPDATE_STATUS, download_and_install_update
 import page_store
+import resources_store
 import github_sync
 
 
@@ -304,8 +305,18 @@ class QuizAPIHandler(SimpleHTTPRequestHandler):
             self.handle_api(lambda: {"file": page_store.save_pdf(filename, self.read_body(page_store.MAX_PDF_BYTES))})
             return
 
+        if clean_path == '/api/upload_resource':
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            filename = query.get('name', ['file'])[0]
+            self.handle_api(lambda: {"file": resources_store.save_file(filename, self.read_body(page_store.MAX_PDF_BYTES))})
+            return
+
         def json_body():
             return json.loads(self.read_body(2 * 1024 * 1024).decode('utf-8'), strict=False)
+
+        if clean_path == '/api/resources':
+            self.handle_api(lambda: resources_store.save(json_body()))
+            return
 
         if clean_path == '/api/page':
             def save():

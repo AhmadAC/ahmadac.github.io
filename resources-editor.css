@@ -1,0 +1,13 @@
+/* resources-editor.css - additions to the page-editor.css dialog */
+.re-card { max-width: 980px; }
+.re-card .pe-warning { margin: 0 18px 8px; }
+.re-section { display: flex; flex-direction: column; flex: none; gap: 10px; padding: 14px; border: 1px solid var(--border-color); border-radius: 8px; }
+.re-section > .pe-small { align-self: flex-start; }
+.re-section-head { display: flex; flex-wrap: wrap; gap: 8px; }
+.re-section-head > .pe-input { flex: 1; width: auto; font-weight: bold; font-size: 16px; }
+.re-link { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 10px; background: var(--card-even-bg); border-radius: 6px; }
+.re-address { display: flex; gap: 6px; }
+.re-address .pe-small { flex: none; }
+.re-tools { display: flex; gap: 6px; justify-content: flex-end; }
+.re-remove { color: var(--fail-border); }
+@media (max-width: 640px) { .re-link { grid-template-columns: 1fr; } }

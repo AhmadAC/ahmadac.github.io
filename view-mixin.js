@@ -3,7 +3,28 @@
 import { CLASSES, getCurrentTeachingWeekInfo, getSubjectsForClass, appSettings, getClassColor, hexToRgba } from './config.js?v=2.2';
 import { canvasData, checkQuizExists, ignoreData } from './quiz-data.js?v=2.2';
 import { renderPdfPage } from './page-viewer.js';
+import { renderResourcesPage } from './resources-page.js';
 import { recursiveDecode, formatDisplayString, cleanQuizTitle, safeJsonParse, isHeaderAssignment } from './utils.js?v=2.2';
+
+// Ctrl+0 edits Class Resources while it is showing (elsewhere it still opens the mapping manager).
+// The editor is loaded only when needed, so the website never requests it.
+let resourcesEditor = null;
+window.addEventListener('keydown', e => {
+    const editing = document.querySelector('.re-card');
+    if (editing && e.key === 'Escape') {
+        e.stopPropagation();
+        resourcesEditor?.closeResourcesEditor();
+        return;
+    }
+    if (!window.isOfflineMode || !e.ctrlKey || e.altKey || e.key !== '0') return;
+    if (!editing && !document.querySelector('.view-document.active .res-page')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    import('./resources-editor.js').then(module => {
+        resourcesEditor = module;
+        module.openResourcesEditor();
+    }).catch(err => alert(`Could not open the editor: ${err.message}`));
+}, true);
 
 export const ViewMixin = {
     initClassGrid() {
@@ -694,7 +715,10 @@ export const ViewMixin = {
             const rawData = recursiveDecode(rawDataRaw);
             
             if (rawData.metadata && rawData.metadata.type === 'document') {
-                this.renderDocument("Class Resources", rawData);
+                // Table layout; anything it cannot show faithfully falls back to the plain document
+                if (!renderResourcesPage(this.elements.documentContent, rawData)) {
+                    this.renderDocument("Class Resources", rawData);
+                }
             } else {
                 throw new Error("Resources file is not a valid document format.");
             }

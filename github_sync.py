@@ -20,9 +20,10 @@ DEFAULTS = {"repo": "ahmadac/ahmadac.github.io", "branch": "main", "folder": "0_
 # Student results, webhook keys and local bookkeeping never leave this computer
 PRIVATE_FILES = {'quizresults.json', 'autolink.json', 'missing.json', 'folder_config.txt'}
 SHARED_CONFIG = CONFIG_FILES - {'QuizResults.json', 'autolink.json', 'missing.json'}
-# Website files that must be online for PDF pages to display
+# Website files that must be online for PDF pages and Class Resources to display
 SITE_FILES = [
     'view-mixin.js', 'page-viewer.js', 'page-viewer.css',
+    'resources-page.js', 'resources-page.css',
     'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/pdfjs-LICENSE.txt',
 ]
 
@@ -142,6 +143,9 @@ def _local_files(folder):
                 continue
             path = os.path.join(root, name)
             rel = os.path.relpath(path, DATA_DIR).replace('\\', '/')
+            # The website is case-sensitive and every link says 'media/'
+            if rel.lower().startswith('media/'):
+                rel = 'media/' + rel[6:]
             files[f"{folder}/{rel}"] = path
     for rel in SITE_FILES:
         path = os.path.join(WEB_DIR, rel)
@@ -190,7 +194,9 @@ def _plan(state):
             continue
 
         rel = path[len(folder) + 1:] if path.startswith(folder + '/') else None
-        managed = rel is not None and (rel.startswith((PAGES_DIR + '/', PDF_DIR + '/')) or rel in SHARED_CONFIG)
+        managed = rel is not None and (
+            rel.startswith((PAGES_DIR + '/', PDF_DIR + '/', 'media/resources/'))
+            or rel == 'media/Resources.json' or rel in SHARED_CONFIG)
         last = state['published'].get(path)
         conflict = bool(old and last and old != last)
         note = ''
@@ -198,8 +204,8 @@ def _plan(state):
         if rel is None:
             # Website code: only pre-selected while the live site is missing PDF page support
             checked = old is None or (last is not None and old == last)
-            if old and path == 'view-mixin.js' and b'page-viewer' not in _remote_blob(state, old):
-                checked, note = True, 'needed to show PDF pages online'
+            if old and path == 'view-mixin.js' and b'resources-page' not in _remote_blob(state, old):
+                checked, note = True, 'needed to show PDF and resource pages online'
         elif managed:
             checked = not conflict
         else:

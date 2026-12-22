@@ -2,6 +2,8 @@
 
 import { CLASSES, getCurrentTeachingWeekInfo, getSubjectsForClass, appSettings, getClassColor, hexToRgba } from './config.js?v=2.2';
 import { canvasData, checkQuizExists, ignoreData } from './quiz-data.js?v=2.2';
+import { renderPdfPage } from './page-viewer.js';
+import { renderResourcesPage } from './resources-page.js';
 import { recursiveDecode, formatDisplayString, cleanQuizTitle, safeJsonParse, isHeaderAssignment } from './utils.js?v=2.2';
 
 export const ViewMixin = {
@@ -693,7 +695,10 @@ export const ViewMixin = {
             const rawData = recursiveDecode(rawDataRaw);
             
             if (rawData.metadata && rawData.metadata.type === 'document') {
-                this.renderDocument("Class Resources", rawData);
+                // Table layout; anything it cannot show faithfully falls back to the plain document
+                if (!renderResourcesPage(this.elements.documentContent, rawData)) {
+                    this.renderDocument("Class Resources", rawData);
+                }
             } else {
                 throw new Error("Resources file is not a valid document format.");
             }
@@ -708,6 +713,11 @@ export const ViewMixin = {
         if (this.elements.documentTitle) this.elements.documentTitle.innerHTML = formatDisplayString(cleanQuizTitle(docName));
         
         const container = this.elements.documentContent;
+        if (rawData.metadata?.kind === 'pdf_page' && container) {
+            this.switchView("view-document");
+            renderPdfPage(container, rawData);
+            return;
+        }
         if (container) {
             container.innerHTML = "";
             const iframe = document.createElement('iframe');
